@@ -1,0 +1,93 @@
+plugins {
+    id 'com.android.application'
+    id 'kotlin-android'
+    id 'dev.flutter.flutter-gradle-plugin'
+}
+
+def localPropertiesFile = new File(rootProject.projectDir, "local.properties")
+def localProperties = new Properties()
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
+def keystorePropertiesFile = rootProject.file("key.properties")
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+android {
+    namespace "com.domain_scout.pro"
+    compileSdk 36
+    ndkVersion flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    defaultConfig {
+        applicationId "com.domain_scout.pro"
+        minSdkVersion flutter.minSdkVersion
+        targetSdkVersion 36
+        versionCode 2
+        versionName "2.1.0"
+        multiDexEnabled true
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePropertiesFile.exists()) {
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+                storeFile file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig keystorePropertiesFile.exists() ? signingConfigs.release : signingConfigs.debug
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            applicationIdSuffix ".debug"
+        }
+    }
+}
+
+flutter {
+    source '../..'
+}
+
+dependencies {
+
+// Explicit plugin project dependencies (community Flutter host workaround).
+    implementation project(':flutter_secure_storage')
+    implementation project(':google_mobile_ads')
+    implementation project(':package_info_plus')
+    // path_provider_android is added automatically by the Flutter plugin loader.
+    implementation project(':share_plus')
+    implementation project(':shared_preferences_android')
+    implementation project(':url_launcher_android')
+    implementation project(':webview_flutter_android')
+
+// Explicit Flutter engine embeddings. The community Flutter build running on
+// Android cannot rely on the plugin's `api` configuration fallback, so we add
+// the artifacts from download.flutter.io directly.
+    implementation "io.flutter:flutter_embedding_release:1.0.0-cf636b1dfb818dd6a3ff16e390e93b1a036969c8"
+    implementation "io.flutter:armeabi_v7a_release:1.0.0-cf636b1dfb818dd6a3ff16e390e93b1a036969c8"
+    implementation "io.flutter:arm64_v8a_release:1.0.0-cf636b1dfb818dd6a3ff16e390e93b1a036969c8"
+    implementation "io.flutter:x86_64_release:1.0.0-cf636b1dfb818dd6a3ff16e390e93b1a036969c8"
+    // Firebase / Crashlytics can be added here when ready:
+    // implementation platform('com.google.firebase:firebase-bom:33.0.0')
+}

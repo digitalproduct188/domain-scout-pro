@@ -1,0 +1,33 @@
+# Render Blueprint — نشر خادم DomainScout Pro مجاناً بضغطة واحدة.
+#
+# الاستخدام:
+#   1. ارفع المشروع إلى GitHub.
+#   2. في Render: New + > Blueprint، واختر المستودع.
+#   3. Render يقرأ هذا الملف وينشئ الخدمة تلقائياً.
+#
+# بعد النشر سيصبح عنوان الـ API:
+#   https://domainscout-api.onrender.com/api/v1
+# وهو العنوان نفسه المدمج في تطبيق الأندرويد افتراضياً.
+
+services:
+  - type: web
+    name: domainscout-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: "*"
+      # ضع معرّف الأفلييت الحقيقي هنا (Namecheap / Sedo) ثم أعد النشر.
+      - key: AFFILIATE_TAG
+        value: YOURTAG
+      - key: FREE_DAILY_QUOTA
+        value: "100"
+      - key: PRO_DAILY_QUOTA
+        value: "1000"
+      - key: CACHE_TTL_SECONDS
+        value: "3600"

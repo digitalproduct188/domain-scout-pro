@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DomainScout Pro — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="head">
+      <img src="icons/icon128.png" width="56" height="56" alt="" class="logo" />
+      <div>
+        <h1 data-i18n="appName">DomainScout Pro</h1>
+        <p class="sub" data-i18n="tagline">Domain Analyzer</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2 data-i18n="settings">Settings</h2>
+
+      <label class="field">
+        <span class="label" data-i18n="apiBase">API base URL</span>
+        <input id="apiBase" type="url" spellcheck="false" autocomplete="off" placeholder="https://domainscout-api.onrender.com/api/v1" />
+        <span class="hint">https://domainscout-api.onrender.com/api/v1</span>
+      </label>
+
+      <label class="field">
+        <span class="label" data-i18n="apiKey">API key (optional)</span>
+        <input id="apiKey" type="password" spellcheck="false" autocomplete="off" />
+        <span class="hint" data-i18n="apiKeyHint">Only needed if your server requires one.</span>
+      </label>
+
+      <label class="field">
+        <span class="label" data-i18n="language">Language</span>
+        <select id="lang">
+          <option value="auto" data-i18n="langAuto">Auto (browser)</option>
+          <option value="ar" data-i18n="langAr">العربية</option>
+          <option value="en" data-i18n="langEn">English</option>
+        </select>
+      </label>
+
+      <div class="row">
+        <button id="save" class="btn primary" type="button" data-i18n="save">Save</button>
+        <button id="test" class="btn" type="button" data-i18n="testConn">Test connection</button>
+        <button id="reset" class="btn ghost" type="button" data-i18n="resetDefaults">Reset to defaults</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="security">Privacy &amp; security</h2>
+      <ul class="list">
+        <li data-i18n="privacyShort">Only the domain you analyze is sent to the server.</li>
+        <li data-i18n="serverNote">Requests go only to the API URL you configure.</li>
+        <li data-i18n="storageNote">Settings, cache and watchlist stay on this device.</li>
+        <li data-i18n="analyticsNote">No analytics, no trackers, no ads.</li>
+        <li data-i18n="watchlistSync">Watchlist is also mirrored to your server when an API key is set.</li>
+      </ul>
+      <div class="row">
+        <button id="privacy" class="btn" type="button" data-i18n="privacy">Privacy policy</button>
+        <button id="website" class="btn" type="button" data-i18n="website">Website</button>
+        <button id="clearCache" class="btn" type="button" data-i18n="clearCache">Clear cache</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span data-i18n="version">Version</span> <span id="version">1.0.0</span>
+      <span class="dot">•</span>
+      <span data-i18n="madeWith">Powered by DomainScout Pro API</span>
+    </footer>
+  </main>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

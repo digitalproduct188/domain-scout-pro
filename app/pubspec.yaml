@@ -1,0 +1,44 @@
+name: domain_scout_pro
+description: "DomainScout Pro - AI-assisted domain flipping research, bulk scanning and name generation."
+publish_to: 'none'
+version: 2.1.0+2
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  http: ^1.2.1
+  shared_preferences: ^2.3.0
+  flutter_secure_storage: ^9.2.2
+  provider: ^6.1.2
+  intl: ^0.20.3
+  url_launcher: ^6.3.0
+  google_mobile_ads: ^4.0.0
+  shimmer: ^3.0.0
+  uuid: ^4.4.2
+  package_info_plus: ^8.0.0
+  share_plus: ^10.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+# Keep the Android platform packages on versions that do not require the
+# `jni` native toolchain. Newer releases compile C code with CMake/NDK, which
+# breaks builds on machines without an arm64 NDK (and is unnecessary here).
+dependency_overrides:
+  shared_preferences_android: 2.4.0
+  path_provider_android: 2.2.17
+
+flutter:
+  uses-material-design: true
+  # No binary assets are shipped; icons and gradients are used instead.
+  # To add images later, uncomment and list them, e.g.:
+  # assets:
+  #   - assets/images/logo.png
+  

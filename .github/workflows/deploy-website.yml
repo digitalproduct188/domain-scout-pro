@@ -1,0 +1,47 @@
+name: Deploy Website (GitHub Pages)
+
+# يpublish مجلد website/ إلى GitHub Pages عند كل push إلى main.
+# بعد أول تشغيل: Settings > Pages > Source = GitHub Actions
+# الرابط: https://<USERNAME>.github.io/<REPO>/
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'website/**'
+      - '.github/workflows/deploy-website.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Point canonical/OG/sitemap URLs at the Pages host
+        run: |
+          PAGES_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}"
+          # Replace whatever placeholder host is committed, keeping any trailing path.
+          for host in "https://domainscoutpro.pages.dev" "https://example.com"; do
+            sed -i "s|${host}|${PAGES_URL}|g" website/*.html website/sitemap.xml website/robots.txt
+          done
+          grep -rn "pages.dev\|example.com" website/*.html website/sitemap.xml website/robots.txt || true
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website
+      - id: deployment
+        uses: actions/deploy-pages@v4

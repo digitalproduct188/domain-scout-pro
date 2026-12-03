@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=420" />
+  <title>DomainScout Pro — popup preview (mock data)</title>
+  <link rel="stylesheet" href="../popup.css" />
+  <style>
+    body {
+      width: auto !important;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 0 40px;
+      background: #04070f;
+    }
+    #toolbar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 380px;
+      font-family: system-ui, sans-serif;
+    }
+    #toolbar a {
+      color: #8fa3c8;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 11px;
+      text-decoration: none;
+    }
+    #toolbar a.on { color: #38e0c7; border-color: rgba(56, 224, 199, 0.5); }
+    body.clean { background: radial-gradient(900px 600px at 50% 0%, #0d1c3a, #04070f 70%); padding-top: 34px; }
+    body.clean #toolbar { display: none; }
+    #stage { width: 380px; border-radius: 14px; overflow: hidden; box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65); }
+  </style>
+</head>
+<body>
+  <div id="toolbar">
+    <a href="?mode=ok">OK</a>
+    <a href="?mode=slow">Slow / waking</a>
+    <a href="?mode=error">Server error</a>
+    <a href="?mode=quota">Quota 429</a>
+    <a href="?mode=offline">Offline</a>
+    <a href="?watched=1">Watchlist</a>
+    <a href="?lang=ar">العربية</a>
+    <a href="?url=chrome://extensions">chrome:// page</a>
+  </div>
+  <div id="stage"></div>
+
+  <script src="mock-chrome.js"></script>
+  <script type="module">
+    const params = new URLSearchParams(location.search);
+    if (params.get('clean') === '1') document.body.classList.add('clean');
+    for (const link of document.querySelectorAll('#toolbar a')) {
+      const href = link.getAttribute('href');
+      link.classList.toggle('on', location.search === href || (!location.search && href === '?mode=ok'));
+    }
+
+    const html = await fetch('../popup.html').then((r) => r.text());
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    document.getElementById('stage').innerHTML = doc.body.innerHTML;
+    await import('../popup.js');
+  </script>
+</body>
+</html>

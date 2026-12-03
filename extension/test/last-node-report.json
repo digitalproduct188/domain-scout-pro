@@ -1,0 +1,65 @@
+{
+  "summary": "12/12 passed",
+  "results": [
+    {
+      "name": "EN — successful analysis renders every field",
+      "pass": true,
+      "failures": []
+    },
+    {
+      "name": "AR — full RTL translation",
+      "pass": true,
+      "failures": []
+    },
+    {
+      "name": "Server error 500 is explained",
+      "pass": true,
+      "failures": []
+    },
+    {
+      "name": "Quota 429 shows upgrade hint",
+      "pass": true,
+      "failures": []
+    },
+    {
+      "name": "Offline without cache shows network error",
+      "pass": true,
+      "failures": []
+    },
+    {
+      "name": "Offline with cache falls back to saved result",
+      "pass": true,
+      "failures": []
+    },
+    {
+      "name": "Restricted chrome:// page is explained",
+      "pass": true,
+      "failures": []
+    },
+    {
+      "name": "Watchlist renders, lists and deletes",
+      "pass": true,
+      "failures": []
+    },
+    {
+      "name": "Add / remove watch toggles state",
+      "pass": true,
+      "failures": []
+    },
+    {
+      "name": "Copy sales pitch writes to clipboard",
+      "pass": true,
+      "failures": []
+    },
+    {
+      "name": "Slow API shows the waking-up hint",
+      "pass": true,
+      "failures": []
+    },
+    {
+      "name": "Affiliate buttons open the returned URL",
+      "pass": true,
+      "failures": []
+    }
+  ]
+}

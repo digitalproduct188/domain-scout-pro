@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DomainScout Pro</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="head">
+      <div class="brand">
+        <img class="logo" src="icons/icon48.png" width="36" height="36" alt="" />
+        <div class="brand-text">
+          <div class="brand-name" data-i18n="appName">DomainScout Pro</div>
+          <div class="brand-tag" data-i18n="tagline">Domain Analyzer</div>
+        </div>
+      </div>
+      <div class="head-actions">
+        <button id="btn-refresh" class="icon-btn hidden" type="button" data-i18n-title="refresh" title="Re-check">⟳</button>
+        <button id="btn-settings" class="icon-btn" type="button" data-i18n-title="settings" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <div class="domain-bar">
+      <img class="favicon" id="favicon" alt="" width="18" height="18" />
+      <span class="domain" id="current-domain">—</span>
+      <span class="badge-tier" id="domain-tier" hidden></span>
+    </div>
+
+    <main id="content" class="content">
+      <!-- Loading -->
+      <section class="state" id="state-loading" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="state-title" data-i18n="scanning">Analyzing domain…</p>
+        <p class="state-sub" id="loading-sub" data-i18n="checking">Analyzing…</p>
+      </section>
+
+      <!-- Error -->
+      <section class="state" id="state-error" hidden>
+        <div class="state-icon warn">!</div>
+        <p class="state-title" id="error-title">Error</p>
+        <p class="state-sub" id="error-detail"></p>
+        <button class="btn ghost" id="btn-error-retry" type="button" data-i18n="refresh">Re-check</button>
+      </section>
+
+      <!-- No domain -->
+      <section class="state" id="state-empty" hidden>
+        <div class="state-icon">🌐</div>
+        <p class="state-title" data-i18n="noDomain">This page has no analyzable domain.</p>
+        <p class="state-sub" id="empty-sub" data-i18n="restricted"></p>
+      </section>
+
+      <!-- Result -->
+      <section id="state-result" hidden>
+        <div class="score-row">
+          <div class="ring" id="score-ring">
+            <div class="ring-inner">
+              <span class="ring-value" id="score-value">0</span>
+              <span class="ring-label" data-i18n="scoreLabel">score</span>
+            </div>
+          </div>
+          <div class="score-meta">
+            <div class="status-badge" id="status-badge">—</div>
+            <div class="tier" id="tier">—</div>
+            <div class="value" id="est-value" hidden></div>
+            <div class="note" id="note"></div>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric"><span class="k" data-i18n="confidence">Confidence</span><span class="v" id="m-confidence">—</span></div>
+          <div class="metric"><span class="k" data-i18n="registrar">Registrar</span><span class="v" id="m-registrar">—</span></div>
+          <div class="metric"><span class="k" data-i18n="expires">Expires</span><span class="v" id="m-expires">—</span></div>
+          <div class="metric"><span class="k" data-i18n="daysLeft">Days left</span><span class="v" id="m-days">—</span></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" id="btn-register" type="button" data-i18n="openRegister">Register domain</button>
+          <button class="btn" id="btn-market" type="button" data-i18n="openMarket">Buy on market</button>
+          <button class="btn star" id="btn-watch" type="button" data-i18n="addWatch">Add to watchlist</button>
+          <button class="btn" id="btn-pitch" type="button" hidden data-i18n="copyPitch">Copy sales pitch</button>
+        </div>
+        <p class="cached-note" id="cached-note" hidden data-i18n="lastResult"></p>
+      </section>
+
+      <!-- Watchlist -->
+      <section id="state-watchlist" hidden>
+        <h2 class="section-title" data-i18n="watchlist">Watchlist</h2>
+        <p class="empty-hint" id="watch-empty" data-i18n="watchlistEmpty"></p>
+        <ul class="watch-list" id="watch-list"></ul>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <nav class="tabs" id="tabs">
+        <button class="tab active" type="button" data-view="analyze" data-i18n="result">Analysis</button>
+        <button class="tab" type="button" data-view="watchlist"><span data-i18n="watchlist">Watchlist</span> <span class="count" id="watch-count">0</span></button>
+      </nav>
+      <button class="link" id="btn-privacy" type="button" data-i18n="privacy">Privacy policy</button>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

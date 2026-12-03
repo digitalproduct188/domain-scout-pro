@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070e1d" />
+  <meta name="robots" content="index, follow" />
+  <title>سياسة الخصوصية — DomainScout Pro</title>
+  <meta name="description" content="سياسة خصوصية تطبيق وموقع DomainScout Pro: كيف نجمع البيانات ونستخدمها ونحميها." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1a36'/%3E%3Cpath d='M40 16H28a12 12 0 1 0 0 24h8' fill='none' stroke='%2338e0c7' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='40' r='7' fill='%23ffc857'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .legal-page { padding: 120px 0 80px; }
+    .legal-page .legal-card { max-width: 860px; margin: 0 auto; background: var(--card, rgba(255,255,255,.04)); border: 1px solid var(--border, rgba(255,255,255,.1)); border-radius: 20px; padding: clamp(24px, 5vw, 56px); }
+    .legal-page h1 { font-size: clamp(28px, 5vw, 44px); margin: 0 0 12px; }
+    .legal-page h2 { font-size: 22px; margin: 32px 0 10px; color: var(--accent, #38e0c7); }
+    .legal-page p, .legal-page li { line-height: 1.9; color: var(--muted, #a9b6cc); }
+    .legal-page ul { padding-inline-start: 22px; }
+    .legal-page .updated { color: var(--muted, #a9b6cc); font-size: 14px; }
+    .legal-page a { color: var(--accent, #38e0c7); }
+    .legal-page code { background: rgba(255,255,255,.08); padding: 2px 6px; border-radius: 6px; font-size: .88em; direction: ltr; display: inline-block; }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="container nav-inner">
+      <a class="brand" href="index.html"><span class="brand-name">DomainScout<span class="brand-pro">Pro</span></span></a>
+      <a class="btn btn-outline btn-sm" href="index.html">← العودة للرئيسية</a>
+    </nav>
+  </header>
+
+  <main class="legal-page">
+    <div class="container">
+      <div class="legal-card">
+        <h1>سياسة الخصوصية</h1>
+        <p class="updated">آخر تحديث: 3 ديسمبر 2026</p>
+
+        <p>توضّح هذه السياسة كيفية جمع بياناتك واستخدامها وحمايتها عند استخدامك لموقع وتطبيق <strong>DomainScout Pro</strong> وإضافة المتصفح (يُشار إليها بـ «نحن»). باستخدامك للخدمة، فإنك توافق على ما ورد هنا.</p>
+
+        <h2>1. البيانات التي نجمعها</h2>
+        <ul>
+          <li><strong>بيانات الفحص:</strong> أسماء النطاقات التي تبحث عنها، والنتائج العامة المرتبطة بها (WHOIS، DNS، حالة الموقع). تُرسل إلى خادمنا لإجراء التحليل.</li>
+          <li><strong>بيانات عامة مستخرجة:</strong> قد نستخرج عناوين بريد إلكتروني من صفحات ويب عامة مرتبطة بالنطاق الذي فحصته، لاستخدامها في رسائل البيع التي تنشئها أنت.</li>
+          <li><strong>بيانات محلية على جهازك:</strong> قائمة النطاقات المحفوظة، سجل البحث، إعدادات اللغة والثيم، ومفتاح API اختياري — تُخزّن على جهازك.</li>
+          <li><strong>بيانات إعلانية:</strong> إذا فعّلنا الإعلانات (AdMob)، قد يُستخدم معرّف الإعلانات الخاص بجهازك لعرض إعلانات ذات صلة، وفق سياسات Google.</li>
+          <li><strong>الملاحظات:</strong> أي رسالة أو بريد إلكتروني ترسله لنا عبر نموذج التواصل.</li>
+        </ul>
+
+        <h2>2. إضافة المتصفح (Chrome / Edge / Brave / Kiwi)</h2>
+        <p>الإضافة مبنية على Manifest V3 وتُثبَّت من متجر إضافات المتصفح. ما تفعله بالضبط:</p>
+        <ul>
+          <li><strong>الصلاحية <code>activeTab</code>:</strong> نقرأ رابط التبويب النشط <em>فقط</em> بعد ضغطك على أيقونة الإضافة أو على عنصر القائمة اليمنى. لا نقرأ سجل التصفح، ولا نراقب تنقّلك بين الصفحات.</li>
+          <li><strong>الصلاحية <code>storage</code>:</strong> نحفظ إعداداتك (رابط الخادم، اللغة)، وذاكرة نتائج مدتها 10 دقائق، وقائمة المراقبة — كلها محلياً على جهازك عبر <code>chrome.storage.local</code>.</li>
+          <li><strong>الصلاحية <code>contextMenus</code>:</strong> نضيف عنصر «تحليل هذا النطاق» إلى قائمة النقر الأيمن.</li>
+          <li><strong>ما يُرسل إلى الخادم:</strong> اسم النطاق المطلوب تحليله فقط. لا يُرسل عنوان الصفحة الكامل، ولا محتواها، ولا أي بيانات شخصية.</li>
+          <li><strong>ما لا نفعله:</strong> لا نقرأ محتوى الصفحات ولا النماذج ولا كلمات المرور، ولا نستخدم تحليلات أو متتبّعات أو إعلانات داخل الإضافة، ولا نحمّل أي كود بعيد (لا <code>eval</code> ولا سكربتات خارجية).</li>
+          <li><strong>خادم مخصّص:</strong> إن اخترت توجيه الإضافة إلى خادمك، يُطلب إذن المضيف وقتها فقط، وتخضع البيانات لسياسة خادمك.</li>
+          <li><strong>الحذف:</strong> حذف الإضافة أو مسح بياناتها من المتصفح يحذف كل ما خزّنته محلياً فوراً.</li>
+        </ul>
+
+        <h2>3. كيف نستخدم البيانات</h2>
+        <p>نستخدم البيانات لتقديم نتائج الفحص، وتقييم فرصة الربح، وتوليد الأسماء، وتحسين الخدمة ومنع إساءة الاستخدام. لا نبيع بياناتك الشخصية لأطراف ثالثة، ولا نستخدمها لأي غرض غير الغرض الأساسي للإضافة (تحليل النطاق وعرض مؤشراته).</p>
+
+        <h2>4. روابط الأفلييت</h2>
+        <p>تحتوي النتائج على روابط إلى مسجّلي نطاقات وأسواق بيع (مثل Namecheap وSedo). قد نحصل على عمولة عند إتمامك عملية شراء عبر هذه الروابط، دون أي تكلفة إضافية عليك. هذه الروابط تخضع لسياسات خصوصية المواقع المعنية.</p>
+
+        <h2>5. الاحتفاظ بالبيانات وحذفها</h2>
+        <p>البيانات المحلية تبقى على جهازك حتى تحذفها من قسم «الإعدادات» داخل التطبيق أو الإضافة. يمكنك طلب حذف أي بيانات أرسلتها إلينا عبر البريد: <a href="mailto:hello@domainscout.pro">hello@domainscout.pro</a>.</p>
+
+        <h2>6. أطفال</h2>
+        <p>الخدمة غير موجهة للأطفال دون 13 عاماً، ولا نجمع بياناتهم عن قصد.</p>
+
+        <h2>7. التغييرات</h2>
+        <p>قد نحدّث هذه السياسة من حين لآخر. سيتم نشر التغييرات في هذه الصفحة مع تحديث تاريخ «آخر تحديث».</p>
+
+        <h2>8. التواصل</h2>
+        <p>لأي استفسار حول الخصوصية: <a href="mailto:hello@domainscout.pro">hello@domainscout.pro</a>.</p>
+
+        <hr style="margin:48px 0;border:0;border-top:1px solid var(--border,#26385c)" />
+
+        <h1 id="english">Privacy Policy (English)</h1>
+        <p class="updated">Last updated: 3 December 2026</p>
+
+        <p>This policy explains how <strong>DomainScout Pro</strong> handles your data across the website, the Android app and the browser extension.</p>
+
+        <h2>1. Browser extension</h2>
+        <ul>
+          <li><strong><code>activeTab</code></strong> — the URL of the active tab is read only after you click the toolbar icon or the context-menu item. Browsing history is never read and no tab is monitored.</li>
+          <li><strong><code>storage</code></strong> — settings, a 10-minute result cache and your watchlist are stored locally with <code>chrome.storage.local</code>.</li>
+          <li><strong><code>contextMenus</code></strong> — adds the “Analyze this domain with DomainScout Pro” entry to the right-click menu.</li>
+          <li><strong>Data sent to the server</strong> — only the domain name you ask about. Never the full page URL, the page content or personal data.</li>
+          <li><strong>No remote code</strong> — no <code>eval</code>, no remote scripts, no WASM.</li>
+          <li><strong>No tracking</strong> — no analytics, no trackers, no ads inside the extension.</li>
+          <li><strong>Deletion</strong> — uninstalling the extension or clearing its data removes everything stored locally.</li>
+        </ul>
+
+        <h2>2. Data we process</h2>
+        <p>Domain names submitted for analysis and the public WHOIS/DNS/HTTP data derived from them; optional contact messages. We do not sell personal data or use it for purposes unrelated to analyzing domains.</p>
+
+        <h2>3. Affiliate links</h2>
+        <p>Results include links to registrars and marketplaces. We may earn a commission on purchases made through them, at no extra cost to you.</p>
+
+        <h2>4. Contact</h2>
+        <p><a href="mailto:hello@domainscout.pro">hello@domainscout.pro</a></p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

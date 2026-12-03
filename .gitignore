@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.env
+
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+app/android/key.properties
+app/android/app/*.jks
+app/android/app/debug.keystore
+
+# Web
+node_modules/
+
+# Flutter generated / machine-specific files
+app/.dart_tool/
+app/ios/Flutter/ephemeral/
+app/ios/Flutter/Generated.xcconfig
+app/ios/Flutter/flutter_export_environment.sh
+app/android/local.properties
+app/android/.gradle/
+
+# Build artifacts (do not commit binaries — use Releases)
+app/apk/
+app/build/
+build/app/
+dist/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store

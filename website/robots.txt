@@ -1,0 +1,9 @@
+# DomainScout Pro — robots.txt
+# Replace the host below if the site moves to another domain.
+User-agent: *
+Allow: /
+
+# Disallow API endpoints if the API is hosted on the same origin
+Disallow: /api/
+
+Sitemap: https://domainscoutpro.pages.dev/sitemap.xml

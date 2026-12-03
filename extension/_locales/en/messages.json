@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "DomainScout Pro — Domain Analyzer"
+  },
+  "appDesc": {
+    "message": "Analyze any domain you visit: flip score, status, value estimate, registrar and a watchlist. Works with the DomainScout Pro API."
+  },
+  "menuCheckSelection": {
+    "message": "Analyze this domain with DomainScout Pro"
+  },
+  "menuCheckPage": {
+    "message": "Analyze this site with DomainScout Pro"
+  }
+}

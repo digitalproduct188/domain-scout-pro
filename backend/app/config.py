@@ -1,0 +1,110 @@
+"""Application configuration loaded from environment variables / ``.env``.
+
+All settings have sensible defaults so the server works out of the box with
+``uvicorn app.main:app --host 0.0.0.0 --port 8000``.
+"""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from urllib.parse import quote
+
+from pydantic import field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# Defaults mirror the affiliate URLs used by the original domain_scout script.
+DEFAULT_REGISTER_URL = (
+    "https://www.namecheap.com/domains/registration/results/?domain={domain}"
+)
+DEFAULT_MARKET_URL = "https://sedo.com/search/?keyword={domain}"
+DEFAULT_TRADEMARK_URL = "https://tmsearch.uspto.gov/search/search-information"
+
+
+class Settings(BaseSettings):
+    """Typed environment settings."""
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+        extra="ignore",
+    )
+
+    APP_NAME: str = "DomainScout Pro"
+    VERSION: str = "2.1.0"
+    API_V1_PREFIX: str = "/api/v1"
+
+    # "*" (or an empty value) keeps CORS fully open for the public website.
+    ALLOWED_ORIGINS: list[str] = ["*"]
+
+    AFFILIATE_REGISTER_URL: str = DEFAULT_REGISTER_URL
+    AFFILIATE_MARKET_URL: str = DEFAULT_MARKET_URL
+    AFFILIATE_TAG: str = "YOURTAG"
+
+    # Reserved for a future distributed cache; in-memory cache is used by default.
+    REDIS_URL: str | None = None
+
+    FREE_DAILY_QUOTA: int = 100
+    PRO_DAILY_QUOTA: int = 1000
+    CACHE_TTL_SECONDS: int = 3600
+    DEBUG: bool = False
+
+    # Billing placeholders — replace in .env when Stripe / Play billing is wired up.
+    STRIPE_CHECKOUT_URL: str = "https://buy.stripe.com/test_domainscoutpro_pro"
+    PLAY_BILLING_URL: str = (
+        "https://play.google.com/store/apps/details?id=com.domainscoutpro"
+    )
+
+    @field_validator("ALLOWED_ORIGINS", mode="before")
+    @classmethod
+    def _parse_origins(cls, value: object) -> object:
+        """Accept ``ALLOWED_ORIGINS='*'`` or a comma separated list of origins."""
+        if value is None:
+            return ["*"]
+        if isinstance(value, str):
+            parts = [part.strip() for part in value.split(",") if part.strip()]
+            return parts or ["*"]
+        return value
+
+    @field_validator("FREE_DAILY_QUOTA", "PRO_DAILY_QUOTA", "CACHE_TTL_SECONDS")
+    @classmethod
+    def _non_negative(cls, value: object) -> int:
+        return max(0, int(value or 0))
+
+    def cors_origins(self) -> list[str]:
+        """Return origins for Starlette's CORS middleware."""
+        return list(self.ALLOWED_ORIGINS) or ["*"]
+
+    def affiliate_url(self, template: str, domain: str) -> str:
+        """Format an affiliate template for *domain* and append the tracking tag."""
+        try:
+            url = template.format(domain=quote(domain, safe=""))
+        except (KeyError, IndexError, ValueError):
+            url = template
+        tag = (self.AFFILIATE_TAG or "").strip()
+        if not tag or "aff=" in url.lower():
+            return url
+        separator = "&" if "?" in url else "?"
+        return f"{url}{separator}aff={quote(tag, safe='')}"
+
+    def register_url(self, domain: str) -> str:
+        return self.affiliate_url(self.AFFILIATE_REGISTER_URL, domain)
+
+    def market_url(self, domain: str) -> str:
+        return self.affiliate_url(self.AFFILIATE_MARKET_URL, domain)
+
+    def trademark_url(self, domain: str) -> str:
+        """USPTO trademark search pre-filled with the domain's brand name."""
+        brand = domain.split(".")[0] if "." in domain else domain
+        return f"{DEFAULT_TRADEMARK_URL}?q={quote(brand, safe='')}"
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    """Return the cached settings instance."""
+    return Settings()
+
+
+settings = get_settings()
+
+__all__ = ["Settings", "get_settings", "settings"]

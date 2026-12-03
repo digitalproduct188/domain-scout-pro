@@ -1,0 +1,46 @@
+buildscript {
+    ext.kotlin_version = '2.2.20'
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.11.1'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        // For Firebase / Crashlytics, uncomment and apply the plugin in app/build.gradle:
+        // classpath 'com.google.gms:google-services:4.4.2'
+        // For AdMob no Google Services plugin is required — only the App ID meta-data.
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = '../build'
+
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+
+tasks.register('clean', Delete) {
+    delete rootProject.buildDir
+}
+
+// ---------------------------------------------------------------------------
+// بعض إضافات Flutter الحديثة تأتي بسكربت Kotlin DSL (build.gradle.kts) يستخدم
+// امتداد `kotlin { }` لكنه يطبّق `com.android.library` فقط. Gradle يحتاج إضافة
+// Kotlin مطبّقة *قبل* ترجمة السكربت، لذا نطبّقها هنا لكل مشروع من هذا النوع.
+// ---------------------------------------------------------------------------
+subprojects { subproject ->
+    def script = subproject.buildFile
+    if (script != null && script.name == 'build.gradle.kts' && script.exists()
+            && script.text.contains('com.android.library')
+            && !script.text.contains('org.jetbrains.kotlin.android')
+            && !script.text.contains('kotlin-android')) {
+        subproject.pluginManager.apply('org.jetbrains.kotlin.android')
+    }
+}

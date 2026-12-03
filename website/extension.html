@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070e1d" />
+  <meta name="robots" content="index, follow" />
+  <title>إضافة كروم — DomainScout Pro</title>
+  <meta name="description" content="إضافة DomainScout Pro لمتصفح كروم: افحص أي نطاق تتصفحه بضغطة واحدة — درجة الاستثمار والحالة والقيمة والمسجّل وقائمة مراقبة." />
+  <link rel="canonical" href="https://domainscoutpro.pages.dev/extension.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DomainScout Pro — إضافة محلّل النطاقات لكروم" />
+  <meta property="og:description" content="اعرف قيمة أي نطاق أثناء التصفح: درجة الاستثمار، الحالة، القيمة المتوقعة، والمسجّل." />
+  <meta property="og:image" content="https://domainscoutpro.pages.dev/img/extension-popup.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1a36'/%3E%3Cpath d='M40 16H28a12 12 0 1 0 0 24h8' fill='none' stroke='%2338e0c7' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='40' r='7' fill='%23ffc857'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { background: var(--bg); color: var(--text); }
+    .ext-hero { padding: 128px 0 56px; position: relative; overflow: hidden; }
+    .ext-hero::before { content: ""; position: absolute; inset-inline-end: -10%; top: -30%; width: 640px; height: 640px; border-radius: 50%; background: radial-gradient(circle, rgba(56,224,199,.18), transparent 62%); pointer-events: none; }
+    .ext-hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; position: relative; }
+    .ext-hero h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.15; margin: 14px 0 16px; }
+    .ext-hero p.lead { color: var(--text-2); font-size: 1.02rem; max-width: 540px; margin-bottom: 26px; }
+    .ext-hero .ext-shot { justify-self: center; width: min(100%, 360px); border-radius: 18px; border: 1px solid var(--border-strong); box-shadow: 0 40px 80px -40px rgba(0,0,0,.85); }
+    .store-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .store-badge { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; border-radius: 12px; background: var(--gradient); color: #04141f; font-weight: 800; font-size: .95rem; }
+    .store-badge svg { width: 20px; height: 20px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 18px; font-size: .8rem; color: var(--muted); }
+    .meta-row span { display: inline-flex; align-items: center; gap: 6px; }
+    .plain-section { padding: 60px 0; }
+    .plain-section h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: 10px; }
+    .plain-section .sub { color: var(--text-2); max-width: 620px; margin-bottom: 30px; }
+    .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .shots figure { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: var(--surface-solid); }
+    .shots img { width: 100%; height: auto; display: block; }
+    .shots figcaption { padding: 12px 14px; font-size: .82rem; color: var(--text-2); }
+    .perm-table { width: 100%; border-collapse: collapse; font-size: .87rem; }
+    .perm-table th, .perm-table td { text-align: start; padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .perm-table th { color: var(--muted); font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+    .perm-table td code { background: rgba(255,255,255,.07); padding: 2px 7px; border-radius: 6px; direction: ltr; display: inline-block; font-size: .85em; }
+    .steps-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .mini-card { padding: 22px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
+    .mini-card h3 { font-size: 1rem; margin-bottom: 8px; }
+    .mini-card p { color: var(--text-2); font-size: .88rem; line-height: 1.8; }
+    .mini-card .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: rgba(56,224,199,.14); color: var(--teal); font-weight: 900; font-size: .8rem; margin-bottom: 12px; }
+    .ext-footer { padding: 40px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: .82rem; }
+    .ext-footer a { color: var(--text-2); }
+    .ext-footer a:hover { color: var(--teal); }
+    .ext-faq { display: flex; flex-direction: column; gap: 12px; }
+    .ext-faq details { padding: 16px 18px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+    .ext-faq summary { cursor: pointer; font-weight: 700; font-size: .93rem; }
+    .ext-faq p { margin-top: 10px; color: var(--text-2); font-size: .88rem; line-height: 1.85; }
+    @media (max-width: 900px) {
+      .ext-hero { padding-top: 104px; }
+      .ext-hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .shots, .steps-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+
+  <header class="site-header" id="top">
+    <div class="container nav-shell">
+      <a class="brand" href="index.html" aria-label="DomainScout Pro">
+        <span class="brand-mark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 5h5a5 5 0 0 1 0 10h-3"/><circle cx="8" cy="15" r="3"/><path d="m16 18 3 3"/></svg></span>
+        <span class="brand-name">DomainScout<span class="brand-pro">Pro</span></span>
+      </a>
+      <div style="display:flex;align-items:center;gap:10px">
+        <a class="btn btn-outline btn-sm" href="index.html">← الرئيسية</a>
+        <a class="btn btn-primary btn-sm" href="#install">ثبّت الإضافة</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="ext-hero">
+      <div class="container ext-hero-grid">
+        <div>
+          <span class="section-kicker">إضافة المتصفح · Manifest V3</span>
+          <h1>اعرف قيمة أي نطاق<br />وأنت تتصفّحه</h1>
+          <p class="lead">
+            اضغط أيقونة DomainScout Pro على أي موقع، واحصل في ثوانٍ على درجة الاستثمار،
+            الحالة، القيمة المتوقعة، المسجّل، وتاريخ الانتهاء — مع قائمة مراقبة محلية وروابط شراء مباشرة.
+          </p>
+          <div class="store-row">
+            <a class="store-badge" id="storeLink" href="https://chromewebstore.google.com/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M12 8.4h8.4M8.9 13.8 4.7 6.5M15.1 13.8l-4.2 7.3"/></svg>
+              أضف إلى Chrome
+            </a>
+            <a class="btn btn-ghost" href="privacy.html#english">سياسة الخصوصية</a>
+          </div>
+          <div class="meta-row">
+            <span>✓ مجانية بالكامل</span>
+            <span>✓ بلا حساب أو تسجيل</span>
+            <span>✓ عربي / English</span>
+            <span>✓ بلا متتبّعات</span>
+          </div>
+        </div>
+        <img class="ext-shot" src="img/extension-popup.png" alt="واجهة إضافة DomainScout Pro داخل المتصفح" width="380" height="470" />
+      </div>
+    </section>
+
+    <section class="plain-section" aria-labelledby="whatTitle">
+      <div class="container">
+        <h2 id="whatTitle">ما الذي تحصل عليه؟</h2>
+        <p class="sub">كل ما تحتاجه لاتخاذ قرار سريع في اسم نطاق صادفته، دون فتح تبويب آخر.</p>
+        <div class="steps-row">
+          <article class="mini-card">
+            <span class="num">01</span>
+            <h3>درجة الاستثمار (Flip Score)</h3>
+            <p>رقم من 0 إلى 100 يلخّص جدوى الاستثمار في النطاق: قوة الاسم، الطول، الامتداد، حالة الموقع، وقرب الانتهاء.</p>
+          </article>
+          <article class="mini-card">
+            <span class="num">02</span>
+            <h3>الحالة والقيمة</h3>
+            <p>متاح، للبيع، مُوقَف، مطوّر، أو منتهٍ — مع نطاق سعر تقديري ومستوى ثقة مبني على بيانات WHOIS وDNS وHTTP.</p>
+          </article>
+          <article class="mini-card">
+            <span class="num">03</span>
+            <h3>بيانات التسجيل</h3>
+            <p>المسجّل، تاريخ الإنشاء، تاريخ الانتهاء، والأيام المتبقية — مع روابط جاهزة للتسجيل أو الشراء من السوق.</p>
+          </article>
+          <article class="mini-card">
+            <span class="num">04</span>
+            <h3>قائمة المراقبة</h3>
+            <p>احفظ النطاقات التي تدرسها بضغطة واحدة، وارجع إليها من تبويب «المراقبة» داخل الإضافة.</p>
+          </article>
+          <article class="mini-card">
+            <span class="num">05</span>
+            <h3>نسخ رسالة بيع</h3>
+            <p>رسالة تواصل جاهزة بالعربية أو الإنجليزية تعرض النطاق وقيمته، تنسخها بضغطة وترسلها للمالك.</p>
+          </article>
+          <article class="mini-card">
+            <span class="num">06</span>
+            <h3>خصوصية كاملة</h3>
+            <p>لا تحليلات ولا إعلانات ولا كود بعيد. يُرسل اسم النطاق فقط، وكل شيء آخر يبقى على جهازك.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="plain-section" aria-labelledby="shotsTitle">
+      <div class="container">
+        <h2 id="shotsTitle">لقطات من الإضافة</h2>
+        <p class="sub">الواجهة الحقيقية كما تظهر في المتصفح.</p>
+        <div class="shots">
+          <figure><img src="img/extension-1.png" alt="تحليل نطاق داخل الإضافة" loading="lazy" /><figcaption>تحليل كامل بضغطة واحدة</figcaption></figure>
+          <figure><img src="img/extension-2.png" alt="قائمة المراقبة داخل الإضافة" loading="lazy" /><figcaption>قائمة المراقبة المحلية</figcaption></figure>
+          <figure><img src="img/extension-3.png" alt="الواجهة العربية من اليمين لليسار" loading="lazy" /><figcaption>واجهة عربية كاملة RTL</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="plain-section" id="install" aria-labelledby="installTitle">
+      <div class="container">
+        <h2 id="installTitle">كيف تثبّتها؟</h2>
+        <p class="sub">دقيقة واحدة على الكمبيوتر، أو نفس الخطوات على Kiwi Browser على أندرويد.</p>
+        <div class="steps-row">
+          <article class="mini-card">
+            <span class="num">1</span>
+            <h3>من متجر كروم</h3>
+            <p>افتح صفحة الإضافة في Chrome Web Store واضغط «Add to Chrome» ثم «Add extension».</p>
+          </article>
+          <article class="mini-card">
+            <span class="num">2</span>
+            <h3>ثبّتها يدوياً (للتجربة)</h3>
+            <p>من <code>chrome://extensions</code> فعّل «Developer mode» ثم «Load unpacked» واختر مجلد <code>extension/</code>.</p>
+          </article>
+          <article class="mini-card">
+            <span class="num">3</span>
+            <h3>على أندرويد</h3>
+            <p>في Kiwi Browser: القائمة ← Extensions ← تحميل من ملف ZIP الخاص بالإضافة، ثم افتح أي موقع.</p>
+          </article>
+        </div>
+        <p class="sub" style="margin-top:24px;margin-bottom:0">
+          بعد التثبيت: افتح أي موقع، اضغط الأيقونة، وستظهر النتيجة. يمكنك تثبيت الأيقونة على الشريط من قائمة الإضافات
+          (<code>&#9734;</code> / Pin) للوصول بضغطة واحدة.
+        </p>
+      </div>
+    </section>
+
+    <section class="plain-section" aria-labelledby="permTitle">
+      <div class="container">
+        <h2 id="permTitle">الصلاحيات ولماذا نحتاجها</h2>
+        <p class="sub">ثلاث صلاحيات فقط، وكل واحدة لها سبب واضح ومباشر.</p>
+        <table class="perm-table">
+          <thead><tr><th>الصلاحية</th><th>السبب</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code>activeTab</code></td>
+              <td>لقراءة رابط التبويب النشط بعد ضغطك على الأيقونة أو عنصر القائمة اليمنى فقط. لا نقرأ سجل التصفح ولا نراقب تنقّلك.</td>
+            </tr>
+            <tr>
+              <td><code>storage</code></td>
+              <td>لحفظ إعداداتك (رابط الخادم واللغة)، وذاكرة نتائج مدتها 10 دقائق، وقائمة المراقبة — محلياً على جهازك.</td>
+            </tr>
+            <tr>
+              <td><code>contextMenus</code></td>
+              <td>لإضافة «تحليل هذا النطاق» إلى قائمة النقر الأيمن عند تحديد نص يحتوي نطاقاً.</td>
+            </tr>
+            <tr>
+              <td>الوصول إلى نطاق الـ API</td>
+              <td>لإرسال اسم النطاق إلى خدمة التحليل وإرجاع النتيجة. هذا هو الغرض الوحيد للإضافة.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="sub" style="margin-top:22px;margin-bottom:0">
+          لا تطلب الإضافة صلاحية <code>&lt;all_urls&gt;</code> ولا <code>tabs</code> ولا <code>history</code>.
+          إن أردت استخدام خادمك الخاص، يُطلب إذن المضيف وقت الحفظ فقط.
+        </p>
+      </div>
+    </section>
+
+    <section class="plain-section" aria-labelledby="faqExtTitle">
+      <div class="container">
+        <h2 id="faqExtTitle">أسئلة شائعة</h2>
+        <div class="ext-faq">
+          <details>
+            <summary>هل الإضافة مجانية؟</summary>
+            <p>نعم، مجانية بالكامل بلا حساب ولا اشتراك. الخادم يعمل على طبقة مجانية وقد يحتاج ثوانٍ ليستيقظ في أول طلب.</p>
+          </details>
+          <details>
+            <summary>هل تعمل على Firefox وEdge وBrave؟</summary>
+            <p>نعم. الإضافة مبنية على Manifest V3 وتعمل على المتصفحات المبنية على Chromium (Edge، Brave، Opera، Vivaldi، Kiwi). لـ Firefox يكفي تعديل صغير في المانيفست عند النشر هناك.</p>
+          </details>
+          <details>
+            <summary>هل ترى الإضافة محتوى الصفحات التي أزورها؟</summary>
+            <p>لا. نقرأ رابط التبويب فقط عند ضغطك على الأيقونة، ونستخرج منه اسم النطاق. لا نقرأ النصوص أو النماذج أو كلمات المرور.</p>
+          </details>
+          <details>
+            <summary>ماذا يحدث إذا كان الخادم متوقفاً؟</summary>
+            <p>تعرض الإضافة آخر نتيجة محفوظة إن وُجدت، مع تنبيه واضح. النتائج تُحفظ محلياً لمدة 10 دقائق لتقليل الطلبات.</p>
+          </details>
+          <details>
+            <summary>كيف أحذف بياناتي؟</summary>
+            <p>من صفحة الإعدادات داخل الإضافة اضغط «مسح البيانات»، أو احذف الإضافة من المتصفح — يُحذف كل شيء محلياً فوراً.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <div class="cta-panel">
+          <div class="cta-glow" aria-hidden="true"></div>
+          <span class="section-kicker">جاهز للتجربة</span>
+          <h2>ثبّت الإضافة وافحص نطاقك الأول</h2>
+          <p>لا تسجيل، لا بطاقة، لا إعلانات. فقط اضغط الأيقونة على أي موقع.</p>
+          <a class="btn btn-gold btn-lg" href="https://chromewebstore.google.com/" target="_blank" rel="noopener noreferrer">أضف إلى Chrome</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ext-footer">
+    <div class="container" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center">
+      <p>© <span id="year">2026</span> DomainScout Pro — جميع الحقوق محفوظة.</p>
+      <p style="display:flex;flex-wrap:wrap;gap:16px;margin:0">
+        <a href="index.html">الرئيسية</a>
+        <a href="privacy.html">سياسة الخصوصية</a>
+        <a href="terms.html">الشروط والأحكام</a>
+        <a href="mailto:hello@domainscout.pro">تواصل معنا</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

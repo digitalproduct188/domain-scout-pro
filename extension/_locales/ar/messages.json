@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "DomainScout Pro — محلّل النطاقات"
+  },
+  "appDesc": {
+    "message": "افحص أي نطاق تزوره: درجة الاستثمار، الحالة، القيمة المتوقعة، المسجّل، وقائمة مراقبة. يعمل مع واجهة DomainScout Pro."
+  },
+  "menuCheckSelection": {
+    "message": "افحص هذا النطاق مع DomainScout Pro"
+  },
+  "menuCheckPage": {
+    "message": "افحص هذا الموقع مع DomainScout Pro"
+  }
+}

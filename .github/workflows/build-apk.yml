@@ -1,0 +1,142 @@
+name: Build DomainScout Pro APK
+
+# يبني التطبيق تلقائياً ويعطيك روابط تحميل للـ APK.
+# اقرأ docs/APK_DOWNLOAD.md للخطوات كاملة.
+
+on:
+  workflow_dispatch:        # يمكن تشغيله يدوياً من تبويب Actions
+    inputs:
+      api_base_url:
+        description: 'Backend base URL (overrides the API_BASE_URL secret)'
+        required: false
+        default: ''
+      enable_pro_test:
+        description: 'Enable the local Pro test switch (true/false)'
+        required: false
+        default: 'true'
+  push:
+    branches: [main, master]
+    paths:
+      - 'app/**'
+      - '.github/workflows/build-apk.yml'
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: write           # مطلوب لإنشاء Release عند دفع وسم v*
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Resolve build configuration
+        env:
+          SECRET_API_BASE: ${{ secrets.API_BASE_URL }}
+          SECRET_AFFILIATE_TAG: ${{ secrets.AFFILIATE_TAG }}
+        run: |
+          URL="${{ github.event.inputs.api_base_url }}"
+          if [ -z "$URL" ]; then URL="$SECRET_API_BASE"; fi
+          if [ -z "$URL" ]; then URL="http://10.0.2.2:8000/api/v1"; fi
+          PRO="${{ github.event.inputs.enable_pro_test }}"
+          if [ -z "$PRO" ]; then PRO="true"; fi
+          echo "API_BASE_URL=$URL" >> "$GITHUB_ENV"
+          echo "AFFILIATE_TAG=${SECRET_AFFILIATE_TAG:-YOURTAG}" >> "$GITHUB_ENV"
+          echo "ENABLE_PRO_TEST=$PRO" >> "$GITHUB_ENV"
+          echo "API_BASE_URL=$URL" >> "$GITHUB_STEP_SUMMARY"
+          echo "ENABLE_PRO_TEST=$PRO" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Install dependencies
+        working-directory: app
+        run: flutter pub get
+
+      - name: Analyze (non-blocking)
+        working-directory: app
+        run: flutter analyze || true
+
+      - name: Build release APKs (split per ABI)
+        working-directory: app
+        run: |
+          flutter build apk --release --split-per-abi \
+            --dart-define=API_BASE_URL="$API_BASE_URL" \
+            --dart-define=AFFILIATE_TAG="$AFFILIATE_TAG" \
+            --dart-define=ENABLE_PRO_TEST="$ENABLE_PRO_TEST"
+
+      - name: Build universal APK (works on every ABI)
+        working-directory: app
+        run: |
+          flutter build apk --release \
+            --dart-define=API_BASE_URL="$API_BASE_URL" \
+            --dart-define=AFFILIATE_TAG="$AFFILIATE_TAG" \
+            --dart-define=ENABLE_PRO_TEST="$ENABLE_PRO_TEST"
+
+      - name: Collect APKs
+        run: |
+          mkdir -p artifacts
+          cp app/build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk artifacts/DomainScoutPro-armv7.apk
+          cp app/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk artifacts/DomainScoutPro-arm64.apk
+          cp app/build/app/outputs/flutter-apk/app-x86_64-release.apk artifacts/DomainScoutPro-x86_64.apk
+          cp app/build/app/outputs/flutter-apk/app-release.apk artifacts/DomainScoutPro-universal.apk
+          ls -lh artifacts/
+
+      - name: Upload APK artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: DomainScoutPro-APKs
+          path: artifacts/*.apk
+          retention-days: 90
+
+      - name: Build App Bundle for Google Play
+        working-directory: app
+        run: |
+          flutter build appbundle --release \
+            --dart-define=API_BASE_URL="$API_BASE_URL" \
+            --dart-define=AFFILIATE_TAG="$AFFILIATE_TAG" \
+            --dart-define=ENABLE_PRO_TEST="$ENABLE_PRO_TEST"
+
+      - name: Upload AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DomainScoutPro-AAB
+          path: app/build/app/outputs/bundle/release/app-release.aab
+          retention-days: 90
+
+  release:
+    # عند دفع وسم مثل v2.1.0 ينشأ Release بروابط تحميل دائمة للـ APK
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: DomainScoutPro-APKs
+          path: artifacts
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*.apk
+          generate_release_notes: true
+          body: |
+            ## DomainScout Pro — تحميل التطبيق
+            - `DomainScoutPro-arm64.apk` — لمعظم الهواتف الحديثة (ARM64) ✅ الأفضل
+            - `DomainScoutPro-armv7.apk` — للأجهزة القديمة 32-bit
+            - `DomainScoutPro-x86_64.apk` — للمحاكيات/المعالجات x86
+
+            > ملاحظة: يجب ضبط رابط السيرفر الحقيقي عبر الـ Secret `API_BASE_URL`
+            > قبل البناء، وإلا سيعمل التطبيق على رابط المحاكي فقط.

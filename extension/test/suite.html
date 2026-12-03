@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DomainScout Pro — UI test suite</title>
+  <style>
+    body { margin: 0; background: #04070f; color: #e8eefc; font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+    header { padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,.1); display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+    h1 { font-size: 15px; margin: 0; }
+    #summary { color: #8fa3c8; }
+    #summary b { color: #2ee6a8; }
+    main { display: flex; gap: 20px; padding: 16px 20px; flex-wrap: wrap; }
+    iframe { width: 420px; height: 820px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; background: #04070f; }
+    #log { flex: 1; min-width: 320px; white-space: pre-wrap; line-height: 1.6; }
+    .pass { color: #2ee6a8; }
+    .fail { color: #ff6b6b; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>DomainScout Pro — popup UI test suite</h1>
+    <span id="summary">running…</span>
+  </header>
+  <main>
+    <iframe id="frame" title="popup under test"></iframe>
+    <div id="log"></div>
+  </main>
+
+  <script type="module">
+    const frame = document.getElementById('frame');
+    const logNode = document.getElementById('log');
+    const summaryNode = document.getElementById('summary');
+    const results = [];
+
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    function log(text, cls = '') {
+      const line = document.createElement('div');
+      if (cls) line.className = cls;
+      line.textContent = text;
+      logNode.append(line);
+    }
+
+    function load(url) {
+      return new Promise((resolve) => {
+        frame.onload = () => resolve(frame.contentWindow);
+        frame.src = url;
+      });
+    }
+
+    async function waitSettled(win, timeout = 20000) {
+      const started = Date.now();
+      while (Date.now() - started < timeout) {
+        const doc = win.document;
+        const loading = doc.getElementById('state-loading');
+        const visible = ['state-result', 'state-error', 'state-empty'].some((id) => {
+          const el = doc.getElementById(id);
+          return el && !el.hidden;
+        });
+        if (loading && loading.hidden && visible) return true;
+        await sleep(120);
+      }
+      throw new Error('timeout: popup never left the loading state');
+    }
+
+    async function runCase(spec) {
+      const win = await load(spec.url);
+      await waitSettled(win);
+      if (spec.after) await spec.after(win);
+
+      const doc = win.document;
+      const failures = [];
+      for (const [label, fn] of Object.entries(spec.checks)) {
+        let actual;
+        try {
+          actual = fn(doc, win);
+        } catch (err) {
+          actual = 'threw: ' + err.message;
+        }
+        const ok = actual === true;
+        if (!ok) failures.push(`${label} → ${JSON.stringify(actual)}`);
+      }
+      const pass = failures.length === 0;
+      results.push({ name: spec.name, pass, failures });
+      log(`${pass ? 'PASS' : 'FAIL'}  ${spec.name}${pass ? '' : '\n      ' + failures.join('\n      ')}`, pass ? 'pass' : 'fail');
+      summaryNode.innerHTML = `<b>${results.filter((r) => r.pass).length}</b> / ${results.length} passed`;
+      await sleep(150);
+      return pass;
+    }
+
+    const text = (id) => (doc) => (doc.getElementById(id).textContent || '').trim();
+    const shown = (id) => (doc) => doc.getElementById(id).hidden === false;
+
+    const cases = [
+      {
+        name: 'EN — successful analysis renders every field',
+        url: 'preview.html?clean=1&mode=ok',
+        checks: {
+          'result visible': shown('state-result'),
+          'domain shown': (d) => text('current-domain')(d) === 'example.com',
+          'score = 78': (d) => text('score-value')(d) === '78',
+          'ring score variable': (d) => d.getElementById('score-ring').style.getPropertyValue('--score') === '78',
+          'status = Developed': (d) => text('status-badge')(d) === 'Developed',
+          'status colour class': (d) => d.getElementById('status-badge').classList.contains('dev'),
+          'tier filled': (d) => text('tier')(d) === 'Premium Gem',
+          'value shown': (d) => shown('est-value')(d) && text('est-value')(d).includes('1,800'),
+          'registrar filled': (d) => text('m-registrar')(d).includes('IANA'),
+          'days left': (d) => text('m-days')(d) === '253',
+          'confidence label': (d) => text('m-confidence')(d) === 'high',
+          'register button visible': shown('btn-register'),
+          'pitch button visible': shown('btn-pitch'),
+          'watch button idle': (d) => text('btn-watch')(d) === 'Add to watchlist',
+          'direction ltr': (d) => d.documentElement.dir === 'ltr',
+          'cached note hidden': (d) => d.getElementById('cached-note').hidden === true
+        }
+      },
+      {
+        name: 'AR — full RTL translation',
+        url: 'preview.html?clean=1&mode=ok&lang=ar',
+        checks: {
+          'direction rtl': (d) => d.documentElement.dir === 'rtl',
+          'lang attr': (d) => d.documentElement.lang === 'ar',
+          'status translated': (d) => text('status-badge')(d) === 'مطوّر',
+          'watch button translated': (d) => text('btn-watch')(d) === 'أضف إلى المراقبة',
+          'metric label translated': (d) => d.querySelector('[data-i18n="registrar"]').textContent === 'المسجّل',
+          'tab translated': (d) => d.querySelector('.tab').textContent.trim() === 'التحليل'
+        }
+      },
+      {
+        name: 'Server error 500 surfaces a readable message',
+        url: 'preview.html?clean=1&mode=error',
+        checks: {
+          'error visible': shown('state-error'),
+          'title has code': (d) => text('error-title')(d).includes('(500)'),
+          'status shown': (d) => text('error-detail')(d) === 'HTTP 500',
+          'retry visible': shown('btn-error-retry')
+        }
+      },
+      {
+        name: 'Quota 429 shows the upgrade hint',
+        url: 'preview.html?clean=1&mode=quota',
+        checks: {
+          'error visible': shown('state-error'),
+          'quota message': (d) => text('error-title')(d).toLowerCase().includes('quota')
+        }
+      },
+      {
+        name: 'Offline without cache shows network error',
+        url: 'preview.html?clean=1&mode=offline',
+        checks: {
+          'error visible': shown('state-error'),
+          'network message': (d) => text('error-title')(d).toLowerCase().includes('network')
+        }
+      },
+      {
+        name: 'Offline with cache falls back to the saved result',
+        url: 'preview.html?clean=1&mode=offline&cache=1',
+        checks: {
+          'result visible': shown('state-result'),
+          'cached note visible': shown('cached-note'),
+          'score kept': (d) => text('score-value')(d) === '78'
+        }
+      },
+      {
+        name: 'Restricted chrome:// page is explained',
+        url: 'preview.html?clean=1&mode=ok&url=chrome%3A%2F%2Fextensions',
+        checks: {
+          'empty state visible': shown('state-empty'),
+          'hint mentions chrome://': (d) => text('empty-sub')(d).includes('chrome://')
+        }
+      },
+      {
+        name: 'Watchlist lists saved domains and deletes one',
+        url: 'preview.html?clean=1&mode=ok&watched=1',
+        checks: {
+          'counter = 3': (d) => text('watch-count')(d) === '3',
+          'three rows': (d) => d.querySelectorAll('.watch-item').length === 3,
+          'scores rendered': (d) => [...d.querySelectorAll('.watch-score')].map((n) => n.textContent).join(',') === '78,86,54'
+        },
+        after: async (win) => {
+          win.document.querySelector('[data-view="watchlist"]').click();
+          await sleep(250);
+        }
+      },
+      {
+        name: 'Add / remove watch toggles button state',
+        url: 'preview.html?clean=1&mode=ok',
+        checks: {
+          'added': (d) => text('btn-watch')(d) === 'Remove from watchlist',
+          'counter = 1': (d) => text('watch-count')(d) === '1'
+        },
+        after: async (win) => {
+          const btn = win.document.getElementById('btn-watch');
+          btn.click();
+          await sleep(200);
+        }
+      },
+      {
+        name: 'Layout: 380px popup, no overflow',
+        url: 'preview.html?clean=1&mode=ok',
+        checks: {
+          'stage width 380': (d) => d.getElementById('stage').offsetWidth === 380,
+          'app fits 600px': (d) => d.querySelector('.app').offsetHeight <= 610,
+          'ring has gradient': (d) => getComputedStyle(d.getElementById('score-ring')).backgroundImage.includes('conic-gradient'),
+          'no horizontal scroll': (d) => d.body.scrollWidth <= 420,
+          'content not clipped': (d) => d.getElementById('content').scrollHeight <= 601
+        }
+      },
+      {
+        name: 'Slow API shows the "waking up" hint',
+        url: 'preview.html?clean=1&mode=slow',
+        checks: {
+          'waking hint shown': (d) => text('loading-sub')(d).toLowerCase().includes('waking')
+        },
+        after: async (win) => {
+          await sleep(6600);
+          await waitSettled(win, 20000);
+        }
+      }
+    ];
+
+    let failed = 0;
+    for (const spec of cases) {
+      try {
+        const pass = await runCase(spec);
+        if (!pass) failed += 1;
+      } catch (err) {
+        failed += 1;
+        results.push({ name: spec.name, pass: false, failures: ['crashed: ' + err.message] });
+        log(`FAIL  ${spec.name}\n      crashed: ${err.message}`, 'fail');
+      }
+      summaryNode.textContent = `${results.length - failed} / ${results.length} passed`;
+    }
+
+    const payload = {
+      summary: `${results.length - failed}/${results.length} passed`,
+      passed: results.length - failed,
+      total: results.length,
+      userAgent: navigator.userAgent,
+      results
+    };
+    document.title = `DS-TEST ${payload.summary}`;
+    summaryNode.innerHTML = `<b>${payload.passed}</b> / ${payload.total} passed`;
+    log(`\nDONE — ${payload.summary}`, failed ? 'fail' : 'pass');
+
+    try {
+      await fetch('/report', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } catch (err) {
+      log('could not POST report: ' + err.message);
+    }
+  </script>
+</body>
+</html>
