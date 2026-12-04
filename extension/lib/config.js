@@ -6,7 +6,7 @@ export const VERSION = '1.0.0';
 export const DEFAULT_API_BASE = 'https://domainscout-api.onrender.com/api/v1';
 
 /** Public website. Change this once the website is deployed. */
-export const SITE_URL = 'https://digitalproduct188.github.io/domain-scout-pro';
+export const SITE_URL = 'https://domain-scout-pro.pages.dev';
 
 /** Privacy page shipped inside the extension (always reachable offline). */
 export const PRIVACY_PAGE = 'privacy.html';

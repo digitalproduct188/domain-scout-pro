@@ -33,10 +33,7 @@ jobs:
       - name: Point canonical/OG/sitemap URLs at the Pages host
         run: |
           PAGES_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}"
-          # Replace whatever placeholder host is committed, keeping any trailing path.
-          for host in "https://digitalproduct188.github.io/domain-scout-pro" "https://domainscoutpro.pages.dev" "https://example.com"; do
-            sed -i "s|${host}|${PAGES_URL}|g" website/*.html website/sitemap.xml website/robots.txt
-          done
+          SITE_URL="$PAGES_URL" node website/scripts/set_site_url.mjs
           # Leftover-placeholder check (informational only).
           grep -rn "https://example.com\|pages.dev" website/*.html website/sitemap.xml website/robots.txt || true
 
