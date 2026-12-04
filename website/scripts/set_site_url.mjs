@@ -31,7 +31,7 @@ const KNOWN_HOSTS = [
 ];
 
 const siteUrl = (process.env.SITE_URL || DEFAULT_SITE_URL).trim().replace(/\/+$/, '');
-if (!/^https?:\/\/[^/\s]+$/.test(siteUrl)) {
+if (!/^https?:\/\/[^/\s]+(\/[^\s]*)?$/.test(siteUrl)) {
   console.error(`set_site_url: invalid SITE_URL "${siteUrl}"`);
   process.exit(1);
 }
