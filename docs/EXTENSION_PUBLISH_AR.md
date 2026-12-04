@@ -6,7 +6,7 @@
 
 ```
 الترتيب الإلزامي:
-~~GitHub~~ ✅  →  Render (الخادم)  →  ~~الموقع~~ ✅  →  ضبط الإضافة  →  الحساب (5$)  →  الرفع
+~~GitHub~~ ✅  →  ~~Render (الخادم)~~ ✅  →  ~~الموقع~~ ✅  →  ضبط الإضافة  →  الحساب (5$)  →  الرفع
 ```
 
 > ⏱️ الوقت المتوقع: 60–90 دقيقة عمل + 1–3 أيام مراجعة من Google.
@@ -52,7 +52,7 @@
 
 ---
 
-## 2) نشر الخادم على Render
+## 2) نشر الخادم على Render — ✅ تم
 
 1. [render.com](https://render.com) → سجّل بحساب GitHub.
 2. **New +** → **Blueprint** → اختر المستودع → **Apply**.
@@ -63,7 +63,7 @@
 
 ```bash
 curl -s https://domainscout-api.onrender.com/api/v1/health
-# {"status":"ok","version":"2.1.0", ...}
+# {"status":"ok","version":"2.1.0","timestamp":"..."}
 ```
 
 اختبار تحليل حقيقي:
@@ -78,6 +78,22 @@ curl -s -X POST https://domainscout-api.onrender.com/api/v1/check \
 
 > أول طلب بعد 15 دقيقة خمول يستغرق ~30–60 ثانية (الخادم المجاني ينام).
 > الإضافة تعرض «جارٍ إيقاظ الخادم…» أثناء ذلك، وهذا مقبول في المراجعة.
+
+### ⚠️ خطأ وقع فعلاً عند أول نشر (لا تعده)
+
+أول نشر خرج بـ `Exited with status 1` وبقي الاتصال معلّقاً، والسبب:
+
+```
+SettingsError: error parsing value for field "ALLOWED_ORIGINS"
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+```
+
+`pydantic-settings` يفكّ ترميز حقول `list[str]` كـ JSON **قبل** تشغيل الـ
+validators، و`ALLOWED_ORIGINS=*` ليس JSON صالحاً. الحل المطبّق: الحقل صار
+`str` والتحليل يتم في `Settings.cors_origins()` (يقبل `*` أو قائمة مفصولة
+بفواصل أو مصفوفة JSON). ويوجد الآن
+`.github/workflows/backend-check.yml` يشغّل `backend/scripts/smoke_test.py`
+بنفس متغيرات Render على Python 3.11 لمنع تكرار الخطأ.
 
 **ملاحظات إعداد (من `render.yaml`):**
 
