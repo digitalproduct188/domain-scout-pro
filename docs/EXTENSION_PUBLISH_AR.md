@@ -117,6 +117,18 @@ https://digitalproduct188.github.io/domain-scout-pro/
 `.github/workflows/deploy-website.yml` وينشر المجلد. لا حاجة لأي إعداد يدوي
 (تم تفعيل Pages بمصدر **GitHub Actions** مرة واحدة).
 
+> ⚠️ **إذا ظهر 404 لكل الصفحات فجأة:** GitHub يكون قد عطّل Pages على المستودع
+> (يحدث تلقائياً أحياناً). تحقّق وأعد التفعيل:
+>
+> ```bash
+> curl -s -X POST -H "Authorization: Bearer $TOKEN" \
+>   https://api.github.com/repos/digitalproduct188/domain-scout-pro/pages \
+>   -d '{"build_type":"workflow"}'
+> ```
+>
+> ثم أعد تشغيل الـ workflow. أضفنا `enablement: true` إلى `configure-pages`
+> ليُصلح نفسه في المرات القادمة.
+
 **بديل (نطاق مخصص أو Cloudflare Pages):** Workers & Pages → Create → Pages →
 Connect to Git → اختَر المستودع → Framework: None، Build command: فارغ،
 Build output directory: `website`.
