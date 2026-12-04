@@ -34,7 +34,7 @@ export ANDROID_SDK_ROOT="$ANDROID_HOME"
 #!/data/data/com.termux/files/usr/bin/bash
 ```
 
-كذلك أُضيف في `android/gradle.properties`:
+كذلك أُضيف إلى **`$HOME/.gradle/gradle.properties`** (خاص بالجهاز، غير مرفوع):
 
 ```properties
 android.aapt2FromMavenOverride=/data/data/com.termux/files/usr/opt/android-sdk/build-tools/35.0.0/aapt2
@@ -90,13 +90,17 @@ Unresolved reference: kotlin / compilerOptions / jvmTarget
 ونُفّذ الأمر نفسه للمنصة **36** (`platform-36_r02.zip`) لأن إضافتي
 `shared_preferences_android` و`url_launcher_android` تطلبان SDK 36.
 
-ولمنع أي انتظار شبكي لاحق، أُضيف إلى `android/gradle.properties`:
+ولمنع أي انتظار شبكي لاحق، أُضيفت إلى **`$HOME/.gradle/gradle.properties`**:
 
 ```properties
 org.gradle.offline=true
 android.builder.sdkDownload=false
 cmake.dir=/data/data/com.termux/files/usr/opt/android-sdk/cmake/3.22.1
 ```
+
+> ⚠️ هذه الأسطر الخاصة بالهاتف **لا تُرفع إلى GitHub**: `app/android/gradle.properties`
+> المرفوع نظيف، لأن `org.gradle.offline=true` و`aapt2FromMavenOverride` (مسار Termux)
+> يمنعان بناء GitHub Actions. ضعها في `$HOME/.gradle/gradle.properties` فقط.
 
 وهناك CMake 3.30.5 (ARM64) مثبت في `$ANDROID_HOME/cmake`، لكن AGP يطلب
 المسار `cmake/3.22.1/bin/cmake`، فأُنشئ رابط رمزي:
