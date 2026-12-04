@@ -1,5 +1,9 @@
 # 🚀 DomainScout Pro v2.1.0 — منصة تصفّح وبيع الدومينات
 
+[![Deploy Website](https://github.com/digitalproduct188/domain-scout-pro/actions/workflows/deploy-website.yml/badge.svg)](https://github.com/digitalproduct188/domain-scout-pro/actions/workflows/deploy-website.yml)
+[![Build APK](https://github.com/digitalproduct188/domain-scout-pro/actions/workflows/build-apk.yml/badge.svg)](https://github.com/digitalproduct188/domain-scout-pro/actions/workflows/build-apk.yml)
+[![الموقع](https://img.shields.io/badge/الموقع-مباشر-2ea44f)](https://digitalproduct188.github.io/domain-scout-pro/)
+
 منصة متكاملة للربح من تجارة الدومينات (Domain Flipping)، تتكوّن من:
 
 | المكوّن | المسار | التقنية | الوصف |
@@ -17,6 +21,7 @@
 | <https://digitalproduct188.github.io/domain-scout-pro/> | الموقع التسويقي + أداة الفحص |
 | <https://digitalproduct188.github.io/domain-scout-pro/extension.html> | صفحة إضافة كروم |
 | <https://digitalproduct188.github.io/domain-scout-pro/privacy.html> | سياسة الخصوصية (عربي/إنجليزي) |
+| [Actions › Build APK](https://github.com/digitalproduct188/domain-scout-pro/actions/workflows/build-apk.yml) | تحميل APK/AAB المبني تلقائياً (Artifacts) |
 
 > الموقع يُنشر تلقائياً من `website/` عبر `.github/workflows/deploy-website.yml`
 > عند كل push إلى `main`. أما الخادم فيُنشر من `render.yaml` على Render.

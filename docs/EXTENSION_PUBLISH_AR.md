@@ -18,8 +18,8 @@
 
 | جاهز في المشروع | يحتاج منك |
 |---|---|
-| كود الإضافة كامل (`extension/`) | حساب GitHub |
-| 12 اختباراً ناجحاً (`node test/node-harness.mjs`) | حساب Render |
+| ~~كود الإضافة~~ ✅ | ~~حساب GitHub~~ ✅ |
+| 12 اختباراً ناجحاً (`node test/node-harness.mjs`) | **حساب Render** (الخطوة التالية) |
 | أيقونات 16/32/48/128 + أيقونة متجر | — (الموقع منشور على GitHub Pages) |
 | 3 لقطات 1280×800 + بطاقتان ترويجيتان | حساب Google + 5$ |
 | نصوص المتجر جاهزة (`extension/STORE_LISTING.md`) | بريد دعم حقيقي (بدل `support@domainscoutpro.app`) |
