@@ -63,7 +63,7 @@ jobs:
         run: |
           URL="${{ github.event.inputs.api_base_url }}"
           if [ -z "$URL" ]; then URL="$SECRET_API_BASE"; fi
-          if [ -z "$URL" ]; then URL="http://10.0.2.2:8000/api/v1"; fi
+          if [ -z "$URL" ]; then URL="https://domainscout-api.onrender.com/api/v1"; fi
           PRO="${{ github.event.inputs.enable_pro_test }}"
           if [ -z "$PRO" ]; then PRO="true"; fi
           echo "API_BASE_URL=$URL" >> "$GITHUB_ENV"
