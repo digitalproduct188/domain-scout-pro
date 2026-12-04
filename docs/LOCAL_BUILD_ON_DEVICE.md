@@ -115,11 +115,18 @@ cmake.dir=/data/data/com.termux/files/usr/opt/android-sdk/cmake/3.22.1
 AGP 8.11.1 وKotlin 2.2.20 (النسخ المخزّنة محلياً والمستخدمة في المشروع).
 
 بسبب 502 من البروكسي عند تنزيل Gradle من Java، نُزّل `gradle-8.14-bin.zip` يدوياً
-إلى `$HOME/toolchains/` ووُجّه الـ wrapper إليه محلياً:
+إلى `$HOME/toolchains/`.
 
-```properties
-distributionUrl=file\:///data/data/com.opencode.android/files/home/toolchains/gradle-8.14-bin.zip
-```
+> **مهم:** الملف المرفوع إلى GitHub يستخدم عنوان Gradle العام
+> (`https\://services.gradle.org/distributions/gradle-8.14-bin.zip`) لأن GitHub
+> Actions لا يرى ملفات الهاتف. للبناء محلياً على الهاتف فقط، عدّل
+> `app/android/gradle/wrapper/gradle-wrapper.properties` مؤقتاً إلى:
+>
+> ```properties
+> distributionUrl=file\:///data/data/com.opencode.android/files/home/toolchains/gradle-8.14-bin.zip
+> ```
+>
+> ولا تعمل له commit (أو استخدم `git update-index --skip-worktree` على الملف).
 
 Java لا يقرأ متغيرات `http_proxy` تلقائياً، لذلك يجب تمرير البروكسي إلى JVM أثناء البناء:
 

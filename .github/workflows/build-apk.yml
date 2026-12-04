@@ -45,6 +45,12 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Install Android SDK platform 33 (required by google_mobile_ads)
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platforms;android-33" > /dev/null
+          ls "$ANDROID_HOME/platforms"
+
       - name: Resolve build configuration
         env:
           SECRET_API_BASE: ${{ secrets.API_BASE_URL }}
