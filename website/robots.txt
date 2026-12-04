@@ -6,4 +6,4 @@ Allow: /
 # Disallow API endpoints if the API is hosted on the same origin
 Disallow: /api/
 
-Sitemap: https://domainscoutpro.pages.dev/sitemap.xml
+Sitemap: https://digitalproduct188.github.io/domain-scout-pro/sitemap.xml

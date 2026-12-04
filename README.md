@@ -9,6 +9,18 @@
 | 🌐 الموقع | `website/` | HTML/CSS/JS | موقع تسويقي + أداة فحص دومينات مباشرة |
 | 🧩 إضافة كروم | `extension/` | Manifest V3 · JS | تحليل النطاق أثناء التصفح + قائمة مراقبة |
 
+## 🔗 روابط حيّة
+
+| الرابط | المحتوى |
+|---|---|
+| <https://github.com/digitalproduct188/domain-scout-pro> | الكود المصدري (عام) |
+| <https://digitalproduct188.github.io/domain-scout-pro/> | الموقع التسويقي + أداة الفحص |
+| <https://digitalproduct188.github.io/domain-scout-pro/extension.html> | صفحة إضافة كروم |
+| <https://digitalproduct188.github.io/domain-scout-pro/privacy.html> | سياسة الخصوصية (عربي/إنجليزي) |
+
+> الموقع يُنشر تلقائياً من `website/` عبر `.github/workflows/deploy-website.yml`
+> عند كل push إلى `main`. أما الخادم فيُنشر من `render.yaml` على Render.
+
 ## ✨ الميزات الرئيسية
 
 - **فحص دومين مفرد**: WHOIS، DNS، HTTP، الحالة (متاح / للبيع / باركد / مُطوّر / منتهي).

@@ -34,10 +34,11 @@ jobs:
         run: |
           PAGES_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}"
           # Replace whatever placeholder host is committed, keeping any trailing path.
-          for host in "https://domainscoutpro.pages.dev" "https://example.com"; do
+          for host in "https://digitalproduct188.github.io/domain-scout-pro" "https://domainscoutpro.pages.dev" "https://example.com"; do
             sed -i "s|${host}|${PAGES_URL}|g" website/*.html website/sitemap.xml website/robots.txt
           done
-          grep -rn "pages.dev\|example.com" website/*.html website/sitemap.xml website/robots.txt || true
+          # Leftover-placeholder check (informational only).
+          grep -rn "https://example.com\|pages.dev" website/*.html website/sitemap.xml website/robots.txt || true
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

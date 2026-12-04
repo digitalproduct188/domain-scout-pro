@@ -6,11 +6,11 @@
 
 ```
 الترتيب الإلزامي:
-GitHub  →  Render (الخادم)  →  الموقع  →  ضبط الإضافة  →  الحساب (5$)  →  الرفع
+~~GitHub~~ ✅  →  Render (الخادم)  →  ~~الموقع~~ ✅  →  ضبط الإضافة  →  الحساب (5$)  →  الرفع
 ```
 
 > ⏱️ الوقت المتوقع: 60–90 دقيقة عمل + 1–3 أيام مراجعة من Google.
-> 💵 التكلفة: 5$ مرة واحدة (حساب مطوّر) + استضافة مجانية (Render Free + Cloudflare Pages).
+> 💵 التكلفة: 5$ مرة واحدة (حساب مطوّر) + استضافة مجانية (Render Free + GitHub Pages).
 
 ---
 
@@ -20,7 +20,7 @@ GitHub  →  Render (الخادم)  →  الموقع  →  ضبط الإضاف�
 |---|---|
 | كود الإضافة كامل (`extension/`) | حساب GitHub |
 | 12 اختباراً ناجحاً (`node test/node-harness.mjs`) | حساب Render |
-| أيقونات 16/32/48/128 + أيقونة متجر | حساب Cloudflare (أو GitHub Pages) |
+| أيقونات 16/32/48/128 + أيقونة متجر | — (الموقع منشور على GitHub Pages) |
 | 3 لقطات 1280×800 + بطاقتان ترويجيتان | حساب Google + 5$ |
 | نصوص المتجر جاهزة (`extension/STORE_LISTING.md`) | بريد دعم حقيقي (بدل `support@domainscoutpro.app`) |
 | سياسة خصوصية مزدوجة اللغة | — |
@@ -28,34 +28,27 @@ GitHub  →  Render (الخادم)  →  الموقع  →  ضبط الإضاف�
 
 ---
 
-## 1) رفع المشروع إلى GitHub
+## 1) رفع المشروع إلى GitHub — ✅ تم
 
-المشروع موجود داخل مجلد أكبر غير مرتبط بـ GitHub، لذلك ننشئ له مستودعاً
-مستقلاً. من داخل مجلد المشروع:
+المستودع منشور فعلاً:
 
-```bash
-cd /storage/emulated/0/OpenCode.android-projects/DomainScoutPro
-git init -b main
-git config user.name "اسمك"
-git config user.email "بريدك@example.com"
-git add .
-git commit -m "DomainScout Pro 2.1.0 — app, backend, website, Chrome extension"
-```
+- **الكود:** <https://github.com/digitalproduct188/domain-scout-pro>
+- **الموقع (GitHub Pages):** <https://digitalproduct188.github.io/domain-scout-pro/>
+- **صفحة الإضافة:** <https://digitalproduct188.github.io/domain-scout-pro/extension.html>
 
-> المستودع مُهيّأ بالفعل محلياً (`git init`) ولم يُعمل له commit بعد — نفّذ
-> `git config` أعلاه أولاً لأن الهاتف لا يحتوي هوية git جاهزة.
+`.github/workflows/deploy-website.yml` ينشر `website/` تلقائياً عند كل push،
+ويستبدل النطاق المؤقت `domainscoutpro.pages.dev` بنطاق Pages الحقيقي في
+`canonical` و`og:image` و`sitemap.xml` و`robots.txt` — لا تحتاج تعديل هذه
+الملفات يدوياً.
 
-> `.gitignore` جاهز ويستثني `app/apk/` و`dist/` و`.venv/`، لذلك الحجم
-> المرفوع ≈ 3 ميجابايت فقط.
+> إن أعدت إنشاء المستودع من الصفر: `git init -b main` ثم
+> `git add . && git commit -m "..."` ثم
+> `gh repo create domain-scout-pro --public --source=. --remote=origin --push`.
+> `.gitignore` يستثني `app/apk/` و`dist/` و`.venv/` و`local.properties`،
+> لذلك الحجم المرفوع ≈ 3 ميجابايت فقط.
 
-أنشئ مستودعاً فارغاً على GitHub باسم `domain-scout-pro` (بدون README)، ثم:
-
-```bash
-git remote add origin https://github.com/<USERNAME>/domain-scout-pro.git
-git push -u origin main
-```
-
-**تحقّق:** افتح رابط المستودع — يجب أن ترى `backend/`, `website/`, `extension/`, `render.yaml`.
+**تحقّق:** `gh run list` يجب أن يُظهر `Deploy Website (GitHub Pages)` بحالة
+`success`، و`curl -o /dev/null -w '%{http_code}' <رابط الموقع>` يعيد `200`.
 
 ---
 
@@ -96,31 +89,39 @@ curl -s -X POST https://domainscout-api.onrender.com/api/v1/check \
 
 ---
 
-## 3) نشر الموقع
+## 3) نشر الموقع — ✅ تم عبر GitHub Pages
 
-الموقع ثابت (HTML/CSS/JS) — أي استضافة ثابتة تعمل. الأسهل: **Cloudflare Pages**.
+الموقع ثابت (HTML/CSS/JS)، ويعمل الآن على:
 
-1. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. اختر المستودع، ثم:
-   - **Framework preset:** None
-   - **Build command:** *(اتركه فارغاً)*
-   - **Build output directory:** `website`
-3. **Save and Deploy** → ستحصل على رابط مثل `https://domain-scout-pro.pages.dev`.
+```
+https://digitalproduct188.github.io/domain-scout-pro/
+```
 
-**تحقّق:** افتح الرئيسية و`extension.html` و`privacy.html` — يجب أن تظهر بدون أخطاء،
-وأن يعرض شريط الحالة «الخادم متصل · بيانات مباشرة» (أو «وضع العرض» إن كان الخادم نائماً).
+النشر آلي: أي push إلى `main` يعدّل شيئاً في `website/**` يشغّل
+`.github/workflows/deploy-website.yml` وينشر المجلد. لا حاجة لأي إعداد يدوي
+(تم تفعيل Pages بمصدر **GitHub Actions** مرة واحدة).
+
+**بديل (نطاق مخصص أو Cloudflare Pages):** Workers & Pages → Create → Pages →
+Connect to Git → اختَر المستودع → Framework: None، Build command: فارغ،
+Build output directory: `website`.
+
+**تحقّق:** افتح الرئيسية و`extension.html` و`privacy.html` — يجب أن تظهر بدون
+أخطاء، وأن يعرض شريط الحالة «الخادم متصل · بيانات مباشرة» (أو «وضع العرض» إن
+كان الخادم نائماً).
 
 ### بعد النشر: وحّد الروابط
 
-| الملف | السطر | غيّره إلى |
-|---|---|---|
-| `website/js/app.js` | `const API_BASE = ...` | `https://domainscout-api.onrender.com/api/v1` (هو الافتراضي ✅) |
-| `website/sitemap.xml` | `https://domainscoutpro.pages.dev` | نطاقك الحقيقي |
-| `website/robots.txt` | `Sitemap:` | نطاقك الحقيقي |
-| `website/extension.html` | `<link rel="canonical">` و`og:image` | نطاقك الحقيقي |
-| `website/index.html` | `id="chromeStoreBtn"` | رابط صفحة الإضافة بعد الموافقة |
+| الملف | الحالة |
+|---|---|
+| `website/js/app.js` → `API_BASE` | ✅ `https://domainscout-api.onrender.com/api/v1` (افتراضي، لا تغيير) |
+| `website/sitemap.xml` / `robots.txt` | ✅ يُعاد كتابتهما تلقائياً في الـ workflow |
+| `website/extension.html` → `canonical` / `og:image` | ✅ يُعاد كتابتهما تلقائياً |
+| `extension/lib/config.js` → `SITE_URL` | ✅ مضبوط على رابط Pages |
+| `website/index.html` → `id="chromeStoreBtn"` | ⏳ رابط صفحة المتجر — بعد الموافقة |
 
-> إن استخدمت GitHub Pages بدل Cloudflare: Settings → Pages → Branch `main` / folder `/website`.
+> إن انتقلت إلى نطاق مخصص لاحقاً، غيّر `SITE_URL` في `extension/lib/config.js`
+> وأعد بناء الحزمة، وحدّث `PAGES_URL` داخل الـ workflow (أو استبدل الـ sed
+> بالنطاق الجديد).
 
 ---
 

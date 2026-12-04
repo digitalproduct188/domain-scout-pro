@@ -15,9 +15,9 @@
 | **Category** | `Productivity` (بديل مقبول: `Developer Tools`) |
 | **Primary language** | `English` |
 | **Additional language** | `Arabic` |
-| **Homepage URL** | `https://domainscoutpro.pages.dev` (بعد نشر الموقع) |
-| **Support URL** | `https://domainscoutpro.pages.dev` |
-| **Privacy policy URL** | `https://domainscoutpro.pages.dev/privacy.html` |
+| **Homepage URL** | `https://digitalproduct188.github.io/domain-scout-pro` (بعد نشر الموقع) |
+| **Support URL** | `https://digitalproduct188.github.io/domain-scout-pro` |
+| **Privacy policy URL** | `https://digitalproduct188.github.io/domain-scout-pro/privacy.html` |
 | **Contact email** | `support@domainscoutpro.app` |
 
 ---
@@ -56,7 +56,7 @@ Nothing else leaves your browser. You can point the extension at your own server
 from the Settings page.
 
 PRIVACY
-Read the full policy here: https://domainscoutpro.pages.dev/privacy.html
+Read the full policy here: https://digitalproduct188.github.io/domain-scout-pro/privacy.html
 
 DomainScout Pro is an independent tool. It is not affiliated with any registrar
 or marketplace. Some registration links are affiliate links.
@@ -93,7 +93,7 @@ DomainScout Pro — محلّل النطاقات يعرض لك القيمة ال�
 ويمكنك توجيه الإضافة إلى خادمك الخاص من صفحة الإعدادات.
 
 الخصوصية
-السياسة الكاملة: https://domainscoutpro.pages.dev/privacy.html
+السياسة الكاملة: https://digitalproduct188.github.io/domain-scout-pro/privacy.html
 ```
 
 ---
