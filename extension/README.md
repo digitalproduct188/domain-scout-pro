@@ -43,7 +43,19 @@ node test/node-harness.mjs
 صفحة `chrome://`، قائمة المراقبة، الإضافة/الإزالة، نسخ رسالة البيع، بطء الخادم،
 وروابط الأفلييت. النتيجة المتوقعة: `12/12 passed`.
 
-### ب. معاينة الواجهة في أي متصفح
+### ب. اختبار الخادم الحقيقي (شبكة مطلوبة)
+
+```bash
+node test/live-api.mjs
+# API: https://domainscout-api.onrender.com/api/v1
+# health ok: ok v2.1.0
+# check ok (1714 ms): example.com | Developed | score 99 | Premium Gem | $4,200 - $9,200
+```
+
+يستعمل نفس `lib/api.js` الذي يستعمله الـ popup، لذا فنجاحه يعني أن الإضافة
+ستعمل فعلاً بعد التثبيت (وليس فقط مع الـ mock).
+
+### ج. معاينة الواجهة في أي متصفح
 
 ```bash
 cd extension
