@@ -18,7 +18,7 @@
 | **Homepage URL** | `https://digitalproduct188.github.io/domain-scout-pro` (بعد نشر الموقع) |
 | **Support URL** | `https://digitalproduct188.github.io/domain-scout-pro` |
 | **Privacy policy URL** | `https://digitalproduct188.github.io/domain-scout-pro/privacy.html` |
-| **Contact email** | `support@domainscoutpro.app` |
+| **Contact email** | `kamilorig@gmail.com` |
 
 ---
 

@@ -22,7 +22,7 @@
 | 12 اختباراً ناجحاً (`node test/node-harness.mjs`) | **حساب Render** (الخطوة التالية) |
 | أيقونات 16/32/48/128 + أيقونة متجر | — (الموقع منشور على GitHub Pages) |
 | 3 لقطات 1280×800 + بطاقتان ترويجيتان | حساب Google + 5$ |
-| نصوص المتجر جاهزة (`extension/STORE_LISTING.md`) | بريد دعم حقيقي (بدل `support@domainscoutpro.app`) |
+| نصوص المتجر جاهزة (`extension/STORE_LISTING.md`) | — (البريد مضبوط: `kamilorig@gmail.com`) |
 | سياسة خصوصية مزدوجة اللغة | — |
 | سكربت تغليف ZIP | — |
 
@@ -162,7 +162,8 @@ export const SITE_URL = 'https://<نطاق-موقعك>';   // بدل الراب�
 
 ```bash
 cd extension
-grep -rn "support@domainscoutpro.app" . --include=*.html --include=*.js
+grep -rn "kamilorig@gmail.com" . --include=*.html --include=*.js
+# يجب أن يظهر في privacy.html (عربي/إنجليزي) وSTORE_LISTING.md وoptions.html
 # استبدل كل ظهور ببريدك الحقيقي
 ```
 
@@ -327,7 +328,7 @@ node test/node-harness.mjs          # يجب: 12/12 passed
 - [ ] `node test/node-harness.mjs` → `12/12 passed`
 - [ ] تركيب يدوي ناجح (Chrome أو Kiwi) + فحص نطاق + إضافة للمراقبة
 - [ ] `DEFAULT_API_BASE` == `host_permissions`
-- [ ] بريد الدعم حقيقي (لا `support@domainscoutpro.app`)
+- [x] بريد الدعم حقيقي ومُختبَر (`kamilorig@gmail.com`)
 - [ ] ZIP مبني حديثاً (بدون `test/`, `scripts/`, `store/`)
 - [ ] أيقونة 128 + 3 لقطات مرفوعة
 - [ ] كل حقول Privacy practices مكتملة

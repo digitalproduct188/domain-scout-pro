@@ -91,7 +91,7 @@ python3 test/dev-server.py 8765
 | `manifest.json` | `host_permissions` | نطاق الـ API إن غيّرت اسم خدمة Render |
 | `lib/config.js` | `DEFAULT_API_BASE` | نفس الرابط أعلاه (يجب أن يتطابقا) |
 | `lib/config.js` | `SITE_URL` | رابط موقعك بعد النشر |
-| `privacy.html` | `support@domainscoutpro.app` | بريد الدعم الحقيقي |
+| `privacy.html` | `kamilorig@gmail.com` | بريد الدعم (مضبوط ✅) |
 | `_locales/*/messages.json` | الاسم والوصف | يظهران في `chrome://extensions` |
 
 > `DEFAULT_API_BASE` و`host_permissions` يجب أن يشيرا إلى نفس المضيف، وإلا
