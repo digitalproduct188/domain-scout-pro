@@ -6,6 +6,7 @@ All settings have sensible defaults so the server works out of the box with
 
 from __future__ import annotations
 
+import json
 from functools import lru_cache
 from urllib.parse import quote
 
@@ -35,7 +36,10 @@ class Settings(BaseSettings):
     API_V1_PREFIX: str = "/api/v1"
 
     # "*" (or an empty value) keeps CORS fully open for the public website.
-    ALLOWED_ORIGINS: list[str] = ["*"]
+    # Kept as a plain string: pydantic-settings JSON-decodes ``list[str]`` env
+    # vars *before* validators run, and ``ALLOWED_ORIGINS=*`` is not valid JSON
+    # (it crashed the container on Render with a SettingsError).
+    ALLOWED_ORIGINS: str = "*"
 
     AFFILIATE_REGISTER_URL: str = DEFAULT_REGISTER_URL
     AFFILIATE_MARKET_URL: str = DEFAULT_MARKET_URL
@@ -55,25 +59,31 @@ class Settings(BaseSettings):
         "https://play.google.com/store/apps/details?id=com.domainscoutpro"
     )
 
-    @field_validator("ALLOWED_ORIGINS", mode="before")
-    @classmethod
-    def _parse_origins(cls, value: object) -> object:
-        """Accept ``ALLOWED_ORIGINS='*'`` or a comma separated list of origins."""
-        if value is None:
-            return ["*"]
-        if isinstance(value, str):
-            parts = [part.strip() for part in value.split(",") if part.strip()]
-            return parts or ["*"]
-        return value
-
     @field_validator("FREE_DAILY_QUOTA", "PRO_DAILY_QUOTA", "CACHE_TTL_SECONDS")
     @classmethod
     def _non_negative(cls, value: object) -> int:
         return max(0, int(value or 0))
 
     def cors_origins(self) -> list[str]:
-        """Return origins for Starlette's CORS middleware."""
-        return list(self.ALLOWED_ORIGINS) or ["*"]
+        """Return origins for Starlette's CORS middleware.
+
+        Accepts ``*``, a comma separated list, or a JSON array (the last two are
+        equivalent), and always returns a non-empty list.
+        """
+        raw = (self.ALLOWED_ORIGINS or "").strip()
+        if not raw or raw == "*":
+            return ["*"]
+        if raw.startswith("["):
+            try:
+                parsed = json.loads(raw)
+            except json.JSONDecodeError:
+                parsed = None
+            if isinstance(parsed, list):
+                cleaned = [str(item).strip() for item in parsed if str(item).strip()]
+                if cleaned:
+                    return cleaned
+        parts = [part.strip() for part in raw.split(",") if part.strip()]
+        return parts or ["*"]
 
     def affiliate_url(self, template: str, domain: str) -> str:
         """Format an affiliate template for *domain* and append the tracking tag."""
