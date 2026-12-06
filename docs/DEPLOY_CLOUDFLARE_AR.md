@@ -3,6 +3,12 @@
 الموقع ثابت (HTML/CSS/JS) ولا يحتاج خادماً، لذلك Cloudflare Pages هو الخيار
 الأفضل: نطاق ترددي غير محدود، CDN عالمي، شهادة SSL تلقائية، ونطاق مخصص مجاني.
 
+> **الوضع الحالي:** الموقع منشور كـ **Cloudflare Worker** على
+> <https://domain-scout-pro.digitalproduct188.workers.dev/> (وليس Pages)، ويعمل: كل الأصول تُخدم 200، و`_headers` مطبّقة
+> (`x-frame-options`, `permissions-policy`, `cache-control`).
+> ملاحظة: Cloudflare يحوّل `/extension.html` → `/extension` (307) لأن
+> `html_handling` الافتراضي يخفي اللاحقة — سلوك طبيعي ولا يؤثر على المستخدم.
+>
 > الموقع منشور أيضاً على GitHub Pages كنسخة احتياطية. كل منصة تعيد كتابة
 > الروابط المطلقة (`canonical` / `og:image` / `sitemap` / `robots`) إلى نطاقها
 > تلقائياً، فلا تتعارض النسختان.
@@ -18,7 +24,7 @@
 
 | الحقل | القيمة |
 |---|---|
-| Project name | `domain-scout-pro` (هذا يحدد النطاق `domain-scout-pro.pages.dev`) |
+| Project name | `domain-scout-pro` (إن كان الاسم محجوزاً يضيف Cloudflare لاحقة، فيتغيّر النطاق) |
 | Production branch | `main` |
 | Framework preset | **None** |
 | Build command | `node website/scripts/set_site_url.mjs` |
@@ -34,7 +40,8 @@
 
 5. **Save and Deploy** → أول بناء يستغرق ~30 ثانية.
 
-**النتيجة:** `https://domain-scout-pro.pages.dev`
+**النتيجة (Pages):** `https://domain-scout-pro.pages.dev`
+**النتيجة (Worker):** `https://domain-scout-pro.<account>.workers.dev`
 
 > إذا كان اسم المشروع محجوزاً، ستضيف Cloudflare لاحقة مثل
 > `domain-scout-pro-a1b2.pages.dev`. حينها ضع الرابط الفعلي في `SITE_URL`
@@ -109,6 +116,8 @@ python3 scripts/verify_package.py
 | البناء يفشل: `Cannot find module` | Build command يعمل من جذر المستودع | تأكد أنه `node website/scripts/set_site_url.mjs` وليس `node scripts/...` |
 | 404 على كل الصفحات | Build output directory خطأ | يجب أن تكون `website` بالضبط |
 | `canonical` يشير إلى `github.io` | `SITE_URL` غير مضبوط والاسم مختلف | اضبط `SITE_URL` ثم أعد النشر |
+| `canonical` يشير إلى `*.pages.dev` على Worker | الافتراضي في السكربت لم يُحدَّث بعد النشر | غيّر `DEFAULT_SITE_URL` في `website/scripts/set_site_url.mjs` أو اضبط `SITE_URL` في لوحة Cloudflare |
+| `/extension.html` يعيد 307 إلى `/extension` | `html_handling` الافتراضي في Workers | مقبول (يصل المستخدم إلى 200)؛ لإزالته اضبط `"html_handling": "none"` في `wrangler.jsonc` |
 | الصفحة قديمة بعد النشر | كاش المتصفح | `_headers` يجبر `max-age=0` لملفات HTML؛ أعد التحميل بقوة |
 | الموقع يعرض «وضع العرض» | خادم Render نائم | أول طلب يوقظه (30–60 ثانية) — هذا سلوك طبيعي للخطة المجانية |
 

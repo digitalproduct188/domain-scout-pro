@@ -132,7 +132,7 @@ https://digitalproduct188.github.io/domain-scout-pro/
 **Cloudflare Pages (موصى به كأساسي):** Workers & Pages → Create → Pages →
 Connect to Git → اختَر المستودع → Framework: None،
 Build command: `node website/scripts/set_site_url.mjs`،
-Build output directory: `website`.
+Build output directory: `website` (أو Worker على `https://domain-scout-pro.digitalproduct188.workers.dev`).
 الدليل الكامل: [`docs/DEPLOY_CLOUDFLARE_AR.md`](DEPLOY_CLOUDFLARE_AR.md).
 
 **تحقّق:** افتح الرئيسية و`extension.html` و`privacy.html` — يجب أن تظهر بدون
@@ -146,7 +146,7 @@ Build output directory: `website`.
 | `website/js/app.js` → `API_BASE` | ✅ `https://domainscout-api.onrender.com/api/v1` (افتراضي، لا تغيير) |
 | `website/sitemap.xml` / `robots.txt` | ✅ يُعاد كتابتهما تلقائياً في الـ workflow |
 | `website/extension.html` → `canonical` / `og:image` | ✅ يُعاد كتابتهما تلقائياً |
-| `extension/lib/config.js` → `SITE_URL` | ✅ مضبوط على `https://domain-scout-pro.pages.dev` |
+| `extension/lib/config.js` → `SITE_URL` | ✅ مضبوط على `https://domain-scout-pro.digitalproduct188.workers.dev` |
 | `website/index.html` → `id="chromeStoreBtn"` | ⏳ رابط صفحة المتجر — بعد الموافقة |
 
 > إن انتقلت إلى نطاق مخصص لاحقاً، غيّر `SITE_URL` في `extension/lib/config.js`

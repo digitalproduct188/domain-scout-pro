@@ -20,7 +20,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const WEBSITE_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const DEFAULT_SITE_URL = 'https://domain-scout-pro.pages.dev';
+const DEFAULT_SITE_URL = 'https://domain-scout-pro.digitalproduct188.workers.dev';
 
 /** Every host this project has been published under. */
 const KNOWN_HOSTS = [
