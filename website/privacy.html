@@ -43,6 +43,7 @@
         <h2>1. البيانات التي نجمعها</h2>
         <ul>
           <li><strong>بيانات الفحص:</strong> أسماء النطاقات التي تبحث عنها، والنتائج العامة المرتبطة بها (WHOIS، DNS، حالة الموقع). تُرسل إلى خادمنا لإجراء التحليل.</li>
+          <li><strong>النص الذي تلصقه:</strong> في «الماسح الجماعي» و«استخراج النطاقات» يُرسل النص أو القائمة التي تلصقها إلى الخادم لاستخراج النطاقات منها. لا تلصق بيانات شخصية لا تريد معالجتها.</li>
           <li><strong>بيانات عامة مستخرجة:</strong> قد نستخرج عناوين بريد إلكتروني من صفحات ويب عامة مرتبطة بالنطاق الذي فحصته، لاستخدامها في رسائل البيع التي تنشئها أنت.</li>
           <li><strong>بيانات محلية على جهازك:</strong> قائمة النطاقات المحفوظة، سجل البحث، إعدادات اللغة والثيم، ومفتاح API اختياري — تُخزّن على جهازك.</li>
           <li><strong>بيانات إعلانية:</strong> إذا فعّلنا الإعلانات (AdMob)، قد يُستخدم معرّف الإعلانات الخاص بجهازك لعرض إعلانات ذات صلة، وفق سياسات Google.</li>
@@ -54,6 +55,7 @@
         <ul>
           <li><strong>الصلاحية <code>activeTab</code>:</strong> نقرأ رابط التبويب النشط <em>فقط</em> بعد ضغطك على أيقونة الإضافة أو على عنصر القائمة اليمنى. لا نقرأ سجل التصفح، ولا نراقب تنقّلك بين الصفحات.</li>
           <li><strong>الصلاحية <code>storage</code>:</strong> نحفظ إعداداتك (رابط الخادم، اللغة)، وذاكرة نتائج مدتها 10 دقائق، وقائمة المراقبة — كلها محلياً على جهازك عبر <code>chrome.storage.local</code>.</li>
+          <li><strong>مزامنة اختيارية:</strong> إن أدخلت مفتاح API، تُرسل قائمة المراقبة إلى خادم الـ API الذي ضبطته وتُخزَّن هناك معزولة بمفتاحك (لا يراها مستخدم آخر)؛ وبدون مفتاح لا تُرسل إطلاقاً.</li>
           <li><strong>الصلاحية <code>contextMenus</code>:</strong> نضيف عنصر «تحليل هذا النطاق» إلى قائمة النقر الأيمن.</li>
           <li><strong>ما يُرسل إلى الخادم:</strong> اسم النطاق المطلوب تحليله فقط. لا يُرسل عنوان الصفحة الكامل، ولا محتواها، ولا أي بيانات شخصية.</li>
           <li><strong>ما لا نفعله:</strong> لا نقرأ محتوى الصفحات ولا النماذج ولا كلمات المرور، ولا نستخدم تحليلات أو متتبّعات أو إعلانات داخل الإضافة، ولا نحمّل أي كود بعيد (لا <code>eval</code> ولا سكربتات خارجية).</li>
@@ -90,8 +92,9 @@
         <ul>
           <li><strong><code>activeTab</code></strong> — the URL of the active tab is read only after you click the toolbar icon or the context-menu item. Browsing history is never read and no tab is monitored.</li>
           <li><strong><code>storage</code></strong> — settings, a 10-minute result cache and your watchlist are stored locally with <code>chrome.storage.local</code>.</li>
+          <li><strong>Optional sync</strong> — if you set an API key, your watchlist is mirrored to the API server you configured, scoped to that key (no other user can read it). Without a key nothing is uploaded.</li>
           <li><strong><code>contextMenus</code></strong> — adds the “Analyze this domain with DomainScout Pro” entry to the right-click menu.</li>
-          <li><strong>Data sent to the server</strong> — only the domain name you ask about. Never the full page URL, the page content or personal data.</li>
+          <li><strong>Data sent to the server</strong> — only the domain names you ask about (one domain, a pasted list for a bulk scan, or pasted text for domain extraction). Never the full page URL, the page content, or personal data.</li>
           <li><strong>No remote code</strong> — no <code>eval</code>, no remote scripts, no WASM.</li>
           <li><strong>No tracking</strong> — no analytics, no trackers, no ads inside the extension.</li>
           <li><strong>Deletion</strong> — uninstalling the extension or clearing its data removes everything stored locally.</li>

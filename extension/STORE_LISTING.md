@@ -17,7 +17,7 @@
 | **Additional language** | `Arabic` |
 | **Homepage URL** | `https://digitalproduct188.github.io/domain-scout-pro` (بعد نشر الموقع) |
 | **Support URL** | `https://digitalproduct188.github.io/domain-scout-pro` |
-| **Privacy policy URL** | `https://digitalproduct188.github.io/domain-scout-pro/privacy.html` |
+| **Privacy policy URL** | `https://domain-scout-pro.digitalproduct188.workers.dev/privacy.html` |
 | **Contact email** | `kamilorig@gmail.com` |
 
 ---
@@ -56,7 +56,7 @@ Nothing else leaves your browser. You can point the extension at your own server
 from the Settings page.
 
 PRIVACY
-Read the full policy here: https://digitalproduct188.github.io/domain-scout-pro/privacy.html
+Read the full policy here: https://domain-scout-pro.digitalproduct188.workers.dev/privacy.html
 
 DomainScout Pro is an independent tool. It is not affiliated with any registrar
 or marketplace. Some registration links are affiliate links.
@@ -93,7 +93,7 @@ DomainScout Pro — محلّل النطاقات يعرض لك القيمة ال�
 ويمكنك توجيه الإضافة إلى خادمك الخاص من صفحة الإعدادات.
 
 الخصوصية
-السياسة الكاملة: https://digitalproduct188.github.io/domain-scout-pro/privacy.html
+السياسة الكاملة: https://domain-scout-pro.digitalproduct188.workers.dev/privacy.html
 ```
 
 ---

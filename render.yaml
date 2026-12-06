@@ -22,9 +22,10 @@ services:
     envVars:
       - key: ALLOWED_ORIGINS
         value: "*"
-      # ضع معرّف الأفلييت الحقيقي هنا (Namecheap / Sedo) ثم أعد النشر.
+      # ضع معرّف الأفلييت الحقيقي هنا (Namecheap / Sedo) قبل النشر.
+      # اتركه فارغاً لتعطيل الوسم بدل إظهار aff=YOURTAG.
       - key: AFFILIATE_TAG
-        value: YOURTAG
+        value: ""
       - key: FREE_DAILY_QUOTA
         value: "100"
       - key: PRO_DAILY_QUOTA

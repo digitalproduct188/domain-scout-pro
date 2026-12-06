@@ -97,17 +97,17 @@ Response:
 `GET /api/v1/trends` → `{ "trending_tlds": [{"tld":"ai","score":92}], "trending_keywords": [...], "updated_at": "..." }`
 `GET /api/v1/stats` → `{ "total_checks": 1234, "available_found": 98, "avg_flip_score": 68, "top_tlds": [...] }`
 
-## Watchlist (local-first; backend mirrors when API key supplied)
-`GET /api/v1/watchlist` → `{ "items": [DomainResult, ...] }`
+## Watchlist (local-first; requires `X-API-Key` and is scoped to that key)
+`GET /api/v1/watchlist` → `{ "items": [DomainResult, ...] }` (401 without `X-API-Key`)
 `POST /api/v1/watchlist` → `{ "domain": "..." }` → `{ "ok": true, "item": DomainResult }`
 `DELETE /api/v1/watchlist/{domain}` → `{ "ok": true }`
 
 ## Premium / subscription (placeholder, ready for billing)
-`GET /api/v1/me` → `{ "tier": "free|pro", "daily_quota": 25, "used_today": 3, "api_key_required": false }`
+`GET /api/v1/me` → `{ "tier": "free|pro", "daily_quota": 100, "used_today": 3, "api_key_required": false }`
 `POST /api/v1/subscribe` → `{ "checkout_url": "...", "provider": "stripe|play_billing" }`
 
 ## Feedback
 `POST /api/v1/feedback` → `{ "message": "...", "email": "" }` → `{ "ok": true }`
 
 ## Auth (optional)
-Send header `X-API-Key: <key>` to raise quota. Without a key the server allows a free daily quota.
+Send header `X-API-Key: <key>` to raise quota. The key must be listed in `PRO_API_KEYS`; other keys stay on the free daily quota.

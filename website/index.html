@@ -9,7 +9,6 @@
   <meta name="keywords" content="domain scanner,flip score,whois,domain flipping,نطاقات,شراء نطاقات,تقييم نطاق,ماسح نطاقات" />
   <meta name="author" content="DomainScout Pro" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <!-- TODO: replace example.com with your real domain after deployment -->
   <link rel="canonical" href="https://domain-scout-pro.digitalproduct188.workers.dev/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="DomainScout Pro" />
@@ -40,11 +39,8 @@
     "description": "Domain research and domain flipping toolkit with live WHOIS checks, flip scoring, bulk scanning, name generation and market trends.",
     "url": "https://domain-scout-pro.digitalproduct188.workers.dev/",
     "offers": [
-      { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
-      { "@type": "Offer", "name": "Pro", "price": "19", "priceCurrency": "USD" },
-      { "@type": "Offer", "name": "Agency", "price": "79", "priceCurrency": "USD" }
-    ],
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "1284" }
+      { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" }
+    ]
   }
   </script>
   <script type="application/ld+json">
@@ -55,7 +51,7 @@
       {
         "@type": "Question",
         "name": "هل أحتاج حساباً لتجربة DomainScout Pro؟",
-        "acceptedAnswer": { "@type": "Answer", "text": "لا. يمكنك فحص النطاقات واستخدام المولّد مجاناً دون تسجيل. الحساب يمنحك حصصاً يومية أكبر وميزات متقدمة." }
+        "acceptedAnswer": { "@type": "Answer", "text": "لا. يمكنك فحص النطاقات واستخدام المولّد مجاناً دون تسجيل أو حساب." }
       },
       {
         "@type": "Question",
@@ -197,10 +193,10 @@
         </div>
       </div>
       <div class="container"><div class="hero-stats" id="heroStats">
-        <div class="stat-item"><strong data-count="128400" data-suffix="+">0</strong><span data-i18n="hero_stat_1">نطاق تم فحصه</span></div>
-        <div class="stat-item"><strong data-count="98" data-suffix="%">0</strong><span data-i18n="hero_stat_2">دقة التقييم</span></div>
-        <div class="stat-item"><strong data-count="24" data-suffix="h">0</strong><span data-i18n="hero_stat_3">تحديث مستمر</span></div>
-        <div class="stat-item"><strong data-count="49" data-suffix="/5" data-decimals="1">0</strong><span data-i18n="hero_stat_4">تقييم المستخدمين</span></div>
+        <div class="stat-item"><strong data-i18n="fact_1a">WHOIS + DNS</strong><span data-i18n="fact_1b">بيانات مباشرة</span></div>
+        <div class="stat-item"><strong data-i18n="fact_2a">بدون حساب</strong><span data-i18n="fact_2b">ابدأ فوراً</span></div>
+        <div class="stat-item"><strong data-i18n="fact_3a">عربي / إنجليزي</strong><span data-i18n="fact_3b">واجهة كاملة</span></div>
+        <div class="stat-item"><strong data-i18n="fact_4a">Manifest V3</strong><span data-i18n="fact_4b">إضافة خفيفة</span></div>
       </div></div>
     </section>
 
@@ -321,6 +317,7 @@
               <span class="status-badge" id="resStatus">—</span>
             </div>
             <p class="result-note" id="resNote"></p>
+            <p class="demo-note" id="resDemoNote" role="status" hidden></p>
 
             <div class="result-body">
               <div class="gauge-panel">
@@ -385,13 +382,13 @@
               <li data-i18n="ext_b4">بلا حسابات، بلا متتبّعات، بلا إعلانات</li>
             </ul>
             <div class="ext-actions">
-              <a class="btn btn-primary btn-lg" id="chromeStoreBtn" href="https://chromewebstore.google.com/" target="_blank" rel="noopener noreferrer">
+              <a class="btn btn-primary btn-lg" id="chromeStoreBtn" href="https://github.com/digitalproduct188/domain-scout-pro/releases/latest" target="_blank" rel="noopener noreferrer">
                 <svg class="icon"><use href="#i-chrome"/></svg>
-                <span data-i18n="ext_cta">أضف إلى Chrome</span>
+                <span data-i18n="ext_cta">تحميل الإضافة</span>
               </a>
               <a class="btn btn-ghost" href="extension.html"><span data-i18n="ext_more">تفاصيل الإضافة</span><svg class="icon"><use href="#i-arrow"/></svg></a>
             </div>
-            <p class="ext-note" data-i18n="ext_note">مجانية · Manifest V3 · تعمل مع Firefox وEdge وBrave وKiwi أيضاً</p>
+            <p class="ext-note" data-i18n="ext_note">مجانية · Manifest V3 · تعمل على Chrome وEdge وBrave وKiwi (Firefox يحتاج حزمة منفصلة)</p>
           </div>
           <div class="ext-visual" aria-hidden="true">
             <img src="img/extension-popup.png" alt="" width="380" height="470" loading="lazy" decoding="async">
@@ -433,6 +430,7 @@
               <div class="teal"><span data-i18n="bulk_avg">متوسط الدرجة</span><strong id="bulkAvgScore">0</strong></div>
             </div>
           </div>
+          <p class="demo-note" id="bulkDemoNote" role="status" hidden></p>
 
           <div class="bulk-empty" id="bulkEmpty" hidden><svg class="icon"><use href="#i-layers"/></svg><p data-i18n="bulk_empty">أدخل نطاقات أعلاه لعرض النتائج هنا.</p></div>
 
@@ -501,6 +499,7 @@
           <div class="skeleton-card" id="genSkeleton" hidden aria-live="polite"><div class="sk sk-box"></div><div class="sk sk-box"></div><div class="sk sk-box"></div></div>
           <div class="bulk-empty" id="genEmpty" hidden><svg class="icon"><use href="#i-spark"/></svg><p data-i18n="gen_empty">ستظهر الأسماء المقترحة هنا بعد التوليد.</p></div>
           <div class="gen-result-head" id="genResultHead" hidden><strong id="genCount">0</strong><span data-i18n="gen_count_suffix">اسم مقترح</span></div>
+          <p class="demo-note" id="genDemoNote" role="status" hidden></p>
           <div class="suggestions" id="genResults"></div>
         </div>
       </div>
@@ -526,6 +525,7 @@
             <div class="mini-stats" id="statsGrid"></div>
           </div>
         </div>
+        <p class="demo-note" id="trendsDemoNote" role="status" hidden></p>
       </div>
     </section>
 
@@ -544,7 +544,7 @@
             <p class="price-desc" data-i18n="price_free">للبدء واستكشاف المنصة</p>
             <a href="#checker" class="btn btn-outline price-btn" data-i18n="cta_free">ابدأ مجاناً</a>
             <ul class="price-features">
-              <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pf1">25 فحصاً يومياً</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pf1">100 فحص يومياً</span></li>
               <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pf2">تقييم Flip Score أساسي</span></li>
               <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pf3">مولّد الأسماء</span></li>
               <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pf4">تصدير CSV للماسح الجماعي</span></li>
@@ -557,10 +557,10 @@
             <p class="price-desc" data-i18n="price_pro">للمستثمرين الجادين في تجارة النطاقات</p>
             <a href="#" class="btn btn-primary price-btn" data-checkout="pro" data-i18n="cta_pro">ترقية إلى احترافي</a>
             <ul class="price-features">
-              <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pp1">فحوصات غير محدودة</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pp1">1,000 فحص يومياً</span></li>
               <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pp2">تقييم متقدم وقيمة تقديرية</span></li>
-              <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pp3">ماسح دفعات حتى 500 نطاق</span></li>
-              <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pp4">قائمة مراقبة غير محدودة</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pp3">ماسح دفعات حتى 200 نطاق</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pp4">قائمة مراقبة حتى 200 نطاق</span></li>
               <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pp5">رسائل بيع مخصّصة</span></li>
             </ul>
           </article>
@@ -572,12 +572,13 @@
             <ul class="price-features">
               <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pa1">كل ميزات خطة احترافي</span></li>
               <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pa2">5 مقاعد للفريق</span></li>
-              <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pa3">ماسح دفعات غير محدود</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pa3">ماسح دفعات حتى 200 نطاق</span></li>
               <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pa4">وصول API مع مفتاح خاص</span></li>
               <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pa5">دعم أولوية وتقارير مخصّصة</span></li>
             </ul>
           </article>
         </div>
+        <p class="demo-note" data-i18n="pricing_note">الخطط المدفوعة غير متاحة للشراء بعد — كل الميزات الحالية متاحة مجاناً أثناء التجهيز.</p>
       </div>
     </section>
 
@@ -598,21 +599,9 @@
       </div>
     </section>
 
-    <!-- ============ Testimonials ============ -->
-    <section class="section testimonials" aria-labelledby="testiTitle">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker" data-i18n="testi_eyebrow">آراء المستخدمين</span>
-          <h2 id="testiTitle" data-i18n="testi_title">يثق بها متداولو النطاقات</h2>
-          <p data-i18n="testi_sub">قصص حقيقية من مستثمرين يبحثون عن الفرصة التالية.</p>
-        </div>
-        <div class="testi-grid">
-          <article class="testi-card reveal"><div class="stars" aria-label="5 stars">★★★★★</div><p data-i18n="t1_quote">"وفرت عليّ ساعات من البحث اليدوي. درجة الفرصة تساعدني على اتخاذ القرار في ثوانٍ بدل أيام."</p><div class="testi-author"><span class="avatar">م</span><div><strong data-i18n="t1_name">محمد العتيبي</strong><small data-i18n="t1_role">مستثمر نطاقات</small></div></div></article>
-          <article class="testi-card reveal"><div class="stars" aria-label="5 stars">★★★★★</div><p data-i18n="t2_quote">"الماسح الجماعي وتصدير CSV غيّرا طريقة عملي. أفحص مئات الأسماء في دقيقة واحدة."</p><div class="testi-author"><span class="avatar avatar-b">س</span><div><strong data-i18n="t2_name">سارة الخالدي</strong><small data-i18n="t2_role">مديرة وكالة تسويق</small></div></div></article>
-          <article class="testi-card reveal"><div class="stars" aria-label="5 stars">★★★★★</div><p data-i18n="t3_quote">"مولّد الأسماء يعطيني أفكاراً لم أكن سأصل إليها. وروابط السوق والعلامة التجارية في مكان واحد."</p><div class="testi-author"><span class="avatar avatar-c">ع</span><div><strong data-i18n="t3_name">عمر الشمري</strong><small data-i18n="t3_role">مطور مواقع</small></div></div></article>
-        </div>
-      </div>
-    </section>
+    <!-- Testimonials were removed before launch: the previous quotes, names and
+         5-star ratings were fabricated placeholders. Re-add this section only
+         with real, verifiable reviews (and keep the JSON-LD rating in sync). -->
 
     <!-- ============ FAQ ============ -->
     <section class="section faq" id="faq" aria-labelledby="faqTitle">

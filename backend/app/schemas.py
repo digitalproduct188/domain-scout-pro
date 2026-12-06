@@ -81,7 +81,13 @@ class Suggestion(APIModel):
 # Requests
 # --------------------------------------------------------------------------- #
 class CheckRequest(APIModel):
-    domain: str = Field(default="", min_length=1)
+    # ``validate_default`` makes a *missing* field behave like an empty one:
+    # without it ``{}`` skipped ``min_length`` and produced an "Invalid" result.
+    model_config = ConfigDict(
+        extra="ignore", populate_by_name=True, validate_default=True
+    )
+
+    domain: str = Field(default="", min_length=1, max_length=253)
     options: CheckOptions = Field(default_factory=CheckOptions)
 
 
@@ -91,14 +97,15 @@ class BulkRequest(APIModel):
 
 
 class ExtractRequest(APIModel):
-    text: str = ""
+    # Cap the pasted text so a single request cannot exhaust memory/CPU.
+    text: str = Field(default="", max_length=200_000)
 
 
 class ExportRequest(APIModel):
     """Export either previously checked results or fresh domains to CSV."""
 
     domains: list[str] = Field(default_factory=list, max_length=200)
-    results: list[DomainResult] = Field(default_factory=list)
+    results: list[DomainResult] = Field(default_factory=list, max_length=2000)
     options: CheckOptions = Field(default_factory=CheckOptions)
 
 
@@ -116,12 +123,20 @@ class SuggestRequest(APIModel):
 
 
 class FeedbackRequest(APIModel):
-    message: str = Field(default="", min_length=1)
-    email: str = ""
+    model_config = ConfigDict(
+        extra="ignore", populate_by_name=True, validate_default=True
+    )
+
+    message: str = Field(default="", min_length=1, max_length=4000)
+    email: str = Field(default="", max_length=254)
 
 
 class WatchlistRequest(APIModel):
-    domain: str = Field(default="", min_length=1)
+    model_config = ConfigDict(
+        extra="ignore", populate_by_name=True, validate_default=True
+    )
+
+    domain: str = Field(default="", min_length=1, max_length=253)
 
 
 class SubscribeRequest(APIModel):

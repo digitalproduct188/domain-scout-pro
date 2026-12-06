@@ -43,7 +43,7 @@ class Settings(BaseSettings):
 
     AFFILIATE_REGISTER_URL: str = DEFAULT_REGISTER_URL
     AFFILIATE_MARKET_URL: str = DEFAULT_MARKET_URL
-    AFFILIATE_TAG: str = "YOURTAG"
+    AFFILIATE_TAG: str = ""
 
     # Reserved for a future distributed cache; in-memory cache is used by default.
     REDIS_URL: str | None = None
@@ -53,8 +53,13 @@ class Settings(BaseSettings):
     CACHE_TTL_SECONDS: int = 3600
     DEBUG: bool = False
 
-    # Billing placeholders — replace in .env when Stripe / Play billing is wired up.
-    STRIPE_CHECKOUT_URL: str = "https://buy.stripe.com/test_domainscoutpro_pro"
+    # Comma separated list (or JSON array) of valid Pro API keys.
+    # Empty by default: an arbitrary X-API-Key must never unlock the Pro quota.
+    PRO_API_KEYS: str = ""
+
+    # Billing: leave empty until a real Stripe / Play Billing product exists so
+    # the clients can show a "coming soon" message instead of a broken link.
+    STRIPE_CHECKOUT_URL: str = ""
     PLAY_BILLING_URL: str = (
         "https://play.google.com/store/apps/details?id=com.domainscoutpro"
     )
@@ -85,6 +90,20 @@ class Settings(BaseSettings):
         parts = [part.strip() for part in raw.split(",") if part.strip()]
         return parts or ["*"]
 
+    def pro_api_keys(self) -> set[str]:
+        """Return the configured set of valid Pro API keys."""
+        raw = (self.PRO_API_KEYS or "").strip()
+        if not raw:
+            return set()
+        if raw.startswith("["):
+            try:
+                parsed = json.loads(raw)
+            except json.JSONDecodeError:
+                parsed = None
+            if isinstance(parsed, list):
+                return {str(item).strip() for item in parsed if str(item).strip()}
+        return {part.strip() for part in raw.split(",") if part.strip()}
+
     def affiliate_url(self, template: str, domain: str) -> str:
         """Format an affiliate template for *domain* and append the tracking tag."""
         try:
@@ -92,7 +111,8 @@ class Settings(BaseSettings):
         except (KeyError, IndexError, ValueError):
             url = template
         tag = (self.AFFILIATE_TAG or "").strip()
-        if not tag or "aff=" in url.lower():
+        # Placeholder values from the examples must never leak into real links.
+        if not tag or tag.upper() in {"YOURTAG", "YOUR_TAG", "CHANGEME"} or "aff=" in url.lower():
             return url
         separator = "&" if "?" in url else "?"
         return f"{url}{separator}aff={quote(tag, safe='')}"

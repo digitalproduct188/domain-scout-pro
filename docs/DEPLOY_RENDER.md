@@ -83,6 +83,7 @@ curl "https://domainscout-api.onrender.com/api/v1/domains/check?domain=example.c
 | `AFFILIATE_TAG` | معرّف Namecheap/Sedo الخاص بك |
 | `FREE_DAILY_QUOTA` | `100` |
 | `PRO_DAILY_QUOTA` | `1000` |
+| `PRO_API_KEYS` | مفاتيح Pro الحقيقية مفصولة بفواصل (اتركه فارغاً لتعطيل Pro) |
 | `CACHE_TTL_SECONDS` | `3600` |
 
 ## ملاحظات الخطة المجانية

@@ -13,7 +13,7 @@ on:
       enable_pro_test:
         description: 'Enable the local Pro test switch (true/false)'
         required: false
-        default: 'true'
+        default: 'false'
   push:
     branches: [main, master]
     paths:
@@ -65,7 +65,7 @@ jobs:
           if [ -z "$URL" ]; then URL="$SECRET_API_BASE"; fi
           if [ -z "$URL" ]; then URL="https://domainscout-api.onrender.com/api/v1"; fi
           PRO="${{ github.event.inputs.enable_pro_test }}"
-          if [ -z "$PRO" ]; then PRO="true"; fi
+          if [ -z "$PRO" ]; then PRO="false"; fi
           echo "API_BASE_URL=$URL" >> "$GITHUB_ENV"
           echo "AFFILIATE_TAG=${SECRET_AFFILIATE_TAG:-YOURTAG}" >> "$GITHUB_ENV"
           echo "ENABLE_PRO_TEST=$PRO" >> "$GITHUB_ENV"

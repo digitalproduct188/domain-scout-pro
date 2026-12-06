@@ -46,31 +46,31 @@ const String appVersion = '2.1.0';
 
 /// Free / Pro daily quotas shown in the Premium comparison screen.
 /// The backend is authoritative; these are for display only.
-const int freeDailyQuota = 25;
-const int proDailyQuota = 500;
+const int freeDailyQuota = 100;
+const int proDailyQuota = 1000;
 
-/// Fallback checkout URL used when the backend does not return one.
-/// Replace with your Stripe Payment Link or Play Billing product URL.
+/// Fallback URL used when the backend has no checkout configured yet.
+/// Points at the public pricing section (billing is not live).
 const String subscribeFallbackUrl =
-    'https://example.com/domainscout-pro/subscribe';
+    'https://domain-scout-pro.digitalproduct188.workers.dev/#pricing';
 
 /// Privacy policy URL used in Settings and required by Google Play.
-/// Replace example.com with your real domain — matching page: website/privacy.html
-const String privacyPolicyUrl = 'https://example.com/privacy.html';
+/// Matching page: website/privacy.html
+const String privacyPolicyUrl = 'https://domain-scout-pro.digitalproduct188.workers.dev/privacy.html';
 
 /// Terms of service URL — matching page: website/terms.html
-const String termsUrl = 'https://example.com/terms.html';
+const String termsUrl = 'https://domain-scout-pro.digitalproduct188.workers.dev/terms.html';
 
 /// Support email used for feedback / store listing.
-const String supportEmail = 'support@example.com';
+const String supportEmail = 'kamilorig@gmail.com';
 
 /// Enables the local "Pro test mode" switch in Settings.
 ///
-/// Defaults to `true` so the paid features can be tested without billing.
-/// Build the production release with:
-///   --dart-define=ENABLE_PRO_TEST=false
+/// Defaults to `false`: a release build must never unlock Pro for free.
+/// Enable it explicitly for local testing with:
+///   --dart-define=ENABLE_PRO_TEST=true
 const bool enableProTestMode =
-    bool.fromEnvironment('ENABLE_PRO_TEST', defaultValue: true);
+    bool.fromEnvironment('ENABLE_PRO_TEST', defaultValue: false);
 
 /// HTTP timeout for a single API call.
 ///

@@ -25,6 +25,7 @@ const DEFAULT_SITE_URL = 'https://domain-scout-pro.digitalproduct188.workers.dev
 /** Every host this project has been published under. */
 const KNOWN_HOSTS = [
   'https://digitalproduct188.github.io/domain-scout-pro',
+  'https://domain-scout-pro.digitalproduct188.workers.dev',
   'https://domain-scout-pro.pages.dev',
   'https://domainscoutpro.pages.dev',
   'https://example.com'

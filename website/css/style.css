@@ -345,6 +345,17 @@ option { background: var(--surface-solid); color: var(--text); }
 .status-badge.developed { background: rgba(77,141,255,.14); color: var(--blue-light); border-color: rgba(77,141,255,.4); }
 .status-badge.invalid, .status-badge.unknown { background: rgba(255,107,129,.12); color: var(--red); border-color: rgba(255,107,129,.35); }
 .result-note { color: var(--text-2); font-size: .88rem; margin-top: 4px; }
+.demo-note {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 200, 87, .45);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 200, 87, .12);
+  color: var(--gold);
+  font-size: .86rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
 .result-body { display: grid; grid-template-columns: 260px 1fr; gap: 24px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
 .gauge-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .gauge-wrap { position: relative; width: 200px; height: 200px; }

@@ -45,10 +45,35 @@ TLD_BONUS: dict[str, int] = {
 
 VALID_STYLES = ("brandable", "short", "keyword", "premium")
 
+# Arabic keywords used to be dropped entirely (only [a-z0-9] survived), so
+# ``["تقنية"]`` silently fell back to the English fallback list. Transliterate
+# the common Arabic/Persian letters instead of discarding the input.
+_ARABIC_LETTERS: dict[str, str] = {
+    "ا": "a", "أ": "a", "إ": "a", "آ": "a", "ب": "b", "ت": "t", "ث": "th",
+    "ج": "j", "ح": "h", "خ": "kh", "د": "d", "ذ": "dh", "ر": "r", "ز": "z",
+    "س": "s", "ش": "sh", "ص": "s", "ض": "d", "ط": "t", "ظ": "z", "ع": "a",
+    "غ": "gh", "ف": "f", "ق": "q", "ك": "k", "ک": "k", "ل": "l", "م": "m",
+    "ن": "n", "ه": "h", "ھ": "h", "و": "w", "ؤ": "w", "ي": "y", "ی": "y",
+    "ئ": "y", "ى": "a", "ة": "a", "ء": "", "پ": "p", "چ": "ch", "ژ": "zh",
+    "گ": "g", "ۀ": "h",
+}
+_ARABIC_MAP = {ord(src): dst for src, dst in _ARABIC_LETTERS.items()}
+
+
+def _transliterate(value: Any) -> str:
+    """Romanize Arabic text and drop diacritics/tatweel, leaving the rest as is."""
+    text = re.sub(r"[\u064b-\u065f\u0670\u0640]", "", str(value or ""))
+    return text.translate(_ARABIC_MAP)
+
 
 def _clean(value: Any) -> str:
     """Lowercase and strip everything except ASCII letters/digits."""
-    return re.sub(r"[^a-z0-9]", "", str(value or "").lower())[:14]
+    return re.sub(r"[^a-z0-9]", "", _transliterate(value).lower())[:14]
+
+
+def _slug(value: Any) -> str:
+    """Like :func:`_clean` but keeps ``-`` so the keyword style can join words."""
+    return re.sub(r"[^a-z0-9-]", "", _transliterate(value).lower())[:24]
 
 
 def _normalize_keywords(keywords: Iterable[Any] | None) -> list[str]:
@@ -75,7 +100,7 @@ def _blend_bases(keywords: list[str], style: str) -> list[str]:
     bases: list[str] = []
 
     def add(name: str) -> None:
-        cleaned = _clean(name)
+        cleaned = _slug(name)
         if cleaned and cleaned not in seen:
             seen.add(cleaned)
             bases.append(cleaned)
@@ -93,6 +118,14 @@ def _blend_bases(keywords: list[str], style: str) -> list[str]:
                 add(consonants)
 
     primary = keywords[:8]
+    # Keyword style is about "word-word" names. Add those pairs first so they
+    # survive the caller's ``count`` limit, and keep the hyphen (``_clean``
+    # used to strip it, so this style never produced a single hyphenated name).
+    if style == "keyword":
+        for first in primary:
+            for second in primary:
+                if first != second:
+                    add(f"{first}-{second}")
     for first in primary:
         for second in primary:
             if first == second:
@@ -124,6 +157,10 @@ def _candidate_slds(keywords: list[str], style: str) -> list[str]:
 
     for base in bases:
         add(base)
+        if style == "keyword":
+            # Keyword style is about word-word pairs; expanding every base
+            # with 50 affixes drowned the pair names out of the result.
+            continue
         for affix in AFFIXES:
             if style in ("short", "premium") and len(base) + len(affix) > 8:
                 continue
@@ -154,7 +191,9 @@ def _score(domain: str, style: str) -> int:
     elif len(sld) > 12:
         score -= 4
     if "-" in sld:
-        score -= 12
+        # The keyword style exists to propose ``word-word`` names, so do not
+        # punish it for the very pattern the user asked for.
+        score -= 0 if style == "keyword" else 12
     if any(character.isdigit() for character in sld):
         score -= 10
     if style == "short" and len(sld) <= 6:

@@ -20,8 +20,8 @@
 | <https://github.com/digitalproduct188/domain-scout-pro> | الكود المصدري (عام) |
 | <https://domain-scout-pro.digitalproduct188.workers.dev/> | الموقع التسويقي (Cloudflare) |
 | <https://digitalproduct188.github.io/domain-scout-pro/> | نسخة احتياطية (GitHub Pages) |
-| <https://digitalproduct188.github.io/domain-scout-pro/extension.html> | صفحة إضافة كروم |
-| <https://digitalproduct188.github.io/domain-scout-pro/privacy.html> | سياسة الخصوصية (عربي/إنجليزي) |
+| <https://domain-scout-pro.digitalproduct188.workers.dev/extension.html> | صفحة إضافة كروم (والتثبيت اليدوي) |
+| <https://domain-scout-pro.digitalproduct188.workers.dev/privacy.html> | سياسة الخصوصية (عربي/إنجليزي) |
 | <https://domainscout-api.onrender.com/docs> | واجهة API التفاعلية (Swagger) |
 | [Actions › Build APK](https://github.com/digitalproduct188/domain-scout-pro/actions/workflows/build-apk.yml) | تحميل APK/AAB المبني تلقائياً (Artifacts) |
 

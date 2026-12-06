@@ -437,6 +437,10 @@ def calculate_flip_score(domain: str, created_dt, tlds_taken: list[str], status:
     score += min(18, len(tlds_taken) * 3)
 
     score = max(5, min(99, score))
+    # Unknown/Invalid means WHOIS and the website could not be read: the data
+    # behind the score is missing, so do not label it a strong opportunity.
+    if status in ("Unknown", "Invalid"):
+        score = min(score, 25)
     if score >= 80:
         tier = "Premium Gem"
     elif score >= 62:

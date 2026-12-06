@@ -70,15 +70,17 @@ cache. Bulk checks use a bounded `ThreadPoolExecutor` (max 8 workers).
 | `AFFILIATE_TAG` | `YOURTAG` | Appended as `aff=` to affiliate links |
 | `REDIS_URL` | unset | Reserved for a future shared cache |
 | `FREE_DAILY_QUOTA` | `100` | Per-IP requests/day without a key |
-| `PRO_DAILY_QUOTA` | `1000` | Per-IP requests/day with `X-API-Key` |
+| `PRO_DAILY_QUOTA` | `1000` | Requests/day for a key listed in `PRO_API_KEYS` |
+| `PRO_API_KEYS` | empty | Comma-separated valid Pro keys (empty disables Pro) |
 | `CACHE_TTL_SECONDS` | `3600` | Check result cache lifetime |
 | `DEBUG` | `false` | Enables debug logging / FastAPI debug mode |
-| `STRIPE_CHECKOUT_URL` | placeholder | Replace before accepting payments |
+| `STRIPE_CHECKOUT_URL` | empty | Set a real payment link to enable checkout |
 | `PLAY_BILLING_URL` | placeholder | Replace before accepting payments |
 
-Send `X-API-Key: <key>` to switch from the free to the Pro quota. Any non-empty
-key is accepted by this placeholder implementation — validate real keys in your
-billing layer. A `429` is returned only after the daily quota is exceeded.
+Send `X-API-Key: <key>` to switch from the free to the Pro quota. The key must
+appear in `PRO_API_KEYS`; any other value stays on the free quota (and shares
+the anonymous bucket, so rotating made-up keys does not reset it). A `429` is
+returned only after the daily quota is exceeded.
 
 ## Deployment
 

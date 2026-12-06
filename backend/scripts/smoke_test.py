@@ -18,11 +18,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 # Same value Render injects; must not raise a SettingsError.
 os.environ["ALLOWED_ORIGINS"] = "*"
 os.environ.setdefault("FREE_DAILY_QUOTA", "100")
+os.environ["PRO_API_KEYS"] = "smoke-pro-key"
+os.environ["STRIPE_CHECKOUT_URL"] = ""
 
 from fastapi.testclient import TestClient  # noqa: E402
 
 from app.config import get_settings  # noqa: E402
 from app.main import app  # noqa: E402
+from app.services.store import Store  # noqa: E402
 
 settings = get_settings()
 assert settings.cors_origins() == ["*"], settings.cors_origins()
@@ -42,5 +45,64 @@ assert info.status_code == 200, info.text
 os.environ["ALLOWED_ORIGINS"] = "https://a.example, https://b.example"
 get_settings.cache_clear()
 assert get_settings().cors_origins() == ["https://a.example", "https://b.example"]
+
+# --------------------------------------------------------------------------- #
+# Request validation: a missing field must not bypass ``min_length``.
+# --------------------------------------------------------------------------- #
+for path in ("/api/v1/check", "/api/v1/watchlist", "/api/v1/feedback"):
+    response = client.post(path, json={})
+    assert response.status_code in (401, 422), (path, response.status_code, response.text)
+
+assert client.post("/api/v1/extract", json={"text": "x" * 200_001}).status_code == 422
+
+# With a key present, the empty watchlist/check payload must still be rejected.
+assert (
+    client.post(
+        "/api/v1/watchlist", json={}, headers={"X-API-Key": "smoke-pro-key"}
+    ).status_code
+    == 422
+)
+
+# An arbitrary X-API-Key must not unlock the Pro quota.
+pro = client.get("/api/v1/me", headers={"X-API-Key": "smoke-pro-key"})
+assert pro.status_code == 200, pro.text
+assert pro.json()["tier"] == "pro", pro.json()
+
+fake = client.get("/api/v1/me", headers={"X-API-Key": "made-up-key"})
+assert fake.status_code == 200, fake.text
+assert fake.json()["tier"] == "free", fake.json()
+assert fake.json()["api_key_required"] is False
+
+# Billing is not configured: the API reports it honestly instead of a dead URL.
+assert client.post("/api/v1/subscribe", json={"plan": "pro"}).json()["checkout_url"] == ""
+
+# Watchlists are namespaced per API key and need one at all.
+assert client.get("/api/v1/watchlist").status_code == 401
+assert client.delete("/api/v1/watchlist/example.com").status_code == 401
+
+store = Store()
+store.add_watch({"domain": "one.example"}, "key-one")
+assert [item["domain"] for item in store.list_watch("key-one")] == ["one.example"]
+assert store.list_watch("key-two") == []
+assert store.remove_watch("one.example", "key-two") is False
+assert store.remove_watch("one.example", "key-one") is True
+
+# --------------------------------------------------------------------------- #
+# Pure services: Arabic keywords and scores for domains with no data.
+# --------------------------------------------------------------------------- #
+from app.services.domain_scout import calculate_flip_score  # noqa: E402
+from app.services.generator import generate_suggestions  # noqa: E402
+
+arabic = generate_suggestions(["تقنية"], ["com"], count=10, style="brandable")
+assert len(arabic) == 10, arabic
+# "تقنية" romanizes to "tqnya": it must influence the result, not be ignored.
+assert any("tqn" in item["domain"].split(".")[0] for item in arabic), arabic
+
+keyword_style = generate_suggestions(["tech", "ai"], ["com"], count=10, style="keyword")
+assert any("-" in item["domain"].split(".")[0] for item in keyword_style), keyword_style
+
+unknown_score, unknown_tier = calculate_flip_score("foo.invalid", None, [], "Unknown")
+assert unknown_score <= 25, unknown_score
+assert unknown_tier == "Low Demand", unknown_tier
 
 print("backend smoke test OK — health", payload["status"], "v" + payload["version"])

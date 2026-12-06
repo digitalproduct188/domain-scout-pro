@@ -6,6 +6,7 @@ this module for Redis/SQL later only requires replacing these methods.
 
 from __future__ import annotations
 
+import hashlib
 import threading
 from collections import Counter
 from datetime import datetime, timezone
@@ -13,13 +14,17 @@ from typing import Any
 
 from .domain_scout import normalize_domain
 
+# Upper bound per watchlist owner so an unauthenticated-ish client cannot grow
+# the in-memory store without limit.
+MAX_WATCH_ITEMS = 200
+
 
 class Store:
     """Small in-memory store guarded by a re-entrant lock."""
 
     def __init__(self) -> None:
         self._lock = threading.RLock()
-        self._watchlist: dict[str, dict[str, Any]] = {}
+        self._watchlist: dict[tuple[str, str], dict[str, Any]] = {}
         self._feedback: list[dict[str, Any]] = []
         self._total_checks = 0
         self._available_found = 0
@@ -27,27 +32,52 @@ class Store:
         self._tld_counts: Counter[str] = Counter()
 
     # ------------------------------------------------------------------ #
-    # Watchlist
+    # Watchlist (namespaced per API key so entries are never shared)
     # ------------------------------------------------------------------ #
-    def add_watch(self, item: dict[str, Any]) -> dict[str, Any]:
-        """Insert or replace a domain in the watchlist."""
+    @staticmethod
+    def _owner(owner: str) -> str:
+        """Hash the caller key: the raw secret is never kept in memory."""
+        key = (owner or "").strip()
+        if not key:
+            return ""
+        return hashlib.sha256(key.encode("utf-8")).hexdigest()[:16]
+
+    def add_watch(self, item: dict[str, Any], owner: str = "") -> dict[str, Any]:
+        """Insert or replace a domain in that owner's watchlist."""
         normalized = normalize_domain(str(item.get("domain") or ""))
         stored = dict(item)
         stored["domain"] = normalized
+        namespace = self._owner(owner)
         with self._lock:
-            self._watchlist[normalized] = stored
+            if (
+                (namespace, normalized) not in self._watchlist
+                and sum(1 for ns, _ in self._watchlist if ns == namespace)
+                >= MAX_WATCH_ITEMS
+            ):
+                for key in list(self._watchlist):
+                    if key[0] == namespace:
+                        self._watchlist.pop(key, None)
+                        break
+            self._watchlist[(namespace, normalized)] = stored
         return dict(stored)
 
-    def remove_watch(self, domain: str) -> bool:
-        """Remove a domain from the watchlist; return whether it existed."""
+    def remove_watch(self, domain: str, owner: str = "") -> bool:
+        """Remove a domain from that owner's watchlist; return whether it existed."""
         normalized = normalize_domain(str(domain or ""))
         with self._lock:
-            return self._watchlist.pop(normalized, None) is not None
+            return (
+                self._watchlist.pop((self._owner(owner), normalized), None) is not None
+            )
 
-    def list_watch(self) -> list[dict[str, Any]]:
-        """Return a snapshot of all watched domains."""
+    def list_watch(self, owner: str = "") -> list[dict[str, Any]]:
+        """Return a snapshot of one owner's watched domains."""
+        namespace = self._owner(owner)
         with self._lock:
-            return [dict(item) for item in self._watchlist.values()]
+            return [
+                dict(item)
+                for (ns, _), item in self._watchlist.items()
+                if ns == namespace
+            ]
 
     # ------------------------------------------------------------------ #
     # Usage statistics

@@ -46,19 +46,32 @@ class RateLimiter:
     @staticmethod
     def _tier(api_key: str | None):
         settings = get_settings()
-        if api_key:
+        key = (api_key or "").strip()
+        # Only keys explicitly configured in PRO_API_KEYS unlock the Pro quota.
+        if key and key in settings.pro_api_keys():
             return "pro", settings.PRO_DAILY_QUOTA
         return "free", settings.FREE_DAILY_QUOTA
+
+    @staticmethod
+    def _bucket_key(api_key: str | None, tier: str) -> str | None:
+        """Use the API key as a quota namespace only when it is a valid Pro key.
+
+        Otherwise an attacker could rotate made-up keys to get a fresh free
+        bucket for every request.
+        """
+        key = (api_key or "").strip()
+        return key if tier == "pro" and key else None
 
     def peek(self, ip: str, api_key: str | None = None) -> RateInfo:
         """Return quota state without consuming a request."""
         tier, quota = self._tier(api_key)
+        effective = self._bucket_key(api_key, tier)
         with self._lock:
-            used = self._buckets.get(self._key(ip, api_key), 0)
+            used = self._buckets.get(self._key(ip, effective), 0)
         return RateInfo(
             ip=ip,
             tier=tier,
-            api_key=(api_key or "").strip() or None,
+            api_key=effective,
             daily_quota=quota,
             used_today=used,
             remaining=max(0, quota - used),
@@ -68,7 +81,8 @@ class RateLimiter:
     def consume(self, ip: str, api_key: str | None = None) -> RateInfo:
         """Consume one request unit and return the updated quota state."""
         tier, quota = self._tier(api_key)
-        key = self._key(ip, api_key)
+        effective = self._bucket_key(api_key, tier)
+        key = self._key(ip, effective)
         with self._lock:
             used = self._buckets.get(key, 0)
             if used < quota:
@@ -77,7 +91,7 @@ class RateLimiter:
         return RateInfo(
             ip=ip,
             tier=tier,
-            api_key=(api_key or "").strip() or None,
+            api_key=effective,
             daily_quota=quota,
             used_today=used,
             remaining=max(0, quota - used),
@@ -94,10 +108,17 @@ limiter = RateLimiter()
 
 
 def client_ip(request: Request) -> str:
-    """Best-effort client IP, honoring the first X-Forwarded-For entry."""
+    """Best-effort client IP, honoring the last ``X-Forwarded-For`` entry.
+
+    Trusted proxies (Render, Cloudflare, nginx) *append* the real peer to the
+    header, so the last entry is the only one a client cannot forge; taking the
+    first one let anybody reset their quota by sending a made-up header.
+    """
     forwarded = request.headers.get("x-forwarded-for", "")
     if forwarded:
-        return forwarded.split(",")[0].strip() or "unknown"
+        hops = [part.strip() for part in forwarded.split(",") if part.strip()]
+        if hops:
+            return hops[-1]
     return request.client.host if request.client else "unknown"
 
 

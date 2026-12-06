@@ -34,7 +34,7 @@ DomainScout Pro مصمّم لتوليد الدخل من 4 قنوات مستقل�
 | API مخصص | — | — | ✓ |
 
 **التنفيذ:**
-- الباكند: `/api/v1/me` يعرض الحصة، و`X-API-Key` يرفعها.
+- الباكند: `/api/v1/me` يعرض الحصة، و`X-API-Key` يرفعها فقط إذا كان المفتاح مسجّلاً في `PRO_API_KEYS`.
 - التطبيق: شاشة `premium_screen.dart` مع زر يفتح `/api/v1/subscribe` (خطّط للربط بـ Stripe أو Play Billing).
 - للموقع: زر «ابدأ الآن» يفتح checkout.
 

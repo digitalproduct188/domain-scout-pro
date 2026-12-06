@@ -29,23 +29,26 @@ const I18N = {
     ext_b2: 'قائمة مراقبة محلية للنطاقات التي تدرسها',
     ext_b3: 'واجهة عربية وإنجليزية بدعم كامل لليمين لليسار',
     ext_b4: 'بلا حسابات، بلا متتبّعات، بلا إعلانات',
-    ext_cta: 'أضف إلى Chrome', ext_more: 'تفاصيل الإضافة',
-    ext_note: 'مجانية · Manifest V3 · تعمل مع Firefox وEdge وBrave وKiwi أيضاً',
+    ext_cta: 'تحميل الإضافة', ext_more: 'تفاصيل الإضافة',
+    ext_note: 'مجانية · Manifest V3 · تعمل على Chrome وEdge وBrave وKiwi (Firefox يحتاج حزمة منفصلة)',
     nav_faq: 'الأسئلة الشائعة', nav_cta: 'جرّب مجاناً',
     hero_title_1: 'اكتشف النطاق', hero_title_2: 'الربّاح قبل السوق',
     hero_sub: 'فحص لحظي، تقييم فرصة ربح ذكي، وماسح دفعات احترافي. كل ما تحتاجه لتجارة النطاقات في منصة واحدة — ابدأ مجاناً دون تسجيل.',
     hero_cta_primary: 'افحص نطاقك الآن', hero_cta_secondary: 'استكشف المميزات',
     hero_search_label: 'أدخل النطاق', hero_search_placeholder: 'اكتب اسم النطاق… مثال: myname.com',
     hero_search_btn: 'فحص سريع', hero_example_label: 'جرّب:', hero_result_details: 'عرض التفاصيل',
-    hero_stat_1: 'نطاق تم فحصه', hero_stat_2: 'دقة التقييم', hero_stat_3: 'تحديث مستمر',
-    hero_stat_4: 'تقييم المستخدمين', visual_fast: 'فحص خلال ثانية', visual_trend: 'اتجاه السوق',
+    fact_1a: 'WHOIS + DNS', fact_1b: 'بيانات مباشرة',
+    fact_2a: 'بدون حساب', fact_2b: 'ابدأ فوراً',
+    fact_3a: 'عربي / إنجليزي', fact_3b: 'واجهة كاملة',
+    fact_4a: 'Manifest V3', fact_4b: 'إضافة خفيفة',
+    visual_fast: 'فحص سريع', visual_trend: 'اتجاه السوق',
     visual_flip_score: 'درجة الربح',
     trust_title: 'مدعوم بأدوات السوق الموثوقة',
     features_eyebrow: 'منصة متكاملة', features_title: 'كل أدوات تجارة النطاقات في مكان واحد',
     features_sub: 'من أول فكرة حتى بيع النطاق: بيانات دقيقة، تقييم ذكي، وتدفق عمل لا يتوقف.',
     f1_title: 'فحص WHOIS لحظي', f1_desc: 'بيانات المسجّل، تاريخ الإنشاء والانتهاء، خوادم DNS ورمز الاستجابة في طلب واحد.',
     f2_title: 'تقييم Flip Score', f2_desc: 'خوارزمية تجمع الامتداد، العمر، القيمة التقديرية والطلب لتعطيك درجة من 100.',
-    f3_title: 'ماسح دفعات', f3_desc: 'أدخل مئات النطاقات دفعة واحدة، رتّب النتائج بالدرجة وصدّرها إلى CSV فوراً.',
+    f3_title: 'ماسح دفعات', f3_desc: 'أدخل حتى 200 نطاق دفعة واحدة، رتّب النتائج بالدرجة وصدّرها إلى CSV فوراً.',
     f4_title: 'مولّد أسماء ذكي', f4_desc: 'حوّل كلماتك المفتاحية إلى عشرات الأسماء التجارية القابلة للتسجيل مع درجة لكل اسم.',
     f5_title: 'تحليل الاتجاهات', f5_desc: 'تابع الامتدادات والكلمات الأكثر طلباً واكتشف فرص السوق قبل أن يكتشفها الآخرون.',
     f6_title: 'فحص العلامات والروابط', f6_desc: 'روابط مباشرة لفحص العلامة التجارية، التسجيل لدى المسجّل، ورسائل بيع جاهزة للإرسال.',
@@ -56,7 +59,7 @@ const I18N = {
     af2_t: 'Flip Score من 100', af2_d: 'درجة استثمارية تجمع الامتداد والطول والعمر والطلب، مع تصنيف Premium Gem أو Strong Flip.',
     af3_t: 'تقدير القيمة ومستوى الثقة', af3_d: 'نطاق سعري متوقع لكل نطاق مع درجة ثقة (عالية/متوسطة/منخفضة) مبنية على بيانات السوق.',
     af4_t: 'حالة النطاق والامتدادات البديلة', af4_d: 'متاح، مُطوّر، باركد، للبيع، منتهي — مع فحص الامتدادات الأخرى المتاحة لنفس الاسم.',
-    af5_t: 'ماسح دفعات + تصدير CSV', af5_d: 'افحص مئات النطاقات مرة واحدة، رتّب النتائج، وصدّرها إلى جدول بضغطة.',
+    af5_t: 'ماسح دفعات + تصدير CSV', af5_d: 'افحص حتى 200 نطاق مرة واحدة، رتّب النتائج، وصدّرها إلى جدول بضغطة.',
     af6_t: 'مولّد أسماء ذكي', af6_d: 'أربعة أنماط (Brandable / Short / Keyword / Premium) مع درجة لكل اسم مقترح.',
     af7_t: 'استخراج النطاقات والإيميلات', af7_d: 'الصق أي نص — قائمة أو مقال أو رسالة — واستخرج كل النطاقات والإيميلات فيه.',
     af8_t: 'رسالة بيع جاهزة', af8_d: 'Cold Pitch احترافي لعرض نطاقك على مالك موقع مشابه، جاهز للنسخ والتعديل.',
@@ -81,8 +84,8 @@ const I18N = {
     res_label_tlds: 'امتدادات محجوزة', res_label_value: 'القيمة التقديرية',
     res_label_checked: 'آخر فحص', res_pitch_title: 'رسالة بيع جاهزة', res_copy_pitch: 'نسخ',
     aff_register: 'سجّل النطاق', aff_market: 'اعرضه في السوق', aff_trademark: 'فحص العلامة التجارية',
-    bulk_eyebrow: 'إنتاجية أعلى', bulk_title: 'امسح مئات النطاقات دفعة واحدة',
-    bulk_sub: 'الصق قائمتك، اضغط فحص، ثم رتّب النتائج وصدّرها إلى CSV بضغطة زر.',
+    bulk_eyebrow: 'إنتاجية أعلى', bulk_title: 'امسح قائمة نطاقات دفعة واحدة',
+    bulk_sub: 'الصق قائمتك (حتى 200 نطاق)، اضغط فحص، ثم رتّب النتائج وصدّرها إلى CSV بضغطة زر.',
     bulk_label: 'قائمة النطاقات', bulk_placeholder: 'aihub.com\nsmarttech.io\nnovadomain.net',
     bulk_tlds: 'فحص الامتدادات البديلة', bulk_btn: 'تشغيل الماسح',
     bulk_hint: 'يفصل بين النطاقات بسطر جديد أو فاصلة أو مسافة. يمكنك لصق نصوص تحتوي على روابط ورسائل بريد أيضاً.',
@@ -112,11 +115,12 @@ const I18N = {
     price_free: 'للبدء واستكشاف المنصة', price_pro: 'للمستثمرين الجادين في تجارة النطاقات',
     price_agency: 'للفرق والوكالات التي تدير محافظ كبيرة', period: '/ شهر', popular: 'الأكثر اختياراً',
     cta_free: 'ابدأ مجاناً', cta_pro: 'ترقية إلى احترافي', cta_agency: 'تواصل معنا',
-    pf1: '25 فحصاً يومياً', pf2: 'تقييم Flip Score أساسي', pf3: 'مولّد الأسماء',
+    pf1: '100 فحص يومياً', pf2: 'تقييم Flip Score أساسي', pf3: 'مولّد الأسماء',
     pf4: 'تصدير CSV للماسح الجماعي',
-    pp1: 'فحوصات غير محدودة', pp2: 'تقييم متقدم وقيمة تقديرية',
-    pp3: 'ماسح دفعات حتى 500 نطاق', pp4: 'قائمة مراقبة غير محدودة', pp5: 'رسائل بيع مخصّصة',
-    pa1: 'كل ميزات خطة احترافي', pa2: '5 مقاعد للفريق', pa3: 'ماسح دفعات غير محدود',
+    pp1: '1,000 فحص يومياً', pp2: 'تقييم متقدم وقيمة تقديرية',
+    pp3: 'ماسح دفعات حتى 200 نطاق', pp4: 'قائمة مراقبة حتى 200 نطاق', pp5: 'رسائل بيع مخصّصة',
+    pricing_note: 'الخطط المدفوعة غير متاحة للشراء بعد — كل الميزات الحالية متاحة مجاناً أثناء التجهيز.',
+    pa1: 'كل ميزات خطة احترافي', pa2: '5 مقاعد للفريق', pa3: 'ماسح دفعات حتى 200 نطاق',
     pa4: 'وصول API مع مفتاح خاص', pa5: 'دعم أولوية وتقارير مخصّصة',
     steps_eyebrow: 'بسيط وسريع', steps_title: 'أربع خطوات من الفكرة إلى الصفقة',
     steps_sub: 'لا تحتاج خبرة تقنية. المنصة تتولى العمل عنك.',
@@ -141,7 +145,7 @@ const I18N = {
     q3: 'هل يمكنني فحص عدة نطاقات دفعة واحدة؟',
     a3: 'نعم. الصق قائمة بالدومينات في أداة الفحص الجماعي، ثم رتّب النتائج وصدّرها كملف CSV.',
     q4: 'ماذا يحدث إذا كان الخادم غير متصل؟',
-    a4: 'يعرض الموقع نتائج تجريبية واقعية ورسالة واضحة تخبرك أنك في وضع العرض، حتى تبقى التجربة كاملة.',
+    a4: 'يعرض الموقع بيانات تجريبية مع تنبيه ثابت أعلى النتيجة يوضّح أنها ليست فحصاً حقيقياً، حتى لا تختلط بالبيانات الفعلية.',
     q5: 'هل البيانات دقيقة ومحدّثة؟',
     a5: 'نقرأ بيانات WHOIS مباشرة عند الفحص. بعض المسجّلين يخفون بياناتهم، ولذلك نعرض الحالة Unknown عند تعذر التحقق.',
     q6: 'كيف أربط روابط الأفلييت الخاصة بي؟',
@@ -164,14 +168,16 @@ const I18N = {
     msg_copied: 'تم النسخ إلى الحافظة', msg_copy_failed: 'تعذر النسخ، حاول مرة أخرى',
     msg_enter_domain: 'أدخل اسم نطاق للمتابعة', msg_invalid_domain: 'صيغة النطاق غير صحيحة — جرّب مثالاً مثل example.com',
     msg_checking: 'جارٍ فحص النطاق…', msg_check_failed: 'تعذر الفحص. تحقق من اتصال الخادم وحاول مجدداً.',
-    msg_demo_result: 'تعذر الاتصال بالخادم — عرضنا نتيجة تجريبية واقعية.',
+    msg_demo_result: 'تعذر الاتصال بالخادم — البيانات المعروضة تجريبية.',
     msg_bulk_empty: 'أدخل نطاقاً واحداً على الأقل', msg_bulk_done: 'تم فحص {count} نطاقاً',
     msg_bulk_failed: 'تعذر إكمال الفحص الجماعي — تم استخدام بيانات تجريبية.',
     msg_export_empty: 'لا توجد نتائج لتصديرها بعد', msg_csv_done: 'تم تنزيل ملف CSV',
     msg_gen_empty: 'أدخل كلمة مفتاحية واحدة على الأقل', msg_gen_no_tld: 'اختر امتداداً واحداً على الأقل',
     msg_gen_done: 'تم توليد {count} اسم مقترح', msg_gen_failed: 'تعذر التوليد — تم استخدام بيانات تجريبية.',
     msg_trends_failed: 'تعذر تحميل الاتجاهات — عرضنا بيانات تجريبية.',
-    msg_checkout: 'أضف رابط الدفع الخاص بك في إعدادات checkout لفعّل هذه الخطة.',
+    msg_checkout: 'الدفع غير متاح بعد — هذه الخطة قيد التجهيز.',
+    msg_waking: 'الخادم يستيقظ الآن (قد يستغرق حتى دقيقة)…',
+    demo_note: 'بيانات تجريبية — الخادم غير متاح حالياً. هذه النتائج ليست فحصاً حقيقياً.',
     msg_no_affiliate: 'رابط غير متوفر بعد', msg_lang_switched: 'تم تغيير اللغة إلى العربية'
   },
   en: {
@@ -189,23 +195,26 @@ const I18N = {
     ext_b2: 'A local watchlist for the domains you are considering',
     ext_b3: 'Arabic and English interface with full right-to-left support',
     ext_b4: 'No accounts, no trackers, no ads',
-    ext_cta: 'Add to Chrome', ext_more: 'Extension details',
-    ext_note: 'Free · Manifest V3 · Also works with Firefox, Edge, Brave and Kiwi',
+    ext_cta: 'Download extension', ext_more: 'Extension details',
+    ext_note: 'Free · Manifest V3 · Works on Chrome, Edge, Brave and Kiwi (Firefox needs a separate build)',
     nav_faq: 'FAQ', nav_cta: 'Try it free',
     hero_title_1: 'Find the domain', hero_title_2: 'before the market does',
     hero_sub: 'Live scans, intelligent flip scoring and a professional bulk scanner. Everything you need for domain flipping in one place — start free, no signup.',
     hero_cta_primary: 'Check a domain now', hero_cta_secondary: 'Explore features',
     hero_search_label: 'Enter a domain', hero_search_placeholder: 'Type a domain… e.g. myname.com',
     hero_search_btn: 'Quick check', hero_example_label: 'Try:', hero_result_details: 'View details',
-    hero_stat_1: 'domains scanned', hero_stat_2: 'score accuracy', hero_stat_3: 'continuous updates',
-    hero_stat_4: 'user rating', visual_fast: 'Scan in a second', visual_trend: 'Market trend',
+    fact_1a: 'WHOIS + DNS', fact_1b: 'live data',
+    fact_2a: 'No account', fact_2b: 'start right away',
+    fact_3a: 'Arabic / English', fact_3b: 'full interface',
+    fact_4a: 'Manifest V3', fact_4b: 'lightweight add-on',
+    visual_fast: 'Fast scans', visual_trend: 'Market trend',
     visual_flip_score: 'FLIP SCORE',
     trust_title: 'Powered by trusted market tools',
     features_eyebrow: 'All-in-one platform', features_title: 'Every domain-flipping tool in one place',
     features_sub: 'From first idea to final sale: accurate data, smart scoring and a workflow that never stops.',
     f1_title: 'Live WHOIS lookup', f1_desc: 'Registrar data, creation and expiry dates, DNS servers and response code in one request.',
     f2_title: 'Flip Score', f2_desc: 'An algorithm combining extension, age, estimated value and demand into a score out of 100.',
-    f3_title: 'Bulk scanner', f3_desc: 'Scan hundreds at once, sort by score and export to CSV instantly.',
+    f3_title: 'Bulk scanner', f3_desc: 'Scan up to 200 domains at once, sort by score and export to CSV instantly.',
     f4_title: 'Smart name generator', f4_desc: 'Turn keywords into dozens of brandable names with a score for each one.',
     f5_title: 'Market analytics', f5_desc: 'Track in-demand extensions and rising keywords to spot opportunities early.',
     f6_title: 'Trademark & links', f6_desc: 'Direct links for trademark search, registrar checkout and ready-to-send sales pitches.',
@@ -216,7 +225,7 @@ const I18N = {
     af2_t: 'Flip Score out of 100', af2_d: 'An investment score combining TLD, length, age and demand, ranked Premium Gem or Strong Flip.',
     af3_t: 'Value estimate and confidence', af3_d: 'A predicted price range for every domain with high, medium or low confidence based on market data.',
     af4_t: 'Status and alternative TLDs', af4_d: 'Available, developed, parked, for sale or expired — plus a check of the other TLDs for the same name.',
-    af5_t: 'Bulk scanner + CSV export', af5_d: 'Check hundreds of domains at once, sort the results and export them to a spreadsheet in one click.',
+    af5_t: 'Bulk scanner + CSV export', af5_d: 'Check up to 200 domains at once, sort the results and export them to a spreadsheet in one click.',
     af6_t: 'Smart name generator', af6_d: 'Four styles (Brandable, Short, Keyword, Premium) with a score for every suggested name.',
     af7_t: 'Domain and email extraction', af7_d: 'Paste any text — a list, an article, a message — and pull out every domain and email address.',
     af8_t: 'Ready-to-send sales pitch', af8_d: 'A professional cold pitch to offer your domain to a similar site owner, ready to copy and edit.',
@@ -233,15 +242,15 @@ const I18N = {
     checker_sub: 'Enter a name and get a full report: status, flip score, registration data and buying links.',
     checker_input_label: 'Domain name', checker_placeholder: 'e.g. example.com',
     checker_btn: 'Start check', checker_tlds: 'Also check other extensions',
-    checker_hint: 'Results come live from the API, with realistic demo data if the server is offline.',
+    checker_hint: 'Results come live from the API; if the server is offline, clearly labelled sample data is shown.',
     res_label_domain: 'Domain', res_label_score: 'Flip score', res_label_registrar: 'Registrar',
     res_label_created: 'Created', res_label_expires: 'Expires', res_label_days: 'Days left',
     res_label_http: 'HTTP code', res_label_title: 'Page title', res_label_redirect: 'Redirects to',
     res_label_emails: 'Contact emails', res_label_tlds: 'Taken extensions', res_label_value: 'Estimated value',
     res_label_checked: 'Last checked', res_pitch_title: 'Ready-to-send pitch', res_copy_pitch: 'Copy',
     aff_register: 'Register domain', aff_market: 'List on marketplace', aff_trademark: 'Trademark search',
-    bulk_eyebrow: 'More productive', bulk_title: 'Scan hundreds of domains at once',
-    bulk_sub: 'Paste your list, hit scan, sort the results and export to CSV in one click.',
+    bulk_eyebrow: 'More productive', bulk_title: 'Scan a whole list at once',
+    bulk_sub: 'Paste your list (up to 200 domains), hit scan, then sort the results and export them to CSV in one click.',
     bulk_label: 'Domain list', bulk_placeholder: 'aihub.com\nsmarttech.io\nnovadomain.net',
     bulk_tlds: 'Check alternative extensions', bulk_btn: 'Run scanner',
     bulk_hint: 'Separate domains with a new line, comma or space. You can also paste text containing URLs and emails.',
@@ -270,10 +279,11 @@ const I18N = {
     price_free: 'To explore the platform', price_pro: 'For serious domain investors',
     price_agency: 'For teams managing large portfolios', period: '/ month', popular: 'Most popular',
     cta_free: 'Start for free', cta_pro: 'Upgrade to Pro', cta_agency: 'Contact us',
-    pf1: '25 checks per day', pf2: 'Basic flip score', pf3: 'Name generator', pf4: 'Bulk CSV export',
-    pp1: 'Unlimited checks', pp2: 'Advanced scoring & valuation', pp3: 'Bulk scans up to 500 domains',
-    pp4: 'Unlimited watchlist', pp5: 'Custom sales pitches',
-    pa1: 'Everything in Pro', pa2: '5 team seats', pa3: 'Unlimited bulk scanning',
+    pf1: '100 checks per day', pf2: 'Basic flip score', pf3: 'Name generator', pf4: 'Bulk CSV export',
+    pp1: '1,000 checks per day', pp2: 'Advanced scoring & valuation', pp3: 'Bulk scans up to 200 domains',
+    pp4: 'Watchlist up to 200 domains', pp5: 'Custom sales pitches',
+    pricing_note: 'Paid plans are not purchasable yet — every current feature is free while we finish billing.',
+    pa1: 'Everything in Pro', pa2: '5 team seats', pa3: 'Bulk scans up to 200 domains',
     pa4: 'API access with private key', pa5: 'Priority support & custom reports',
     steps_eyebrow: 'Simple and fast', steps_title: 'Four steps from idea to deal',
     steps_sub: 'No technical skills needed. The platform does the work.',
@@ -298,7 +308,7 @@ const I18N = {
     q3: 'Can I scan multiple domains at once?',
     a3: 'Yes. Paste a list into the bulk scanner, sort the results and export them as a CSV file.',
     q4: 'What if the server is offline?',
-    a4: 'The site shows realistic demo results with a clear notice, so the experience never breaks.',
+    a4: 'The site shows sample data with a persistent notice above the result, so it is never mistaken for a real check.',
     q5: 'Is the data accurate and up to date?',
     a5: 'We read WHOIS data live at scan time. Some registrars hide their details, so we show Unknown when verification is not possible.',
     q6: 'How do I connect my affiliate links?',
@@ -321,14 +331,16 @@ const I18N = {
     msg_copied: 'Copied to clipboard', msg_copy_failed: 'Could not copy — please try again',
     msg_enter_domain: 'Enter a domain name to continue', msg_invalid_domain: 'Invalid domain format — try example.com',
     msg_checking: 'Checking domain…', msg_check_failed: 'Check failed. Verify the server connection and try again.',
-    msg_demo_result: 'Server unreachable — showing a realistic demo result.',
+    msg_demo_result: 'Server unreachable — the data shown is sample data.',
     msg_bulk_empty: 'Enter at least one domain', msg_bulk_done: 'Scanned {count} domains',
     msg_bulk_failed: 'Bulk scan could not complete — using demo data instead.',
     msg_export_empty: 'No results to export yet', msg_csv_done: 'CSV file downloaded',
     msg_gen_empty: 'Enter at least one keyword', msg_gen_no_tld: 'Select at least one extension',
     msg_gen_done: 'Generated {count} suggestions', msg_gen_failed: 'Generation failed — using demo data.',
     msg_trends_failed: 'Could not load trends — showing demo data.',
-    msg_checkout: 'Add your checkout URL in the configuration to enable this plan.',
+    msg_checkout: 'Checkout is not available yet — this plan is still being prepared.',
+    msg_waking: 'Waking the server… this can take up to a minute.',
+    demo_note: 'Sample data — the server is offline. These results are not a real check.',
     msg_no_affiliate: 'Link not available yet', msg_lang_switched: 'Language switched to English'
   }
 };
@@ -343,6 +355,7 @@ const state = {
   suggestions: [],
   trends: null,
   stats: null,
+  demo: { result: false, bulk: false, gen: false, trends: false },
   gaugeCircle: 2 * Math.PI * 82
 };
 
@@ -410,6 +423,9 @@ function applyLanguage(lang) {
   if (state.bulkResults.length) renderBulkTable(state.bulkResults);
   if (state.suggestions.length) renderSuggestions(state.suggestions);
   if (state.trends) renderTrends(state.trends, state.stats);
+  ['result', 'bulk', 'gen', 'trends'].forEach((kind) => {
+    if (state.demo[kind]) setDemoNote(kind, true);
+  });
   updateApiStatus();
 }
 function initLanguage() {
@@ -423,8 +439,9 @@ function initLanguage() {
 
 /* ---------- API helper ---------- */
 async function api(path, options = {}) {
+  const timeout = Number(options.timeout) || REQUEST_TIMEOUT;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT);
+  const timer = setTimeout(() => controller.abort(), timeout);
   try {
     const res = await fetch(API_BASE + path, {
       method: options.method || 'GET',
@@ -447,7 +464,7 @@ function updateApiStatus() {
 }
 async function checkHealth() {
   try {
-    const data = await api('/health');
+    const data = await api('/health', { timeout: 20000 });
     state.apiOnline = !!(data && (data.status === 'ok' || data.version));
   } catch (_) { state.apiOnline = false; }
   updateApiStatus();
@@ -501,6 +518,17 @@ function formatDate(value) {
   return d.toLocaleDateString(state.lang === 'ar' ? 'ar' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 }
 function setText(id, value) { const el = $(id); if (el) el.textContent = value && String(value).trim() ? String(value) : '—'; }
+
+/* Persistently mark fabricated fallback data, so it is never mistaken for a
+   real WHOIS/DNS result. Toasts disappear; this notice stays on screen. */
+function setDemoNote(kind, on) {
+  state.demo[kind] = !!on;
+  const ids = { result: 'resDemoNote', bulk: 'bulkDemoNote', gen: 'genDemoNote', trends: 'trendsDemoNote' };
+  const el = $(ids[kind]);
+  if (!el) return;
+  el.hidden = !on;
+  el.textContent = on ? t('demo_note') : '';
+}
 
 /* ---------- Demo data ---------- */
 function demoResult(rawDomain) {
@@ -564,17 +592,24 @@ async function runCheck(rawDomain, options = {}) {
   if (!quiet) setLoading('result', true);
   const err = $('checkError'); if (err) err.hidden = true;
   let result;
+  /* Render can take 30-60s to wake from idle: warn instead of failing at 9s. */
+  const waking = setTimeout(() => { if (!quiet) toast(t('msg_waking'), 'info'); }, 6000);
   try {
-    result = await api('/check', { method: 'POST', body: { domain, options: { timeout: 8, do_tlds: !!options.do_tlds } } });
+    result = await api('/check', { method: 'POST', body: { domain, options: { timeout: 8, do_tlds: !!options.do_tlds } }, timeout: 75000 });
     state.apiOnline = true; updateApiStatus();
+    setDemoNote('result', false);
   } catch (e) {
+    state.apiOnline = false; updateApiStatus();
     if (!DEMO_MODE) {
       if (!quiet) { setLoading('result', false); if (err) { err.textContent = t('msg_check_failed') + ' (' + e.message + ')'; err.hidden = false; } }
       toast(t('msg_check_failed'), 'error');
       return null;
     }
     result = demoResult(domain);
+    setDemoNote('result', true);
     toast(t('msg_demo_result'), 'info');
+  } finally {
+    clearTimeout(waking);
   }
   if (!quiet) setLoading('result', false);
   renderResult(result);
@@ -652,18 +687,21 @@ function parseDomains(text) {
 }
 async function runBulk(domains, doTlds) {
   setLoading('bulk', true);
+  setDemoNote('bulk', false);
   $('bulkSummary').hidden = true; $('bulkEmpty').hidden = true; $('tableToolbar').hidden = true;
   let payload;
   try {
-    payload = await api('/bulk', { method: 'POST', body: { domains, options: { timeout: 8, do_tlds: doTlds } } });
+    payload = await api('/bulk', { method: 'POST', body: { domains, options: { timeout: 8, do_tlds: doTlds } }, timeout: 180000 });
     state.apiOnline = true; updateApiStatus();
   } catch (e) {
+    state.apiOnline = false; updateApiStatus();
     if (!DEMO_MODE) {
       setLoading('bulk', false);
       toast(t('msg_check_failed'), 'error');
       return;
     }
     payload = { results: domains.map(demoResult) };
+    setDemoNote('bulk', true);
     toast(t('msg_bulk_failed'), 'info');
   }
   setLoading('bulk', false);
@@ -712,12 +750,13 @@ function renderBulkTable(results) {
   $('bulkTableWrap').hidden = false;
   $('tableToolbar').hidden = false;
   $('bulkCountLabel').textContent = results.length + ' ' + t('bulk_count');
-  $('bulkExportBtn').disabled = false;
+  $('bulkExportBtn').disabled = state.demo.bulk;
   const sortBtn = $('bulkSortScore');
   sortBtn.classList.toggle('is-active', state.bulkSortAsc);
   sortBtn.title = state.bulkSortAsc ? t('sort_asc') : t('sort_desc');
 }
 function exportCSV() {
+  if (state.demo.bulk) { toast(t('demo_note'), 'error'); return; }
   if (!state.bulkResults.length) { toast(t('msg_export_empty'), 'error'); return; }
   const cols = ['domain', 'status', 'flip_score', 'flip_tier', 'registrar', 'created', 'expires', 'days_left', 'estimated_value', 'emails', 'market_url'];
   const header = cols.join(',');
@@ -753,13 +792,16 @@ function demoSuggestions(keywords, tlds, style, count) {
 }
 async function runGenerator(keywords, tlds, style) {
   setLoading('gen', true);
+  setDemoNote('gen', false);
   let payload;
   try {
-    payload = await api('/suggest', { method: 'POST', body: { keywords, tlds, count: 20, style } });
+    payload = await api('/suggest', { method: 'POST', body: { keywords, tlds, count: 20, style }, timeout: 30000 });
     state.apiOnline = true; updateApiStatus();
   } catch (e) {
+    state.apiOnline = false; updateApiStatus();
     if (!DEMO_MODE) { setLoading('gen', false); toast(t('msg_gen_failed'), 'error'); return; }
     payload = { suggestions: demoSuggestions(keywords, tlds, style, 20) };
+    setDemoNote('gen', true);
     toast(t('msg_gen_failed'), 'info');
   }
   setLoading('gen', false);
@@ -798,11 +840,15 @@ function demoTrends() {
 }
 async function loadTrends() {
   try {
-    const [tr, st] = await Promise.all([api('/trends'), api('/stats')]);
+    const [tr, st] = await Promise.all([api('/trends', { timeout: 20000 }), api('/stats', { timeout: 20000 })]);
     state.trends = tr; state.stats = st;
+    state.apiOnline = true;
+    setDemoNote('trends', false);
   } catch (e) {
     const demo = demoTrends();
     state.trends = demo.trends; state.stats = demo.stats;
+    state.apiOnline = false;
+    setDemoNote('trends', true);
     if (state.suggestions.length === 0) toast(t('msg_trends_failed'), 'info');
   }
   updateApiStatus();
