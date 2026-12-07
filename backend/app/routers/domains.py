@@ -22,6 +22,7 @@ from ..schemas import (
 )
 from ..services.cache import cache as result_cache
 from ..services.domain_scout import (
+    DOMAIN_RE,
     check_domain,
     export_results_csv_text,
     extract_domains,
@@ -64,15 +65,30 @@ def _run_bulk(domains: list[str], options: dict[str, Any]) -> list[dict[str, Any
         return list(pool.map(_check_one, domains, [options] * len(domains)))
 
 
-def _unique_domains(domains: list[str]) -> list[str]:
+def _partition_domains(domains: list[str]) -> tuple[list[str], int, list[str]]:
+    """Split a submitted list into valid unique domains, duplicates and invalid entries.
+
+    Returns ``(valid, duplicates_removed, invalid)``. Order is preserved and a
+    domain only counts as a duplicate after its first valid occurrence, so the
+    caller can report exactly what was dropped before any network call.
+    """
     seen: set[str] = set()
-    output: list[str] = []
+    valid: list[str] = []
+    invalid: list[str] = []
+    duplicates = 0
     for raw in domains:
-        domain = normalize_domain(str(raw or ""))
-        if domain and domain not in seen:
-            seen.add(domain)
-            output.append(domain)
-    return output
+        original = str(raw or "").strip()
+        domain = normalize_domain(original)
+        if not domain or not DOMAIN_RE.match(domain):
+            if original:
+                invalid.append(original[:253])
+            continue
+        if domain in seen:
+            duplicates += 1
+            continue
+        seen.add(domain)
+        valid.append(domain)
+    return valid, duplicates, invalid
 
 
 def _summary(results: list[dict[str, Any]]) -> Summary:
@@ -112,7 +128,7 @@ async def bulk(
 ) -> BulkResponse:
     """Analyze many domains in parallel and return aggregate counts."""
     options: dict[str, Any] = payload.options.model_dump()
-    domains = _unique_domains(payload.domains)
+    domains, duplicates, invalid = _partition_domains(payload.domains)
     raw_results = await asyncio.to_thread(_run_bulk, domains, options)
 
     for result in raw_results:
@@ -121,6 +137,8 @@ async def bulk(
     return BulkResponse(
         results=[DomainResult(**result) for result in raw_results],
         summary=_summary(raw_results),
+        duplicates_removed=duplicates,
+        invalid_domains=invalid,
     )
 
 
@@ -154,7 +172,7 @@ async def export(
         rows = [item.model_dump(mode="json") for item in payload.results]
     else:
         options: dict[str, Any] = payload.options.model_dump()
-        domains = _unique_domains(payload.domains)
+        domains, _duplicates, _invalid = _partition_domains(payload.domains)
         raw_results = await asyncio.to_thread(_run_bulk, domains, options)
         for result in raw_results:
             app_store.record_check(result)

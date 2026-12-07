@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#070e1d" />
   <meta name="robots" content="index, follow" />
   <title>إضافة كروم — DomainScout Pro</title>
-  <meta name="description" content="إضافة DomainScout Pro لمتصفح كروم: افحص أي نطاق تتصفحه بضغطة واحدة — درجة الاستثمار والحالة والقيمة والمسجّل وقائمة مراقبة." />
+  <meta name="description" content="إضافة DomainScout Pro لمتصفح كروم: افحص أي نطاق تتصفحه بضغطة واحدة — حالة التسجيل والمسجّل ودرجة تقديرية وقائمة مراقبة محلية." />
   <link rel="canonical" href="https://domain-scout-pro.digitalproduct188.workers.dev/extension.html" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="DomainScout Pro — إضافة محلّل النطاقات لكروم" />
-  <meta property="og:description" content="اعرف قيمة أي نطاق أثناء التصفح: درجة الاستثمار، الحالة، القيمة المتوقعة، والمسجّل." />
+  <meta property="og:description" content="افحص أي نطاق أثناء التصفح: حالة التسجيل، المسجّل، ودرجة تقديرية مع المصادر ووقت الفحص." />
   <meta property="og:image" content="https://domain-scout-pro.digitalproduct188.workers.dev/img/extension-popup.png" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1a36'/%3E%3Cpath d='M40 16H28a12 12 0 1 0 0 24h8' fill='none' stroke='%2338e0c7' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='40' r='7' fill='%23ffc857'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -61,6 +61,7 @@
   </style>
 </head>
 <body data-theme="dark">
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 
   <header class="site-header" id="top">
     <div class="container nav-shell">
@@ -75,15 +76,15 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="ext-hero">
       <div class="container ext-hero-grid">
         <div>
           <span class="section-kicker">إضافة المتصفح · Manifest V3</span>
           <h1>اعرف قيمة أي نطاق<br />وأنت تتصفّحه</h1>
           <p class="lead">
-            اضغط أيقونة DomainScout Pro على أي موقع، واحصل في ثوانٍ على درجة الاستثمار،
-            الحالة، القيمة المتوقعة، المسجّل، وتاريخ الانتهاء — مع قائمة مراقبة محلية وروابط شراء مباشرة.
+            اضغط أيقونة DomainScout Pro على أي موقع، واحصل في ثوانٍ على حالة التسجيل،
+            المسجّل، وتاريخ الانتهاء، ودرجة تقديرية موسومة بوضوح — مع قائمة مراقبة محلية وروابط مباشرة.
           </p>
           <div class="store-row">
             <a class="store-badge" id="storeLink" href="https://github.com/digitalproduct188/domain-scout-pro/releases/latest" target="_blank" rel="noopener noreferrer">
@@ -110,8 +111,8 @@
         <div class="steps-row">
           <article class="mini-card">
             <span class="num">01</span>
-            <h3>درجة الاستثمار (Flip Score)</h3>
-            <p>رقم من 0 إلى 100 يلخّص جدوى الاستثمار في النطاق: قوة الاسم، الطول، الامتداد، حالة الموقع، وقرب الانتهاء.</p>
+            <h3>درجة تقديرية (Flip Score)</h3>
+            <p>رقم من 0 إلى 100 مبني على بنية الاسم والامتداد والبيانات المتاحة، مثل طول الاسم وعمر التسجيل وحالة الصفحة. أداة ترتيب، وليست تقييماً سوقياً.</p>
           </article>
           <article class="mini-card">
             <span class="num">02</span>
@@ -162,7 +163,7 @@
           <article class="mini-card">
             <span class="num">1</span>
             <h3>حمّل الحزمة</h3>
-            <p>نزّل أحدث حزمة من <a href="https://github.com/digitalproduct188/domain-scout-pro/releases/latest" target="_blank" rel="noopener noreferrer">صفحة الإصدارات</a> وفكّ ضغطها في مجلد ثابت. (الإضافة قيد المراجعة على Chrome Web Store.)</p>
+            <p>نزّل أحدث حزمة من <a href="https://github.com/digitalproduct188/domain-scout-pro/releases/latest" target="_blank" rel="noopener noreferrer">صفحة الإصدارات</a> وفكّ ضغطها في مجلد ثابت، ثم حمّلها من صفحة الإضافات بوضع المطوّر. (لا توجد نسخة منشورة على Chrome Web Store بعد.)</p>
           </article>
           <article class="mini-card">
             <span class="num">2</span>
@@ -260,6 +261,11 @@
       <p>© <span id="year">2026</span> DomainScout Pro — جميع الحقوق محفوظة.</p>
       <p style="display:flex;flex-wrap:wrap;gap:16px;margin:0">
         <a href="index.html">الرئيسية</a>
+        <a href="check.html">فحص نطاق</a>
+        <a href="bulk.html">الماسح الجماعي</a>
+        <a href="generator.html">مولّد الأسماء</a>
+        <a href="faq.html">الأسئلة الشائعة</a>
+        <a href="about.html">حول المنصة</a>
         <a href="privacy.html">سياسة الخصوصية</a>
         <a href="terms.html">الشروط والأحكام</a>
         <a href="mailto:kamilorig@gmail.com">تواصل معنا</a>

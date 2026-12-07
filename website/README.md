@@ -1,139 +1,83 @@
 # DomainScout Pro — موقع الويب
 
-موقع تسويقي كامل (صفحة واحدة) لـ **DomainScout Pro** مع أدوات حية: فحص نطاق، ماسح جماعي، مولّد أسماء، اتجاهات السوق، تسعير، وFAQ. مبني بـ HTML/CSS/JS خالص — **بدون أي بناء (no build step)** وبدون أطر عمل أو CDNs إلا خطوط Google.
+موقع متعدد الصفحات بـ HTML/CSS/JS خالص (بلا خطوة بناء وبلا مكتبات خارجية غير خطوط Google).
+يعرض نتائج الفحص من الـ API مع مصادرها ووقت الفحص، ويوسم كل قيمة تقديرية بوضوح.
 
 ## 📁 الملفات
 
 ```
 website/
-├── index.html        # كل الأقسام + SEO + JSON-LD + data-i18n
-├── css/style.css     # نظام تصميم كامل (أبيض/داكن، RTL/LTR، متجاوب)
-├── js/app.js         # الترجمة، API، الأدوات، الحركات، التصدير
-├── robots.txt        # استبدل example.com بنطاقك (يتم تلقائياً في GitHub Pages)
-├── sitemap.xml       # استبدل example.com بنطاقك (يتم تلقائياً في GitHub Pages)
-├── .nojekyll         # يمنع تجاهل ملفات CSS/JS على GitHub Pages
+├── index.html        # الرئيسية: hero + روابط الأدوات + شفافية + إضافة + FAQ مختصر
+├── check.html        # فحص نطاق واحد (تقبل ?domain=example.com)
+├── bulk.html         # ماسح دفعات حتى 200 نطاق + تصفية/ترتيب + CSV
+├── generator.html    # مولّد أسماء (اقتراح ≠ توفر)
+├── extension.html    # تفاصيل إضافة المتصفح
+├── faq.html          # أسئلة شائعة
+├── about.html        # المنهجية والحدود
+├── privacy.html      # سياسة الخصوصية (عربي/إنجليزي)
+├── terms.html        # الشروط
+├── 404.html          # صفحة خطأ noindex
+├── css/style.css     # نظام تصميم (داكن/فاتح، RTL/LTR، متجاوب)
+├── js/core.js        # منطق نقي: تحقق، دفعات، CSV، تواريخ (قابل لاختبار Node)
+├── js/app.js         # الترجمة، API، تهيئة كل صفحة على حدة
+├── test/             # node --test
+├── sitemap.xml / robots.txt / _headers
 └── README.md
 ```
 
-## ▶️ المعاينة محلياً
-
-من داخل مجلد `website/`:
+## ✅ الاختبارات
 
 ```bash
-python3 -m http.server 8000
-# ثم افتح http://localhost:8000
+node --test website/test/
 ```
 
-أو:
+تغطي:
+- `core.test.mjs`: قبول/رفض النطاقات (شرطات، نقاط، طول، TLD)، التطبيع، تفكيك الدفعات
+  (مكرر/غير صالح/فوق الحد)، CSV، التواريخ، مستويات الثقة.
+- `pages.test.mjs`: وجود كل الصفحات، `lang/dir`، skip link، `main#main`، h1 واحد،
+  عدم تكرار ids، عدم وجود `href="#"`، أن كل `data-i18n` موجود في القاموسين،
+  تماثل مفاتيح ar/en، `aria-current` واحد، sitemap، وإقلاع `app.js` بلا استثناءات.
+- `flows.test.mjs`: DOM وهمي يختبر نجاح الفحص (بيانات حقيقية بلا وسم تجريبي)،
+  خطأ 429 بلا بيانات تجريبية، فشل الشبكة مع بيانات موسومة، رفض المدخل غير الصالح
+  دون استدعاء API، جدول الدفعات، واقتراحات المولّد (نسخ + تحليل).
 
-```bash
-npx serve .
-# أو: php -S localhost:8000
-```
-
-> لا تفتح `index.html` بـ `file://` مباشرة — بعض الميزات (fetch، clipboard) تحتاج خادماً محلياً.
-
-## 🔌 الربط بالباكند (FastAPI)
-
-في أعلى `js/app.js`:
+## 🔌 الربط بالباكند
 
 ```js
 const API_BASE = window.DS_API_BASE || 'https://domainscout-api.onrender.com/api/v1';
 ```
 
-- للإنتاج: القيمة الافتراضية تشير إلى خادم Render المجاني (الجاهز في `render.yaml`).
-- للتطوير: افتح الـ backend على المنفذ 8000 ثم أضف قبل تحميل السكربت:
+للتطوير: أضف قبل `app.js`:
 
 ```html
 <script>window.DS_API_BASE = 'http://localhost:8000/api/v1';</script>
 ```
 
-يمكن أيضاً تجاوزها من الخارج قبل تحميل السكربت:
+### الحالات
 
-```html
-<script>window.DS_API_BASE = 'https://api.example.com/api/v1';</script>
-<script defer src="js/app.js"></script>
-```
+- **تحميل**: skeleton ظاهر داخل كل أداة.
+- **نجاح**: بطاقة/جدول بالنتائج + مصدر ووقت الفحص.
+- **خطأ 422/429**: رسالة صريحة، **بلا** بيانات تجريبية.
+- **فشل شبكة/مهلة**: بيانات تجريبية **موسومة** «بيانات تجريبية» عندما `DEMO_MODE = true`،
+  وإلا رسالة خطأ. المهلة: 75s للفحص الفردي، 180s للدفعات، 20s للصحة.
 
-الـ CORS مفتوح في الباكند؛ في الإنتاج أضف نطاق موقعك إلى `ALLOWED_ORIGINS`.
+## 🌐 اللغة والاتجاه
 
-الواجهات المستخدمة (راجع `docs/API_CONTRACT.md`):
-`GET /health`، `POST /check`، `POST /bulk`، `POST /suggest`، `GET /trends`، `GET /stats`، `POST /subscribe`.
+- الافتراضي عربي `dir="rtl"`، وزر `EN` يبدّل إلى `ltr`.
+- كل النصوص عبر `data-i18n` / `data-i18n-placeholder` / `data-i18n-aria-label`،
+  وعناوين الصفحات عبر `data-page-title` / `data-page-desc`.
+- اللغة والثيم في `localStorage` (`ds-lang`, `ds-theme`).
 
-### وضع العرض (Demo fallback)
+## 🔗 روابط المسجّلين
 
-```js
-const DEMO_MODE = true;  // نتائج تجريبية واقعية عند تعذر الوصول للـ API
-```
-
-- `true` (الافتراضي): أي فشل في الشبكة يعرض نتائج واقعية مع إشعار واضح — الموقع لا يتكسر أبداً أثناء المعاينة.
-- `false`: تظهر رسائل خطأ حقيقية بدلاً من البيانات التجريبية.
-
-شريط الحالة أعلى الصفحة يعرض: «الخادم متصل · بيانات مباشرة» أو «وضع العرض · بيانات تجريبية».
-
-## 🌐 اللغة والاتجاه والثيم
-
-- الافتراضي: **العربية** مع `dir="rtl"` وخط Cairo. زر `EN` في الشريط يبدّل إلى الإنجليزية و`dir="ltr"` وخط Inter.
-- كل النصوص القابلة للترجمة تستخدم `data-i18n` / `data-i18n-placeholder`، والقاموس الكامل (عربي/إنجليزي) في أعلى `js/app.js`.
-- اختيار اللغة والثيم يُحفظ في `localStorage` (`ds-lang`، `ds-theme`).
-
-## 🔗 الأفلييت والدفع
-
-روابط الأفلييت تُقرأ مباشرة من استجابة API لكل نطاق:
-
-| الحقل في `DomainResult` | الزر في الواجهة |
-|---|---|
-| `register_url` | سجّل النطاق |
-| `market_url` | اعرضه في السوق |
-| `trademark_url` | فحص العلامة التجارية |
-
-أضف علامة الأفلييت (`&aff=YOURTAG`) في إعدادات الباكند، أو عدّل دوال التوليد في `js/app.js` (`demoResult`). الروابط تُفتح دائماً في تبويب جديد مع `rel="noopener noreferrer"`.
-
-أزرار الأسعار تستخدم `POST /subscribe` وتفتح `checkout_url` إن وُجد. لربط رابط دفع ثابت، ألغِ التعليق عن `CHECKOUT_URLS` داخل `initEvents()` في `js/app.js` وضع روابط Stripe / Play Billing الخاصة بك.
+تُقرأ من استجابة API لكل نطاق (`register_url`, `market_url`, `trademark_url`).
+إن غاب رابط، يُخفى الزر بدل تركه `href="#"`. علامة الأفلييت تُضاف من الباكند
+(`AFFILIATE_TAG`).
 
 ## 🚀 النشر
 
-### Netlify
-اسحب مجلد `website/` إلى [Netlify Drop](https://app.netlify.com/drop)، أو اربط المستودع:
-- Build command: `(فارغ)`
-- Publish directory: `website`
-
-### Vercel
-```bash
-npx vercel --cwd website --prod
-```
-أو اربط المستودع واضبط Root Directory = `website`.
-
-### Cloudflare Pages
-اربط المستودع ← Framework: `None` ← Build command فارغ ← Output directory: `website`.
-
-### GitHub Pages (موصى به — تلقائي)
-الملف `.github/workflows/deploy-website.yml` جاهز: عند كل push إلى `main` يرفع
-`website/` إلى Pages ويستبدل روابط `example.com` في canonical/sitemap برابط
-المستودع تلقائياً.
-
-1. ارفع المشروع إلى GitHub.
-2. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
-3. انتظر اكتمال الـ workflow `Deploy Website (GitHub Pages)`.
-4. الرابط: `https://<USERNAME>.github.io/<REPO>/`.
-
-لنطاق مخصص، أضف ملف `CNAME` في جذر `website/` يحتوي على نطاقك، ثم حدّث
-الروابط في `index.html`/`sitemap.xml`/`robots.txt` (أو عدّل الـ workflow).
-
-## 🌍 نطاق مخصص و SSL
-
-1. أضف نطاقك في لوحة المنصة (Netlify/Vercel/Cloudflare/GitHub Pages).
-2. شهادة SSL مجانية تُفعّل تلقائياً (Let's Encrypt) — تأكد من تفعيل «Force HTTPS».
-3. عدّل في `index.html`:
-   - `<link rel="canonical">`
-   - `og:url`، `og:image`، `twitter:image`
-   - `SITE_URL` في `sitemap.xml`، و`Sitemap:` في `robots.txt`
-4. أضف نطاقك إلى `ALLOWED_ORIGINS` في الباكند، وحدّث `API_BASE` إلى رابط HTTPS.
-5. ضع صورة `og-image.png` (1200×630) في جذر الموقع لمعاينة روابط التواصل الاجتماعي.
-
-## ✅ ملاحظة تحقق ذاتي
-
-- كل معرّفات `id` المستخدمة في `js/app.js` موجودة في `index.html`.
-- كل مفاتيح `data-i18n` موجودة في القاموسين العربي والإنجليزي.
-- الجدول قابل للفرز بالدرجة، والتصدير يضيف BOM لدعم العربية في Excel.
-- لا توجد مكتبات JS خارجية — يعمل الموقع عبر أي خادم ملفات ثابت.
+- **GitHub Pages**: `.github/workflows/deploy-website.yml` يشغّل الاختبارات ثم
+  `website/scripts/set_site_url.mjs` ويرفع `website/`.
+- **Cloudflare**: من `website/`؛ لتشغيل `404.html` على Workers أضف
+  `"not_found_handling": "404-page"` في إعدادات الأصول.
+- لا صفحة أسعار ولا دفع ولا حسابات: هذه الميزات غير مهيّأة، والموقع لا يدّعي غير ذلك.

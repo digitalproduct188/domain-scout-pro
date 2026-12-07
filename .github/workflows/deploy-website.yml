@@ -30,6 +30,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Test website (core helpers, i18n, links, RTL, runtime boot)
+        run: node --test website/test/
+
       - name: Point canonical/OG/sitemap URLs at the Pages host
         run: |
           PAGES_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}"

@@ -120,6 +120,7 @@ python3 scripts/verify_package.py
 | `/extension.html` يعيد 307 إلى `/extension` | `html_handling` الافتراضي في Workers | مقبول (يصل المستخدم إلى 200)؛ لإزالته اضبط `"html_handling": "none"` في `wrangler.jsonc` |
 | الصفحة قديمة بعد النشر | كاش المتصفح | `_headers` يجبر `max-age=0` لملفات HTML؛ أعد التحميل بقوة |
 | الموقع يعرض «وضع العرض» | خادم Render نائم | أول طلب يوقظه (30–60 ثانية) — هذا سلوك طبيعي للخطة المجانية |
+| أي رابط غير موجود يعيد صفحة بيضاء بلا هوية | Worker لا يعرف `404.html` | في `wrangler.jsonc` ضع `"assets": { "directory": "./website", "not_found_handling": "404-page" }` ثم أعد النشر. GitHub Pages يخدم `404.html` تلقائياً |
 
 ---
 

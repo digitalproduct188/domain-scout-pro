@@ -1,48 +1,87 @@
-# 🚀 DomainScout Pro v2.1.0 — منصة تصفّح وبيع الدومينات
+# DomainScout Pro v2.1.0 — أدوات بحث وتحليل النطاقات
 
 [![Deploy Website](https://github.com/digitalproduct188/domain-scout-pro/actions/workflows/deploy-website.yml/badge.svg)](https://github.com/digitalproduct188/domain-scout-pro/actions/workflows/deploy-website.yml)
+[![Backend smoke test](https://github.com/digitalproduct188/domain-scout-pro/actions/workflows/backend-check.yml/badge.svg)](https://github.com/digitalproduct188/domain-scout-pro/actions/workflows/backend-check.yml)
 [![Build APK](https://github.com/digitalproduct188/domain-scout-pro/actions/workflows/build-apk.yml/badge.svg)](https://github.com/digitalproduct188/domain-scout-pro/actions/workflows/build-apk.yml)
-[![الموقع](https://img.shields.io/badge/الموقع-مباشر-2ea44f)](https://digitalproduct188.github.io/domain-scout-pro/)
+[![الموقع](https://img.shields.io/badge/الموقع-مباشر-2ea44f)](https://domain-scout-pro.digitalproduct188.workers.dev/)
 
-منصة متكاملة للربح من تجارة الدومينات (Domain Flipping)، تتكوّن من:
+منصة عربية لفحص النطاقات: تقرأ WHOIS وDNS وHTTP، تعرض مصدر كل معلومة ووقت الفحص، وتضيف درجة فرصة وقيمة سعرية **تقديرية** موسومة بوضوح. لا حسابات، ولا خطط مدفوعة قابلة للشراء حالياً، ولا وعود ربح.
 
 | المكوّن | المسار | التقنية | الوصف |
 |---|---|---|---|
-| 🔧 الباكند | `backend/` | Python · FastAPI | محرك التحليل (WHOIS/DNS/HTTP)، تقييم الدومين، مولّد الأسماء، API |
-| 📱 التطبيق | `app/` | Flutter | تطبيق أندرويد جاهز للنشر على Google Play |
-| 🌐 الموقع | `website/` | HTML/CSS/JS | موقع تسويقي + أداة فحص دومينات مباشرة (Cloudflare Pages) |
-| 🧩 إضافة كروم | `extension/` | Manifest V3 · JS | تحليل النطاق أثناء التصفح + قائمة مراقبة |
+| 🔧 الباكند | `backend/` | Python · FastAPI | WHOIS/DNS/HTTP، درجة تقديرية، مولّد أسماء، API |
+| 📱 التطبيق | `app/` | Flutter | تطبيق أندرويد (يُبنى عبر CI) |
+| 🌐 الموقع | `website/` | HTML/CSS/JS | موقع متعدد الصفحات + أدوات مباشرة (Cloudflare) |
+| 🧩 إضافة المتصفح | `extension/` | Manifest V3 · JS | تحليل النطاق أثناء التصفح + قائمة مراقبة محلية |
 
 ## 🔗 روابط حيّة
 
 | الرابط | المحتوى |
 |---|---|
-| <https://github.com/digitalproduct188/domain-scout-pro> | الكود المصدري (عام) |
-| <https://domain-scout-pro.digitalproduct188.workers.dev/> | الموقع التسويقي (Cloudflare) |
+| <https://domain-scout-pro.digitalproduct188.workers.dev/> | الموقع (Cloudflare) |
 | <https://digitalproduct188.github.io/domain-scout-pro/> | نسخة احتياطية (GitHub Pages) |
-| <https://domain-scout-pro.digitalproduct188.workers.dev/extension.html> | صفحة إضافة كروم (والتثبيت اليدوي) |
-| <https://domain-scout-pro.digitalproduct188.workers.dev/privacy.html> | سياسة الخصوصية (عربي/إنجليزي) |
 | <https://domainscout-api.onrender.com/docs> | واجهة API التفاعلية (Swagger) |
+| <https://domainscout-api.onrender.com/api/v1/health> | حالة الخادم |
 | [Actions › Build APK](https://github.com/digitalproduct188/domain-scout-pro/actions/workflows/build-apk.yml) | تحميل APK/AAB المبني تلقائياً (Artifacts) |
 
-> الموقع منشور على **Cloudflare** (https://domain-scout-pro.digitalproduct188.workers.dev)، ويُبنى تلقائياً من `website/`
-> (دليل: [`docs/DEPLOY_CLOUDFLARE_AR.md`](docs/DEPLOY_CLOUDFLARE_AR.md)) وعلى
-> **GitHub Pages** كنسخة احتياطية عبر `.github/workflows/deploy-website.yml`.
+> الموقع يُنشر على **Cloudflare** من `website/` (دليل: [`docs/DEPLOY_CLOUDFLARE_AR.md`](docs/DEPLOY_CLOUDFLARE_AR.md))،
+> وعلى **GitHub Pages** كنسخة احتياطية عبر `.github/workflows/deploy-website.yml` بعد تشغيل اختبارات الموقع.
 > الخادم يُنشر من `render.yaml` على Render.
 
-## ✨ الميزات الرئيسية
+## 🌐 صفحات الموقع
 
-- **فحص دومين مفرد**: WHOIS، DNS، HTTP، الحالة (متاح / للبيع / باركد / مُطوّر / منتهي).
-- **Flip Score (0–100)**: مؤشر استثماري يجمع نوع الامتداد، الطول، العمر، وطلب الامتدادات الأخرى.
-- **تقييم القيمة المتوقع** + مستوى الثقة.
-- **فحص جماعي (Bulk)** مع ملخّص إحصائي وتصدير CSV.
-- **مولّد أسماء دومينات** بأنماط (Brandable / Short / Keyword / Premium).
-- **استخراج الدومينات والإيميلات** من أي نص.
-- **رسالة بيع احترافية (Cold Pitch)** جاهزة للتخصيص وإرسالها لمالك الدومين المستهدف.
-- **روابط أفلييت** (Namecheap / Sedo / USPTO) مدمجة في كل نتيجة.
-- **قائمة مراقبة (Watchlist)** + سجل بحث + إحصاءات.
-- **تعدد اللغات (عربي/إنجليزي)** + وضع ليلي + إعلانات AdMob + اشتراك Pro.
-- **رابط خادم قابل للتعديل من الإعدادات** + فحص اتصال حقيقي (`/health`) + وضع اختبار Pro.
+| الصفحة | الملف | الوظيفة |
+|---|---|---|
+| الرئيسية | `index.html` | نظرة عامة + فحص سريع + روابط الأدوات + شفافية |
+| فحص نطاق | `check.html` | فحص فردي؛ تقبل `?domain=example.com` |
+| الماسح الجماعي | `bulk.html` | حتى 200 نطاق، تقرير مدخلات، بحث/تصفية/ترتيب، تصدير CSV |
+| مولّد الأسماء | `generator.html` | اقتراحات + نسخ + إرسال للفحص (الاقتراح ≠ توفر) |
+| إضافة المتصفح | `extension.html` | تفاصيل الإضافة والتثبيت اليدوي |
+| الأسئلة الشائعة | `faq.html` | إجابات صريحة عن الحصص والبيانات والتوفر |
+| حول المنصة | `about.html` | المصادر والحدود وما لم يُنفَّذ |
+| الخصوصية / الشروط | `privacy.html` / `terms.html` | سياسات قانونية (عربي/إنجليزي للخصوصية) |
+| 404 | `404.html` | صفحة خطأ `noindex` بروابط عمل |
+
+- لا صفحة أسعار ولا دفع ولا تسجيل دخول، لأن هذه الميزات غير مهيّأة فعلياً.
+- كل الأزرار والروابط تعمل؛ لا روابط `href="#"` شكلية.
+- واجهة عربية RTL كاملة مع تبديل إنجليزي، ومفاتيح i18n موحّدة في `website/js/app.js`.
+- النتائج تعرض المصادر (WHOIS/DNS/HTTP) ووقت الفحص، وتوسم الدرجة والقيمة بـ«تقديري».
+- عند فشل الـ API: خطأ واضح، أو بيانات تجريبية **موسومة** عندما `DEMO_MODE = true`.
+
+## ✨ ما هو منفَّذ فعلاً
+
+- **فحص نطاق واحد**: WHOIS عبر TCP/43، سجلات A/NS/MX عبر DNS، طلب HTTP واحد، وتواريخ التسجيل والانتهاء إن توفرت.
+- **درجة فرصة (0–100)**: حساب استدلالي من الامتداد وطول الاسم وعمر التسجيل والبيانات المتاحة. أداة ترتيب، ليست تقييماً سوقياً.
+- **قيمة سعرية تقديرية + مستوى ثقة**: نطاق سعري موسوم «تقديري»، لا سعر بيع.
+- **فحص جماعي**: تحقق مستقل لكل نطاق، إبلاغ عن المكرر وغير الصالح (من الخادم أيضاً)، بحث/تصفية/ترتيب، وتصدير CSV حقيقي.
+- **مولّد أسماء**: أربعة أنماط مع تحويل صوتي للكلمات العربية.
+- **رسالة بيع قابلة للنسخ** مبنية على بيانات النتيجة.
+- **قائمة مراقبة**: محلية في التطبيق/الإضافة، ومزامنة اختيارية بمفتاح API (معزولة لكل مفتاح).
+- **إضافة Manifest V3** خالصة JavaScript، بلا كود بعيد ولا متتبّعات.
+
+## 🚧 غير منفَّذ أو غير مهيّأ (بصراحة)
+
+- **الحسابات وتسجيل الدخول**: غير منفَّذة.
+- **الدفع والخطط المدفوعة**: غير مهيّأة؛ `STRIPE_CHECKOUT_URL` فارغ، ولا صفحة أسعار.
+- **بيانات الكلمات المفتاحية/CPC/مبيعات النطاقات**: لا يوجد مزوّد، فلا تُعرض.
+- **الإعلانات**: كود AdMob موجود في التطبيق لكنه معطّل حتى تُضاف معرّفات حقيقية.
+- **مزامنة الحصص عالمياً**: العدادات في ذاكرة كل نسخة خادم؛ `REDIS_URL` محجوز وغير مستخدم.
+
+## 🧪 الاختبارات
+
+```bash
+# الموقع: منطق نقي + فحص الصفحات وi18n والروابط وRTL + إقلاع app.js
+node --test website/test/
+
+# الباكند: إقلاع التطبيق، تحقق المدخلات، الحصص/429، عدم تسريب المفاتيح (بلا شبكة)
+cd backend && pip install -r requirements.txt && python scripts/smoke_test.py
+
+# الإضافة
+cd extension && node test/node-harness.mjs
+```
+
+> لا تُشغَّل اختبارات الباكند محلياً على هذه البيئة (pydantic-core لا يُثبَّت على Python 3.14/Android)؛
+> تعمل في CI على Python 3.11. لا يُدّعى نجاح اختبار لم يُشغَّل.
 
 ## 🏗️ البنية
 
@@ -50,67 +89,77 @@
 DomainScoutPro/
 ├── backend/     # FastAPI API   → uvicorn app.main:app --port 8000
 ├── app/         # Flutter app   → flutter build appbundle
-├── website/     # Static site   → انشرها على Netlify/Vercel/Cloudflare
-├── extension/   # Chrome extension (MV3) → ZIP للرفع على Web Store
-├── docs/        # الوثائق والخطط
+├── website/     # Static site   → Cloudflare / GitHub Pages
+│   ├── js/core.js   # منطق نقي قابل للاختبار (تحقق، دفعات، CSV)
+│   ├── js/app.js    # i18n + تهيئة الصفحات
+│   └── test/        # node --test
+├── extension/   # Chrome extension (MV3)
+├── docs/        # الوثائق
 └── README.md
 ```
 
- All components communicate through the REST API defined in [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md).
-
 ## 🚀 البدء السريع
 
-### 1) تشغيل الباكند
+### 1) الباكند
 ```bash
 cd backend
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env          # عدّل روابط الأفلييت هنا
+cp .env.example .env
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-### 2) تشغيل التطبيق
+### 2) الموقع
+```bash
+cd website
+python3 -m http.server 8000
+```
+> `API_BASE` أعلى `js/app.js` (أو `window.DS_API_BASE`) يحدد عنوان الخادم.
+> `DEMO_MODE = false` يعطّل البيانات التجريبية ويعرض رسالة خطأ فقط.
+
+### 3) التطبيق
 ```bash
 cd app
 flutter pub get
 flutter run
-# للإنتاج: flutter build appbundle --release
 ```
-> يمكن تغيير رابط الخادم من **الإعدادات ← الخادم** داخل التطبيق (بلا إعادة بناء)، أو عبر
-> `--dart-define=API_BASE_URL=...`. القيمة الافتراضية في `lib/config.dart`.
 
-### 3) تشغيل الموقع
-```bash
-cd website
-python3 -m http.server 8000   # أو انشر المجلد مباشرة على Netlify
-```
-> عدّل `API_BASE` أعلى `js/app.js` ليشير إلى السيرفر.
-
-### 4) الإضافة (Chrome)
+### 4) الإضافة
 ```bash
 cd extension
-node test/node-harness.mjs          # 12/12 اختبار
-python3 scripts/package_extension.py # → ../dist/domainscout-pro-extension-1.0.0.zip
+node test/node-harness.mjs
+python3 scripts/package_extension.py
 ```
-> للتركيب اليدوي: `chrome://extensions` ← Developer mode ← Load unpacked ← مجلد `extension/`.
-> تفاصيل كاملة: [`extension/README.md`](extension/README.md).
+> التركيب اليدوي: `chrome://extensions` ← Developer mode ← Load unpacked ← مجلد `extension/`.
+
+## ⚙️ متغيرات البيئة (Render / الباكند)
+
+| المتغير | الافتراضي | الوصف |
+|---|---|---|
+| `ALLOWED_ORIGINS` | `*` | أصول CORS مفصولة بفواصل |
+| `PRO_API_KEYS` | فارغ | مفاتيح Pro (مفصولة بفواصل) — فارغ = لا مفاتيح |
+| `FREE_DAILY_QUOTA` / `PRO_DAILY_QUOTA` | `100` / `1000` | حصة الطلبات اليومية لكل IP/مفتاح |
+| `CACHE_TTL_SECONDS` | `900` | مدة التخزين المؤقت لنتائج الفحص |
+| `AFFILIATE_TAG` | فارغ | وسم الأفلييت في روابط المسجّلين |
+| `STRIPE_CHECKOUT_URL` | فارغ | فارغ = الدفع غير مهيّأ (وهو الوضع الحالي) |
+| `VERSION` | `2.1.0` | يظهر في `/health` |
 
 ## 📚 الوثائق
 
-- [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md) — عقد الـ API الكامل.
-- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — نشر الباكند والموقع على السحابة.
-- [`docs/EXTENSION_PUBLISH_AR.md`](docs/EXTENSION_PUBLISH_AR.md) — **نشر الإضافة على Chrome Web Store خطوة بخطوة**.
-- [`extension/STORE_LISTING.md`](extension/STORE_LISTING.md) — نصوص المتجر والصلاحيات وسياسة البيانات جاهزة للنسخ.
-- [`docs/MONETIZATION.md`](docs/MONETIZATION.md) — استراتيجية الربح (أفلييت، إعلانات، اشتراكات).
-- [`docs/PLAY_STORE.md`](docs/PLAY_STORE.md) — قائمة تحقق نشر التطبيق على Google Play.
-- [`docs/APK_DOWNLOAD.md`](docs/APK_DOWNLOAD.md) — كيفية بناء APK وتحميله مجاناً عبر GitHub Actions.
+- [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md) — عقد الـ API وحقول الاستجابة.
+- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — نشر الباكند والموقع.
+- [`docs/EXTENSION_PUBLISH_AR.md`](docs/EXTENSION_PUBLISH_AR.md) — نشر الإضافة (يحتاج حساب مطوّر).
+- [`docs/MONETIZATION.md`](docs/MONETIZATION.md) — أفكار الربح وحالة تنفيذها.
+- [`docs/PLAY_STORE.md`](docs/PLAY_STORE.md) — قائمة تحقق نشر التطبيق.
+- [`docs/APK_DOWNLOAD.md`](docs/APK_DOWNLOAD.md) — بناء APK عبر GitHub Actions.
 
-## ⚠️ ملاحظات مهمة
+## ⚠️ ملاحظات
 
-- استعلامات WHOIS عبر المنفذ 43 قد تكون محجوبة على بعض مزوّدي السحابة/الشبكات؛ الباكند يتضمّن بديل DNS-over-HTTPS.
-- ضع روابط الأفلييت الخاصة بك في `.env` و`lib/config.dart` و`js/app.js` قبل النشر.
-- هذه الأداة للبحث فقط؛ تحقّق دائماً من القوانين المحلية والعلامات التجارية قبل شراء أي دومين.
+- استعلامات WHOIS عبر المنفذ 43 قد تُحجب على بعض مزوّدي السحابة؛ النتيجة تصبح Unknown بدل التخمين.
+- التوفر لحظة الفحص فقط؛ أكّده لدى المسجّل قبل الدفع.
+- الدرجات والقيم تقديرية وليست نصيحة مالية.
+- بعض روابط المسجّلين قد تكون أفلييت؛ لا توجد شراكة رسمية معلنة.
 
 ---
 
-صُنع لبناء مشروع تجاري حقيقي في مجال الدومينات 💼.
+صُنع لأغراض البحث وتحليل النطاقات.

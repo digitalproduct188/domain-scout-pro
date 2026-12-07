@@ -156,6 +156,10 @@ class SubscribeRequest(APIModel):
 class BulkResponse(APIModel):
     results: list[DomainResult] = Field(default_factory=list)
     summary: Summary = Field(default_factory=Summary)
+    # Transparency about what happened to the submitted list. Defaults keep
+    # older clients working; new clients can show the counts to the user.
+    duplicates_removed: int = 0
+    invalid_domains: list[str] = Field(default_factory=list)
 
 
 class ExtractResponse(APIModel):

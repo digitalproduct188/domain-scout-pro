@@ -105,4 +105,81 @@ unknown_score, unknown_tier = calculate_flip_score("foo.invalid", None, [], "Unk
 assert unknown_score <= 25, unknown_score
 assert unknown_tier == "Low Demand", unknown_tier
 
+# --------------------------------------------------------------------------- #
+# Bulk input partitioning: report duplicates/invalid instead of dropping them.
+# --------------------------------------------------------------------------- #
+from app.routers.domains import _partition_domains  # noqa: E402
+
+valid, duplicates, invalid = _partition_domains(
+    ["Example.com", "example.com", "https://sub.example.com/path", "-bad.com", "", "  "]
+)
+assert valid == ["example.com", "sub.example.com"], valid
+assert duplicates == 1, duplicates
+assert invalid == ["-bad.com"], invalid
+
+valid, duplicates, invalid = _partition_domains([])
+assert (valid, duplicates, invalid) == ([], 0, [])
+
+# The request cap is enforced before any network call happens.
+oversized = [f"d{i}.com" for i in range(201)]
+assert client.post("/api/v1/bulk", json={"domains": oversized}).status_code == 422
+
+# --------------------------------------------------------------------------- #
+# Rate limiting and spoof resistance (no network: an empty bulk list does no I/O).
+# --------------------------------------------------------------------------- #
+from starlette.requests import Request  # noqa: E402
+
+from app.services.rate_limit import (  # noqa: E402
+    RateLimiter,
+    client_ip,
+    limiter,
+)
+
+spoofed = Request(
+    {
+        "type": "http",
+        "headers": [(b"x-forwarded-for", b"1.2.3.4, 9.9.9.9")],
+        "client": ("127.0.0.1", 1234),
+    }
+)
+assert client_ip(spoofed) == "9.9.9.9", client_ip(spoofed)
+
+os.environ["FREE_DAILY_QUOTA"] = "2"
+get_settings.cache_clear()
+rl = RateLimiter()
+assert [rl.consume("1.1.1.1").allowed for _ in range(3)] == [True, True, False]
+assert rl.peek("1.1.1.1").remaining == 0
+
+# A made-up key must not unlock Pro nor start a fresh free bucket.
+fake_bucket = rl.consume("1.1.1.1", "made-up-key")
+assert fake_bucket.tier == "free", fake_bucket
+assert fake_bucket.allowed is False, fake_bucket
+
+# A configured key gets its own Pro bucket.
+pro_bucket = rl.consume("1.1.1.1", "smoke-pro-key")
+assert pro_bucket.tier == "pro" and pro_bucket.allowed, pro_bucket
+assert pro_bucket.remaining == settings.PRO_DAILY_QUOTA - 1, pro_bucket
+rl.reset()
+
+os.environ["FREE_DAILY_QUOTA"] = "1"
+get_settings.cache_clear()
+limiter.reset()
+assert client.post("/api/v1/bulk", json={"domains": []}).status_code == 200
+too_many = client.post("/api/v1/bulk", json={"domains": []})
+assert too_many.status_code == 429, too_many.text
+assert too_many.headers.get("X-RateLimit-Remaining") == "0", too_many.headers
+
+# Reset for the remaining tests and for any later import of the settings.
+os.environ["FREE_DAILY_QUOTA"] = "100"
+get_settings.cache_clear()
+limiter.reset()
+
+# Secrets and API keys must never be echoed back in a response body.
+for path in ("/api/v1/health", "/api/v1/info"):
+    body = client.get(path).text
+    assert "smoke-pro-key" not in body, path
+    assert "PRO_API_KEYS" not in body, path
+me_body = client.get("/api/v1/me", headers={"X-API-Key": "smoke-pro-key"}).text
+assert "smoke-pro-key" not in me_body, me_body
+
 print("backend smoke test OK — health", payload["status"], "v" + payload["version"])

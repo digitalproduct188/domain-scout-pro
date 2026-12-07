@@ -66,9 +66,21 @@ Response:
     "developed": 0,
     "expired": 0,
     "avg_score": 71
-  }
+  },
+  "duplicates_removed": 1,
+  "invalid_domains": ["-bad.com"]
 }
 ```
+
+Notes:
+- `domains` accepts at most **200** entries (`422` above that, before any network call).
+- Inputs are normalized (case, scheme, `www.`, path/port) and de-duplicated.
+  `duplicates_removed` counts repeated names after the first valid occurrence;
+  `invalid_domains` echoes the entries that are not valid domain names (they are
+  never sent to WHOIS/DNS).
+- One request counts as **one** unit of the daily quota, regardless of how many
+  domains it contains. The quota is per IP unless a valid `X-API-Key` is sent.
+- Quota errors return `429` with `X-RateLimit-Remaining: 0`.
 
 ## Extract domains / emails from text
 `POST /api/v1/extract`
@@ -94,17 +106,23 @@ Response:
 `available: null` means not checked; the client may call `/check` for a definitive answer.
 
 ## Trends / stats
-`GET /api/v1/trends` → `{ "trending_tlds": [{"tld":"ai","score":92}], "trending_keywords": [...], "updated_at": "..." }`
+`GET /api/v1/trends` still exists in the API, but the website does **not** show it: the
+scores come from a fixed TLD weight table, not from market data, so presenting them
+as market trends would be misleading.
+
 `GET /api/v1/stats` → `{ "total_checks": 1234, "available_found": 98, "avg_flip_score": 68, "top_tlds": [...] }`
+Counters live in the memory of a single server instance and reset on deploy/restart.
 
 ## Watchlist (local-first; requires `X-API-Key` and is scoped to that key)
 `GET /api/v1/watchlist` → `{ "items": [DomainResult, ...] }` (401 without `X-API-Key`)
 `POST /api/v1/watchlist` → `{ "domain": "..." }` → `{ "ok": true, "item": DomainResult }`
 `DELETE /api/v1/watchlist/{domain}` → `{ "ok": true }`
 
-## Premium / subscription (placeholder, ready for billing)
+## Premium / subscription (not configured — no plan can be purchased)
 `GET /api/v1/me` → `{ "tier": "free|pro", "daily_quota": 100, "used_today": 3, "api_key_required": false }`
-`POST /api/v1/subscribe` → `{ "checkout_url": "...", "provider": "stripe|play_billing" }`
+`POST /api/v1/subscribe` → `{ "checkout_url": "", "provider": "stripe" }` while
+`STRIPE_CHECKOUT_URL` is empty (the provider field just echoes the requested one).
+The website has no pricing page and no checkout button.
 
 ## Feedback
 `POST /api/v1/feedback` → `{ "message": "...", "email": "" }` → `{ "ok": true }`
