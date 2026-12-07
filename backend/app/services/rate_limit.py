@@ -85,7 +85,10 @@ class RateLimiter:
         key = self._key(ip, effective)
         with self._lock:
             used = self._buckets.get(key, 0)
-            if used < quota:
+            # ``allowed`` is decided *before* incrementing, so a quota of N
+            # really grants N requests (the N+1th is rejected).
+            allowed = used < quota
+            if allowed:
                 used += 1
                 self._buckets[key] = used
         return RateInfo(
@@ -95,7 +98,7 @@ class RateLimiter:
             daily_quota=quota,
             used_today=used,
             remaining=max(0, quota - used),
-            allowed=used < quota,
+            allowed=allowed,
         )
 
     def reset(self) -> None:
