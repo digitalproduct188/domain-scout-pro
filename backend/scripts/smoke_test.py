@@ -144,34 +144,44 @@ spoofed = Request(
 )
 assert client_ip(spoofed) == "9.9.9.9", client_ip(spoofed)
 
-os.environ["FREE_DAILY_QUOTA"] = "2"
-get_settings.cache_clear()
-rl = RateLimiter()
-assert [rl.consume("1.1.1.1").allowed for _ in range(3)] == [True, True, False]
-assert rl.peek("1.1.1.1").remaining == 0
+# Patch the settings lookup instead of relying on env re-parsing: the quota
+# numbers must be deterministic for this test.
+from types import SimpleNamespace  # noqa: E402
+from unittest.mock import patch  # noqa: E402
 
-# A made-up key must not unlock Pro nor start a fresh free bucket.
-fake_bucket = rl.consume("1.1.1.1", "made-up-key")
-assert fake_bucket.tier == "free", fake_bucket
-assert fake_bucket.allowed is False, fake_bucket
+fake_settings = SimpleNamespace(
+    FREE_DAILY_QUOTA=2,
+    PRO_DAILY_QUOTA=5,
+    pro_api_keys=lambda: {"smoke-pro-key"},
+)
+with patch("app.services.rate_limit.get_settings", return_value=fake_settings):
+    rl = RateLimiter()
+    decisions = [rl.consume("1.1.1.1").allowed for _ in range(3)]
+    assert decisions == [True, True, False], decisions
+    assert rl.peek("1.1.1.1").remaining == 0
 
-# A configured key gets its own Pro bucket.
-pro_bucket = rl.consume("1.1.1.1", "smoke-pro-key")
-assert pro_bucket.tier == "pro" and pro_bucket.allowed, pro_bucket
-assert pro_bucket.remaining == settings.PRO_DAILY_QUOTA - 1, pro_bucket
-rl.reset()
+    # A made-up key must not unlock Pro nor start a fresh free bucket.
+    fake_bucket = rl.consume("1.1.1.1", "made-up-key")
+    assert fake_bucket.tier == "free", fake_bucket
+    assert fake_bucket.allowed is False, fake_bucket
 
-os.environ["FREE_DAILY_QUOTA"] = "1"
-get_settings.cache_clear()
+    # A configured key gets its own Pro bucket.
+    pro_bucket = rl.consume("1.1.1.1", "smoke-pro-key")
+    assert pro_bucket.tier == "pro" and pro_bucket.allowed, pro_bucket
+    assert pro_bucket.remaining == 4, pro_bucket
+
+# End-to-end quota response for a client that has used its single free unit.
+one_request = SimpleNamespace(
+    FREE_DAILY_QUOTA=1,
+    PRO_DAILY_QUOTA=5,
+    pro_api_keys=lambda: set(),
+)
 limiter.reset()
-assert client.post("/api/v1/bulk", json={"domains": []}).status_code == 200
-too_many = client.post("/api/v1/bulk", json={"domains": []})
-assert too_many.status_code == 429, too_many.text
-assert too_many.headers.get("X-RateLimit-Remaining") == "0", too_many.headers
-
-# Reset for the remaining tests and for any later import of the settings.
-os.environ["FREE_DAILY_QUOTA"] = "100"
-get_settings.cache_clear()
+with patch("app.services.rate_limit.get_settings", return_value=one_request):
+    assert client.post("/api/v1/bulk", json={"domains": []}).status_code == 200
+    too_many = client.post("/api/v1/bulk", json={"domains": []})
+    assert too_many.status_code == 429, too_many.text
+    assert too_many.headers.get("X-RateLimit-Remaining") == "0", too_many.headers
 limiter.reset()
 
 # Secrets and API keys must never be echoed back in a response body.
