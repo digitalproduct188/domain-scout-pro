@@ -80,6 +80,7 @@ Notes:
   never sent to WHOIS/DNS).
 - One request counts as **one** unit of the daily quota, regardless of how many
   domains it contains. The quota is per IP unless a valid `X-API-Key` is sent.
+  A quota of N grants exactly N requests; the N+1th returns `429`.
 - Quota errors return `429` with `X-RateLimit-Remaining: 0`.
 
 ## Extract domains / emails from text
