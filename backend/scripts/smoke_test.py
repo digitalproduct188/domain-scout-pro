@@ -358,6 +358,30 @@ with (
 assert response.status_code == 200, response.text
 assert response.json()["tlds"][0]["registration"] == 11.81, response.json()
 
+# Regression: the real service already puts ``cached`` inside its payload, so the
+# router must not pass it twice (that raised TypeError and returned 500 in prod).
+from app.services.pricing import cache as pricing_cache  # noqa: E402
+
+pricing_cache.delete("pricing:v2:porkbun")
+with (
+    patch("app.routers.pricing.get_settings", return_value=enabled),
+    patch(
+        "app.services.pricing.fetch_pricing",
+        return_value={
+            "com": {"tld": "com", "registration": 11.81, "renewal": 11.81,
+                    "transfer": 11.81, "currency": "USD"},
+            "io": {"tld": "io", "registration": 28.12, "renewal": 51.8,
+                   "transfer": 51.8, "currency": "USD"},
+        },
+    ),
+):
+    response = client.get("/api/v1/pricing?tlds=com,io")
+assert response.status_code == 200, response.text
+body = response.json()
+assert body["count"] == 2, body
+assert body["available_count"] == 2, body
+assert body["cached"] is False, body
+
 with (
     patch("app.routers.trademark.trademark_configured", return_value=True),
     patch(

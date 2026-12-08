@@ -32,14 +32,10 @@ async def pricing(
     requested = [part for part in (tlds or "").replace(" ", "").split(",") if part]
     try:
         data, cached = await asyncio.to_thread(get_pricing, requested or None)
-        return PricingResponse(**data, cached=cached)
     except SourceError as exc:
         raise HTTPException(status_code=502, detail=f"تعذّر جلب الأسعار: {exc}") from exc
-    except Exception as exc:  # TEMP DEBUG
-        raise HTTPException(
-            status_code=502,
-            detail=f"DEBUG {type(exc).__name__}: {exc}"[:400],
-        ) from exc
+    # get_pricing() already reports ``cached``; merge instead of passing it twice.
+    return PricingResponse(**{**data, "cached": cached})
 
 
 @router.get("/availability", response_model=AvailabilityResponse)
