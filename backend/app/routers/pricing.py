@@ -32,9 +32,14 @@ async def pricing(
     requested = [part for part in (tlds or "").replace(" ", "").split(",") if part]
     try:
         data, cached = await asyncio.to_thread(get_pricing, requested or None)
+        return PricingResponse(**data, cached=cached)
     except SourceError as exc:
         raise HTTPException(status_code=502, detail=f"تعذّر جلب الأسعار: {exc}") from exc
-    return PricingResponse(**data, cached=cached)
+    except Exception as exc:  # TEMP DEBUG
+        raise HTTPException(
+            status_code=502,
+            detail=f"DEBUG {type(exc).__name__}: {exc}"[:400],
+        ) from exc
 
 
 @router.get("/availability", response_model=AvailabilityResponse)
