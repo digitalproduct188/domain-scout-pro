@@ -192,4 +192,221 @@ for path in ("/api/v1/health", "/api/v1/info"):
 me_body = client.get("/api/v1/me", headers={"X-API-Key": "smoke-pro-key"}).text
 assert "smoke-pro-key" not in me_body, me_body
 
+
+# --------------------------------------------------------------------------- #
+# Optional research layers: parsers, verdicts, feature gating and schemas.
+# No network is used here; every upstream call is patched.
+# --------------------------------------------------------------------------- #
+from app.services.net import SourceError  # noqa: E402
+from app.services.pricing import parse_pricing  # noqa: E402
+from app.services.history import _ts_to_date, build_history  # noqa: E402
+from app.services.registrar import check_availability  # noqa: E402
+from app.services.trademark import parse_trademark_payload  # noqa: E402
+from app.services.expired import normalize_aftermarket, normalize_closeout  # noqa: E402
+
+assert _ts_to_date("20020120142510") == "2002-01-20"
+assert _ts_to_date("2026-10-20T21:19:03") == "2026-10-20"
+assert _ts_to_date("not-a-date") == ""
+
+price_table = parse_pricing(
+    {
+        "status": "SUCCESS",
+        "pricing": {
+            "com": {"registration": "11.81", "renewal": "11.81", "transfer": "11.81"},
+            "io": {"registration": "28.12", "renewal": "51.80", "transfer": "51.80"},
+            "junk": {},
+        },
+    }
+)
+assert set(price_table) == {"com", "io"}, price_table
+assert price_table["io"]["renewal"] == 51.8, price_table["io"]
+try:
+    parse_pricing({"status": "ERROR", "message": "nope"})
+    raise AssertionError("an error payload must not become a price table")
+except SourceError:
+    pass
+
+tm_hits, tm_total = parse_trademark_payload(
+    {"count": 3, "results": [{"wordmark": "NIKE", "serialNumber": "123", "status": "LIVE"}]}
+)
+assert tm_total == 3 and tm_hits[0]["wordmark"] == "NIKE", tm_hits
+try:
+    parse_trademark_payload({"unexpected": []})
+    raise AssertionError("unknown USPTO shapes must raise, not report zero hits")
+except SourceError:
+    pass
+
+closeouts = normalize_closeout(
+    {"status": "SUCCESS", "closeouts": [{"domain": "Example.COM", "tld": "com", "price": 11}]}
+)
+assert closeouts[0]["domain"] == "example.com", closeouts
+assert closeouts[0]["price"] == "$11.00", closeouts
+aftermarket = normalize_aftermarket(
+    {
+        "status": "SUCCESS",
+        "listings": [{"domain": "fun.now", "price": 4988800, "priceDisplay": "$49,888.00"}],
+    }
+)
+assert aftermarket[0]["price"] == "$49,888.00", aftermarket
+
+with (
+    patch(
+        "app.services.history.fetch_rdap",
+        return_value={
+            "registered": True,
+            "registrar": "Example Registrar",
+            "created": "1995-08-14",
+            "expires": "2027-08-13",
+            "updated": "",
+            "statuses": ["clientTransferProhibited"],
+            "events": [{"date": "1995-08-14", "action": "registration"}],
+            "state": "ok",
+        },
+    ),
+    patch(
+        "app.services.history.fetch_wayback",
+        return_value={"first_snapshot": "2002-01-20", "last_snapshot": "2026-12-01", "state": "ok"},
+    ),
+    patch(
+        "app.services.history.fetch_certificates",
+        side_effect=SourceError("crt.sh unavailable"),
+    ),
+):
+    report = build_history("example.com")
+assert report["found"] is True, report
+assert report["created"] == "1995-08-14", report
+assert report["partial"] is True, report
+assert [s["status"] for s in report["sources"]] == ["ok", "ok", "error"], report["sources"]
+
+with (
+    patch(
+        "app.services.registrar.rdap_probe",
+        return_value={"status": "not_found", "detail": "", "source_url": "https://rdap.test"},
+    ),
+    patch(
+        "app.services.registrar.porkbun_check",
+        return_value={"checked": False, "configured": False, "available": None, "message": ""},
+    ),
+):
+    verdict, _ = check_availability("maybe-free.example")
+assert verdict["verdict"] == "likely_available", verdict
+assert verdict["confidence"] == "low", verdict
+
+with (
+    patch(
+        "app.services.registrar.rdap_probe",
+        return_value={"status": "not_found", "detail": "", "source_url": "https://rdap.test"},
+    ),
+    patch(
+        "app.services.registrar.porkbun_check",
+        return_value={"checked": True, "configured": True, "available": True, "price": "9.73"},
+    ),
+):
+    verdict, _ = check_availability("confirmed-free.example")
+assert verdict["verdict"] == "available_confirmed", verdict
+assert verdict["confidence"] == "high", verdict
+
+# Feature gating: a missing flag/key must be a clearly labelled 503.
+assert client.get("/api/v1/trademark?q=nike").status_code == 503
+assert client.get("/api/v1/expired?q=tech").status_code == 503
+
+disabled = SimpleNamespace(FEATURE_PRICING_ENABLED=False, FEATURE_HISTORY_ENABLED=False)
+with patch("app.routers.pricing.get_settings", return_value=disabled):
+    assert client.get("/api/v1/pricing").status_code == 503
+    assert client.get("/api/v1/availability?domain=example.com").status_code == 503
+with patch("app.routers.history.get_settings", return_value=disabled):
+    assert client.get("/api/v1/history?domain=example.com").status_code == 503
+
+# Success paths with patched sources (schemas and response wiring only).
+enabled = SimpleNamespace(FEATURE_PRICING_ENABLED=True, FEATURE_HISTORY_ENABLED=True)
+history_sample = {
+    "domain": "example.com",
+    "found": True,
+    "registrar": "Example Registrar",
+    "created": "1995-08-14",
+    "expires": "2027-08-13",
+    "archive": {"first_snapshot": "2002-01-20", "last_snapshot": "2026-12-01"},
+    "certificates": {"count": 7, "first_seen": "2010-01-01"},
+    "sources": [
+        {"name": "RDAP", "url": "https://rdap.test", "status": "ok", "fetched_at": "2026-12-08T00:00:00Z"}
+    ],
+    "partial": False,
+    "checked_at": "2026-12-08T00:00:00Z",
+    "disclaimer": "estimate",
+}
+with (
+    patch("app.routers.history.get_settings", return_value=enabled),
+    patch("app.routers.history.get_history", return_value=(history_sample, False)),
+):
+    response = client.get("/api/v1/history?domain=example.com")
+assert response.status_code == 200, response.text
+assert response.json()["archive"]["first_snapshot"] == "2002-01-20", response.json()
+
+pricing_sample = {
+    "tlds": [{"tld": "com", "registration": 11.81, "renewal": 11.81, "transfer": 11.81}],
+    "count": 1,
+    "available_count": 812,
+    "source": "Porkbun public pricing API",
+    "fetched_at": "2026-12-08T00:00:00Z",
+    "disclaimer": "list price",
+}
+with (
+    patch("app.routers.pricing.get_settings", return_value=enabled),
+    patch("app.routers.pricing.get_pricing", return_value=(pricing_sample, False)),
+):
+    response = client.get("/api/v1/pricing?tlds=com")
+assert response.status_code == 200, response.text
+assert response.json()["tlds"][0]["registration"] == 11.81, response.json()
+
+with (
+    patch("app.routers.trademark.trademark_configured", return_value=True),
+    patch(
+        "app.routers.trademark.search_trademarks",
+        return_value=(
+            {
+                "query": "nike",
+                "hits": [{"wordmark": "NIKE", "serial_number": "123"}],
+                "count": 1,
+                "total": 1,
+                "source": "USPTO Open Data Portal",
+                "fetched_at": "2026-12-08T00:00:00Z",
+                "notice": "not legal advice",
+            },
+            False,
+        ),
+    ),
+):
+    response = client.get("/api/v1/trademark?q=nike")
+assert response.status_code == 200, response.text
+assert response.json()["hits"][0]["wordmark"] == "NIKE", response.json()
+
+with (
+    patch("app.routers.expired.expired_configured", return_value=True),
+    patch(
+        "app.routers.expired.search_expired",
+        return_value=(
+            {
+                "query": "tech",
+                "items": [{"domain": "example.com", "kind": "closeout", "price": "$11.00"}],
+                "count": 1,
+                "sources": [],
+                "fetched_at": "2026-12-08T00:00:00Z",
+                "notice": "live listings",
+            },
+            False,
+        ),
+    ),
+):
+    response = client.get("/api/v1/expired?q=tech")
+assert response.status_code == 200, response.text
+assert response.json()["items"][0]["domain"] == "example.com", response.json()
+
+# Invalid input must be rejected before any upstream call.
+with patch("app.routers.pricing.get_settings", return_value=enabled):
+    assert client.get("/api/v1/history?domain=%20%20").status_code == 422
+    assert client.get("/api/v1/availability?domain=-bad.com").status_code == 422
+
+limiter.reset()
+print("optional research layers OK")
+
 print("backend smoke test OK — health", payload["status"], "v" + payload["version"])

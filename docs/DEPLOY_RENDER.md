@@ -51,7 +51,7 @@ curl https://domainscout-api.onrender.com/api/v1/health
 المتوقع:
 
 ```json
-{"status":"ok","version":"2.1.0","timestamp":"2026-12-02T12:00:00Z"}
+{"status":"ok","version":"2.2.0","timestamp":"2026-12-02T12:00:00Z"}
 ```
 
 وجرّب فحصاً حقيقياً:

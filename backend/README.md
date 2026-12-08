@@ -41,6 +41,11 @@ docker run -d -p 8000:8000 --env-file .env domainscout-api
 | GET | `/api/v1/trends` | Trending TLDs and keywords |
 | GET | `/api/v1/stats` | In-process check statistics |
 | GET | `/api/v1/me` | Tier, daily quota and usage |
+| GET | `/api/v1/history` | RDAP events + Wayback snapshots + crt.sh history |
+| GET | `/api/v1/pricing` | Porkbun TLD price list (popular, explicit or `all`) |
+| GET | `/api/v1/availability` | RDAP evidence + optional registrar confirmation |
+| GET | `/api/v1/trademark` | USPTO search (needs a key, else 503) |
+| GET | `/api/v1/expired` | Porkbun closeout/aftermarket listings (needs keys, else 503) |
 | POST | `/api/v1/subscribe` | Checkout URL placeholder |
 | POST | `/api/v1/feedback` | Store feedback |
 | GET/POST | `/api/v1/watchlist` | List/add watched domains |
@@ -76,6 +81,18 @@ cache. Bulk checks use a bounded `ThreadPoolExecutor` (max 8 workers).
 | `DEBUG` | `false` | Enables debug logging / FastAPI debug mode |
 | `STRIPE_CHECKOUT_URL` | empty | Set a real payment link to enable checkout |
 | `PLAY_BILLING_URL` | placeholder | Replace before accepting payments |
+| `FEATURE_HISTORY_ENABLED` | `true` | RDAP/Wayback/crt.sh; no key required |
+| `FEATURE_PRICING_ENABLED` | `true` | TLD prices + availability layers |
+| `FEATURE_TRADEMARK_ENABLED` | `false` | Requires `USPTO_API_KEY` |
+| `FEATURE_EXPIRED_ENABLED` | `false` | Requires both Porkbun keys |
+| `PORKBUN_API_KEY` / `PORKBUN_SECRET_API_KEY` | empty | Read-only; server-side only |
+| `USPTO_API_KEY` | empty | Free key from `data.uspto.gov/apikey` |
+| `USPTO_API_URL` | `https://api.uspto.gov/api/v1/trademark/search` | Configurable federal endpoint |
+| `HISTORY_TIMEOUT_SECONDS` | `12` | Per-source timeout |
+| `HISTORY_CACHE_SECONDS` | `21600` | Complete history cache (6h) |
+| `PRICING_CACHE_SECONDS` | `86400` | Porkbun pricing cache (24h) |
+| `PORKBUN_TIMEOUT_SECONDS` | `12` | Porkbun request timeout |
+| `USPTO_TIMEOUT_SECONDS` | `15` | USPTO request timeout |
 
 Send `X-API-Key: <key>` to switch from the free to the Pro quota. The key must
 appear in `PRO_API_KEYS`; any other value stays on the free quota (and shares

@@ -32,3 +32,19 @@ services:
         value: "1000"
       - key: CACHE_TTL_SECONDS
         value: "3600"
+      # طبقات البحث الإضافية (v2.2)
+      - key: FEATURE_HISTORY_ENABLED
+        value: "true"
+      - key: FEATURE_PRICING_ENABLED
+        value: "true"
+      - key: FEATURE_TRADEMARK_ENABLED
+        value: "false"
+      - key: FEATURE_EXPIRED_ENABLED
+        value: "false"
+      # املأها من لوحة Render (Secrets) وليس من المستودع:
+      - key: PORKBUN_API_KEY
+        value: ""
+      - key: PORKBUN_SECRET_API_KEY
+        value: ""
+      - key: USPTO_API_KEY
+        value: ""

@@ -32,7 +32,7 @@ class Settings(BaseSettings):
     )
 
     APP_NAME: str = "DomainScout Pro"
-    VERSION: str = "2.1.0"
+    VERSION: str = "2.2.0"
     API_V1_PREFIX: str = "/api/v1"
 
     # "*" (or an empty value) keeps CORS fully open for the public website.
@@ -63,6 +63,36 @@ class Settings(BaseSettings):
     PLAY_BILLING_URL: str = (
         "https://play.google.com/store/apps/details?id=com.domainscoutpro"
     )
+
+    # ------------------------------------------------------------------ #
+    # Optional research layers (feature flags)
+    #
+    # History and pricing use only public, key-less sources (RDAP,
+    # Wayback CDX, crt.sh, Porkbun pricing) so they are enabled by
+    # default. The two layers that need an account stay off until the
+    # matching secret exists; a missing flag never turns into a claim.
+    # ------------------------------------------------------------------ #
+    FEATURE_HISTORY_ENABLED: bool = True
+    FEATURE_PRICING_ENABLED: bool = True
+    FEATURE_TRADEMARK_ENABLED: bool = False
+    FEATURE_EXPIRED_ENABLED: bool = False
+
+    HISTORY_TIMEOUT_SECONDS: int = 12
+    HISTORY_CACHE_SECONDS: int = 21600
+    PRICING_CACHE_SECONDS: int = 86400
+    PORKBUN_TIMEOUT_SECONDS: int = 12
+    USPTO_TIMEOUT_SECONDS: int = 15
+
+    # Read-only Porkbun keys. Never sent to the browser and never echoed
+    # back: the server is the only place that talks to the registrar.
+    PORKBUN_API_KEY: str = ""
+    PORKBUN_SECRET_API_KEY: str = ""
+
+    # USPTO Open Data Portal key (free): https://data.uspto.gov/apikey
+    # The endpoint is configurable because USPTO ships API revisions; it
+    # has NOT been exercised without a key, so the layer is off by default.
+    USPTO_API_KEY: str = ""
+    USPTO_API_URL: str = "https://api.uspto.gov/api/v1/trademark/search"
 
     @field_validator("FREE_DAILY_QUOTA", "PRO_DAILY_QUOTA", "CACHE_TTL_SECONDS")
     @classmethod
@@ -103,6 +133,17 @@ class Settings(BaseSettings):
             if isinstance(parsed, list):
                 return {str(item).strip() for item in parsed if str(item).strip()}
         return {part.strip() for part in raw.split(",") if part.strip()}
+
+    def porkbun_configured(self) -> bool:
+        """True only when both read-only registrar credentials are present."""
+        return bool(
+            (self.PORKBUN_API_KEY or "").strip()
+            and (self.PORKBUN_SECRET_API_KEY or "").strip()
+        )
+
+    def uspto_configured(self) -> bool:
+        """True only when an USPTO API key and an endpoint are configured."""
+        return bool((self.USPTO_API_KEY or "").strip() and (self.USPTO_API_URL or "").strip())
 
     def affiliate_url(self, template: str, domain: str) -> str:
         """Format an affiliate template for *domain* and append the tracking tag."""

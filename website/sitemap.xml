@@ -20,8 +20,32 @@
   </url>
   <url>
     <loc>https://domain-scout-pro.digitalproduct188.workers.dev/generator.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://domain-scout-pro.digitalproduct188.workers.dev/history.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://domain-scout-pro.digitalproduct188.workers.dev/pricing.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://domain-scout-pro.digitalproduct188.workers.dev/trademark.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://domain-scout-pro.digitalproduct188.workers.dev/expired.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>

@@ -48,7 +48,7 @@ const I18N = {
     trust_title: 'روابط مباشرة إلى مسجّلي وأسواق النطاقات',
     trust_note: 'لا توجد شراكة رسمية معلنة مع هذه الجهات؛ الروابط للاستخدام المباشر فقط.',
 
-    home_tools_kicker: 'ثلاث أدوات',
+    home_tools_kicker: 'أدوات البحث',
     home_tools_title: 'اختر ما تحتاجه الآن',
     home_tools_sub: 'كل أداة في صفحة مستقلة، بنفس الحقول والحالات ورسائل الخطأ على الهاتف والكمبيوتر.',
     tool_check_title: 'فحص نطاق واحد',
@@ -248,7 +248,118 @@ const I18N = {
     footer_docs: 'التوثيق', footer_api: 'حالة API', footer_about_us: 'حول المنصة',
     footer_contact: 'تواصل معنا', footer_privacy: 'سياسة الخصوصية', footer_terms: 'الشروط والأحكام',
     footer_rights: 'جميع الحقوق محفوظة.',
-    footer_disclaimer: 'الأدوات لأغراض البحث فقط. الدرجات والقيم تقديرية وليست نصيحة مالية. لا نضمن توفر النطاق؛ أكّد الحالة لدى المسجّل قبل الدفع. بعض الروابط قد تكون أفلييت.'
+    footer_disclaimer: 'الأدوات لأغراض البحث فقط. الدرجات والقيم تقديرية وليست نصيحة مالية. لا نضمن توفر النطاق؛ أكّد الحالة لدى المسجّل قبل الدفع. بعض الروابط قد تكون أفلييت.',
+
+    /* أدوات البحث الإضافية */
+    nav_history: 'سجل النطاق', nav_pricing: 'الأسعار والتوفر',
+    nav_trademark: 'العلامات التجارية', nav_expired: 'المنتهية والمعروضة',
+    feature_off_title: 'غير مهيأة',
+    feature_note_title: 'حدود واضحة',
+
+    history_kicker: 'أرشيف عام',
+    history_page_title: 'سجل النطاق والأرشيف — DomainScout Pro',
+    history_page_desc: 'تاريخ تسجيل النطاق وأول وآخر لقطة في أرشيف الويب وأقدم شهادة TLS، مع مصدر كل تاريخ ووقت جمعه.',
+    history_title: 'سجل النطاق والأرشيف',
+    history_sub: 'اعرف متى سُجّل النطاق ومتى انتهى، وأول مرة ظهر فيها في أرشيف الويب، وأقدم شهادة TLS — من مصادر عامة مجانية، مع مصدر كل تاريخ.',
+    history_input_label: 'اسم النطاق',
+    history_placeholder: 'example.com',
+    history_btn: 'اعرض السجل',
+    history_result_label: 'النطاق',
+    history_registrar: 'المسجّل',
+    history_created: 'تاريخ التسجيل',
+    history_expires: 'تاريخ الانتهاء',
+    history_updated: 'آخر تحديث',
+    history_statuses: 'حالات السجل',
+    history_events: 'أحداث التسجيل',
+    history_archive: 'أرشيف الويب',
+    history_certs: 'شهادات TLS',
+    history_cert_count: 'عدد الشهادات',
+    history_found: 'له سجل عام',
+    history_not_found: 'لا سجل عام',
+    history_empty: 'لم نجد أرشيفاً ولا سجلاً عاماً لهذا النطاق في المصادر الثلاثة. هذا لا يعني أنه متاح للتسجيل.',
+    history_partial: 'تعذّر جزء من المصادر؛ ما يظهر أعلاه مؤكد فقط من المصادر التي نجحت.',
+    history_caveat: 'التواريخ كما وردت من الأرشيف العام وقد تكون ناقصة. غياب سجل RDAP لا يعني أن النطاق متاح.',
+    history_note: 'نستخدم RDAP وWayback CDX وcrt.sh فقط. لا نخزّن سجلاتك ولا نبيعها، والنتائج تُ cached على الخادم 6 ساعات لتخفيف الحمل على المصادر.',
+    history_not_configured: 'ميزة سجل النطاق غير مهيأة على هذا الخادم.',
+    avail_explanation_label: 'الشرح',    history_no_events: 'لا أحداث مسجّلة.',
+    archive_first: 'أول لقطة', archive_last: 'آخر لقطة',
+    cert_first: 'أقدم شهادة', cert_last: 'أحدث شهادة', cert_scope: 'يشمل النطاق والنطاقات الفرعية.',
+    event_registration: 'تسجيل', event_expiration: 'انتهاء', event_changed: 'تغيير',
+    event_transfer: 'نقل', event_other: 'حدث',
+
+    pricing_kicker: 'أسعار المسجّل',
+    pricing_page_title: 'أسعار الامتدادات والتوفر — DomainScout Pro',
+    pricing_page_desc: 'أسعار التسجيل والتجديد والنقل لأشهر الامتدادات من Porkbun، وفحص توفر بطبقتين مع تمييز المؤكد من التقديري.',
+    pricing_title: 'أسعار الامتدادات والتوفر',
+    pricing_sub: 'قائمة أسعار عامة بالدولار من Porkbun، وفحص توفر يوضح الفرق بين «سجل RDAP غير موجود» و«مؤكد متاح لدى المسجّل».',
+    pricing_input_label: 'الامتدادات (مفصولة بفواصل أو all)',
+    pricing_placeholder: 'com, io, ai',
+    pricing_btn: 'اعرض الأسعار',
+    pricing_tld: 'الامتداد', pricing_reg: 'التسجيل', pricing_renew: 'التجديد', pricing_transfer: 'النقل',
+    pricing_empty: 'لا توجد أسعار لهذه الامتدادات في قائمة المصدر.',
+    pricing_meta: '{count} امتداداً · من {source} · جُلب في {time}{cached}',
+    cached_suffix: ' · من الكاش',    pricing_not_configured: 'ميزة الأسعار/التوفر غير مهيأة على هذا الخادم.',
+    pricing_disclaimer: 'أسعار القائمة بالدولار الأمريكي وقد تختلف عند الدفع (عروض السنة الأولى، الضرائب، علاوة النطاقات المميزة).',
+    pricing_note: 'الأسعار من قائمة Porkbun العامة وتُحدَّث كل 24 ساعة على الخادم. لا نعرض سعراً لمصدر لم يستجب.',
+
+    avail_title: 'فحص توفر بطبقتين',
+    avail_sub: 'الطبقة الأولى: هل يوجد سجل RDAP؟ الطبقة الثانية (عند تفعيل مفاتيح المسجّل): هل النطاق متاح الآن لدى Porkbun؟',
+    avail_input_label: 'اسم النطاق',
+    avail_placeholder: 'example.com',
+    avail_btn: 'افحص التوفر',
+    avail_verdict: 'الحكم', avail_confidence: 'الثقة', avail_rdap: 'دليل RDAP',
+    avail_registrar: 'تأكيد المسجّل', avail_price: 'السعر المعروض',
+    avail_not_checked: 'لم يُفحص (الطبقة غير مهيأة)', avail_yes: 'متاح', avail_no: 'محجوز', avail_unknown: 'غير محسوم',
+    avail_note: 'لا نعتبر غياب سجل RDAP دليلاً على التوفر. التأكيد النهائي لا يأتي إلا من المسجّل.',
+    verdict_registered: 'محجوز', verdict_available_confirmed: 'متاح — مؤكد لدى المسجّل',
+    verdict_likely_available: 'يُرجّح أنه غير مسجّل', verdict_unknown: 'غير معروف',
+    verdict_registered_desc: 'يوجد سجل تسجيل فعلي، لذا لا يمكن حجزه الآن.',
+    verdict_available_confirmed_desc: 'المسجّل أفاد بأن النطاق متاح للحجز في لحظة الفحص؛ أكّد قبل الدفع.',
+    verdict_likely_available_desc: 'لم نجد سجل RDAP، لكن لم يتأكد ذلك لدى المسجّل. قد يكون النطاق محجوزاً أو محجوباً.',
+    verdict_unknown_desc: 'لم نحصل على دليل كافٍ. لا يمكن الجزم بالتوفر أو الحجز.',
+    rdap_registered: 'سجل موجود', rdap_not_found: 'لا سجل', rdap_error: 'تعذّر الفحص',
+
+    tm_kicker: 'بحث أمريكي',
+    tm_page_title: 'فحص العلامات التجارية — DomainScout Pro',
+    tm_page_desc: 'بحث في علامات USPTO الأمريكية قبل تسجيل اسم نطاق، مع رابط بحث عام وتنبيه أنه ليس استشارة قانونية.',
+    tm_title: 'فحص العلامات التجارية',
+    tm_sub: 'ابحث عن اسمك في قاعدة USPTO الأمريكية. الرابط العام يعمل دائماً؛ البحث الآلي يتطلب مفتاح USPTO على الخادم.',
+    tm_input_label: 'الاسم أو الكلمة',
+    tm_placeholder: 'brandname',
+    tm_btn: 'ابحث في USPTO',
+    tm_query: 'البحث', tm_count: '{count} نتيجة معروضة (الإجمالي المعلن: {total})',
+    tm_wordmark: 'العلامة', tm_serial: 'رقم الطلب', tm_reg: 'رقم التسجيل',
+    tm_status: 'الحالة', tm_owner: 'المالك', tm_classes: 'الفئات', tm_filed: 'تاريخ الإيداع',
+    tm_empty: 'لم تُعرض نتائج. هذا لا يعني خلو الاسم من العلامات؛ وسّع البحث أو راجع محامياً.',
+    tm_not_configured: 'الفحص الآلي لعلامات USPTO غير مهيأ على الخادم حتى يُضاف مفتاح USPTO. يمكنك استخدام رابط البحث العام أدناه.',
+    tm_notice: 'بحث أمريكي فقط، وليس استشارة قانونية، ولا يغطي EUIPO أو غيرها.',
+    tm_legal: 'الغياب هنا لا يعني أن الاسم خالٍ من العلامات التجارية. تحقق من USPTO ومن محامي ملكية فكرية قبل التسجيل أو الاستثمار.',
+    tm_open_search: 'افتح بحث USPTO العام', tm_hint: 'يفتح بحث USPTO في تبويب جديد بنفس الكلمة.',
+
+    exp_kicker: 'قوائم حيّة',
+    exp_page_title: 'النطاقات المنتهية والمعروضة — DomainScout Pro',
+    exp_page_desc: 'قوائم closeout والنطاقات المعروضة للبيع من Porkbun، مع المصدر والسعر كما وردا ووقت الجلب.',
+    exp_title: 'النطاقات المنتهية والمعروضة',
+    exp_sub: 'ابحث في قوائم closeout والسوق الثانوي عبر Porkbun. كل قائمة تعرض المصدر والسعر كما وردا — بلا تقديرات.',
+    exp_input_label: 'كلمة أو اسم (اختياري للتصفح)',
+    exp_placeholder: 'tech',
+    exp_btn: 'اعرض القوائم',
+    exp_source: 'المصدر', exp_both: 'الاثنان', exp_closeout: 'closeout', exp_aftermarket: 'السوق الثانوي',
+    exp_empty: 'لا توجد قوائم مطابقة الآن. جرّب كلمة أوسع أو أعد المحاولة لاحقاً.',
+    exp_price: 'السعر', exp_ends: 'ينتهي', exp_domain: 'النطاق', exp_kind: 'النوع',
+    exp_view: 'عرض في Porkbun', exp_sources: 'المصادر',
+    exp_meta: '{count} قائمة · جُلب في {time}{cached}',
+    exp_not_configured: 'ميزة النطاقات المنتهية/المعروضة غير مهيأة: تتطلب مفاتيح Porkbun للقراءة فقط على الخادم.',
+    exp_notice: 'القوائم والأسعار من Porkbun وقد تُسحب في أي لحظة. السعر النهائي والرسوم في صفحة الدفع.',
+    exp_hint: 'بدون كلمة مفتاحية نعرض قوائم closeout المتاحة فقط.',
+    tool_history_title: 'سجل النطاق والأرشيف',
+    tool_history_desc: 'متى سُجّل النطاق، أول وآخر لقطة في أرشيف الويب، وأقدم شهادة TLS — بمصدرها.',
+    tool_pricing_title: 'أسعار الامتدادات والتوفر',
+    tool_pricing_desc: 'أسعار تسجيل وتجديد ونقل من Porkbun، وفحص توفر يفرّق بين الدليل والتقدير.',
+    tool_trademark_title: 'العلامات التجارية',
+    tool_trademark_desc: 'بحث في USPTO قبل حجز اسم، مع رابط بحث عام وتنبيه قانوني واضح.',
+    tool_expired_title: 'المنتهية والمعروضة',
+    tool_expired_desc: 'قوائم closeout والسوق الثانوي من Porkbun كما وردت، بسعرها ومصدرها ووقتها.'
   },
   en: {
     site_title: 'DomainScout Pro — smart domain scanner and flip research',
@@ -279,7 +390,7 @@ const I18N = {
     trust_title: 'Direct links to registrars and domain marketplaces',
     trust_note: 'No official partnership with these companies is claimed; the links are provided for direct use.',
 
-    home_tools_kicker: 'Three tools',
+    home_tools_kicker: 'Research tools',
     home_tools_title: 'Pick what you need',
     home_tools_sub: 'Each tool has its own page, with the same fields, states and error messages on phone and desktop.',
     tool_check_title: 'Check one domain',
@@ -478,7 +589,119 @@ const I18N = {
     footer_docs: 'Documentation', footer_api: 'API status', footer_about_us: 'About',
     footer_contact: 'Contact', footer_privacy: 'Privacy policy', footer_terms: 'Terms of service',
     footer_rights: 'All rights reserved.',
-    footer_disclaimer: 'Tools are for research only. Scores and values are estimates and not financial advice. Availability is not guaranteed; confirm with the registrar before paying. Some links may be affiliate links.'
+    footer_disclaimer: 'Tools are for research only. Scores and values are estimates and not financial advice. Availability is not guaranteed; confirm with the registrar before paying. Some links may be affiliate links.',
+
+    nav_history: 'Domain history', nav_pricing: 'Pricing & availability',
+    nav_trademark: 'Trademarks', nav_expired: 'Expired & for sale',
+    feature_off_title: 'Not configured',
+    feature_note_title: 'Clear limits',
+
+    history_kicker: 'Public archives',
+    history_page_title: 'Domain history and archive — DomainScout Pro',
+    history_page_desc: 'Registration history, first and last Wayback snapshots and the oldest TLS certificate, each with its source and collection time.',
+    history_title: 'Domain history and archive',
+    history_sub: 'See when a domain was registered and when it expires, when the web archive first saw it, and its oldest TLS certificate — from free public sources, with a source for every date.',
+    history_input_label: 'Domain name',
+    history_placeholder: 'example.com',
+    history_btn: 'Show history',
+    history_result_label: 'Domain',
+    history_registrar: 'Registrar',
+    history_created: 'Registered',
+    history_expires: 'Expires',
+    history_updated: 'Last updated',
+    history_statuses: 'Registry statuses',
+    history_events: 'Registration events',
+    history_archive: 'Web archive',
+    history_certs: 'TLS certificates',
+    history_cert_count: 'Certificate count',
+    history_found: 'Has public records',
+    history_not_found: 'No public record',
+    history_empty: 'No archive or public registration record was found in the three sources. That does not mean the domain is available.',
+    history_partial: 'Some sources failed; only the sources that succeeded are shown above.',
+    history_caveat: 'Dates come from public archives and may be incomplete. A missing RDAP record does not mean the domain is available.',
+    history_note: 'We use RDAP, Wayback CDX and crt.sh only. We do not store or sell your lookups; results are cached server-side for 6 hours to reduce source load.',
+    history_not_configured: 'The domain history layer is not configured on this server.',
+    avail_explanation_label: 'Explanation',
+    history_no_events: 'No recorded events.',
+    archive_first: 'First snapshot', archive_last: 'Last snapshot',
+    cert_first: 'Oldest certificate', cert_last: 'Newest certificate', cert_scope: 'Covers the domain and its subdomains.',
+    event_registration: 'Registration', event_expiration: 'Expiration', event_changed: 'Change',
+    event_transfer: 'Transfer', event_other: 'Event',
+
+    pricing_kicker: 'Registrar prices',
+    pricing_page_title: 'TLD pricing and availability — DomainScout Pro',
+    pricing_page_desc: 'Registration, renewal and transfer prices for popular TLDs from Porkbun, plus a two-layer availability check that separates evidence from guesses.',
+    pricing_title: 'TLD pricing and availability',
+    pricing_sub: 'A public USD price list from Porkbun and an availability check that separates "no RDAP record" from "confirmed available at the registrar".',
+    pricing_input_label: 'TLDs (comma separated, or all)',
+    pricing_placeholder: 'com, io, ai',
+    pricing_btn: 'Show prices',
+    pricing_tld: 'TLD', pricing_reg: 'Register', pricing_renew: 'Renew', pricing_transfer: 'Transfer',
+    pricing_empty: 'No prices for these TLDs in the source list.',
+    pricing_meta: '{count} TLDs · from {source} · fetched {time}{cached}',
+    cached_suffix: ' · cached',
+    pricing_not_configured: 'The pricing/availability layer is not configured on this server.',
+    pricing_disclaimer: 'List prices are in USD and may differ at checkout (first-year promos, taxes, premium-domain fees).',
+    pricing_note: 'Prices come from the public Porkbun list and are cached for 24 hours. We never show a price from a source that did not answer.',
+
+    avail_title: 'Two-layer availability check',
+    avail_sub: 'Layer one: is there an RDAP record? Layer two (when registrar keys exist): is the domain available right now at Porkbun?',
+    avail_input_label: 'Domain name',
+    avail_placeholder: 'example.com',
+    avail_btn: 'Check availability',
+    avail_verdict: 'Verdict', avail_confidence: 'Confidence', avail_rdap: 'RDAP evidence',
+    avail_registrar: 'Registrar confirmation', avail_price: 'Listed price',
+    avail_not_checked: 'Not checked (layer not configured)', avail_yes: 'Available', avail_no: 'Taken', avail_unknown: 'Unresolved',
+    avail_note: 'A missing RDAP record is never treated as availability. Only the registrar can confirm it.',
+    verdict_registered: 'Taken', verdict_available_confirmed: 'Available — confirmed at registrar',
+    verdict_likely_available: 'Likely unregistered', verdict_unknown: 'Unknown',
+    verdict_registered_desc: 'A registration record exists, so it cannot be registered right now.',
+    verdict_available_confirmed_desc: 'The registrar reported the domain as available at check time; confirm before paying.',
+    verdict_likely_available_desc: 'No RDAP record was found, but the registrar has not confirmed it. It may still be registered or withheld.',
+    verdict_unknown_desc: 'Not enough evidence to decide. Availability cannot be asserted.',
+    rdap_registered: 'Record exists', rdap_not_found: 'No record', rdap_error: 'Check failed',
+
+    tm_kicker: 'US search',
+    tm_page_title: 'Trademark check — DomainScout Pro',
+    tm_page_desc: 'Search US USPTO trademarks before registering a domain, with a public search link and a clear "not legal advice" notice.',
+    tm_title: 'Trademark check',
+    tm_sub: 'Search your name in the US USPTO database. The public link always works; automated search needs a server-side USPTO key.',
+    tm_input_label: 'Name or word',
+    tm_placeholder: 'brandname',
+    tm_btn: 'Search USPTO',
+    tm_query: 'Query', tm_count: '{count} shown (source total: {total})',
+    tm_wordmark: 'Mark', tm_serial: 'Serial no.', tm_reg: 'Registration no.',
+    tm_status: 'Status', tm_owner: 'Owner', tm_classes: 'Classes', tm_filed: 'Filed',
+    tm_empty: 'No rows were returned. That does not mean the name is free of trademarks; broaden the search or ask a lawyer.',
+    tm_not_configured: 'Automated USPTO search is not configured until a USPTO key is added on the server. Use the public search link below.',
+    tm_notice: 'US federal search only. Not legal advice, and it does not cover EUIPO or other registries.',
+    tm_legal: 'No result here does not mean the name is free of trademarks. Check USPTO and an IP lawyer before registering or investing.',
+    tm_open_search: 'Open the public USPTO search', tm_hint: 'Opens USPTO search in a new tab with the same query.',
+
+    exp_kicker: 'Live listings',
+    exp_page_title: 'Expired and for-sale domains — DomainScout Pro',
+    exp_page_desc: 'Closeout and aftermarket listings from Porkbun, with the source, the reported price and the fetch time.',
+    exp_title: 'Expired and for-sale domains',
+    exp_sub: 'Search Porkbun closeout and aftermarket listings. Every row shows its source and the reported price — no estimates.',
+    exp_input_label: 'Keyword or name (optional to browse)',
+    exp_placeholder: 'tech',
+    exp_btn: 'Show listings',
+    exp_source: 'Source', exp_both: 'Both', exp_closeout: 'Closeout', exp_aftermarket: 'Aftermarket',
+    exp_empty: 'No matching listings right now. Try a broader keyword or retry later.',
+    exp_price: 'Price', exp_ends: 'Ends', exp_domain: 'Domain', exp_kind: 'Kind',
+    exp_view: 'View on Porkbun', exp_sources: 'Sources',
+    exp_meta: '{count} listings · fetched {time}{cached}',
+    exp_not_configured: 'The expired/for-sale layer is not configured: it needs read-only Porkbun keys on the server.',
+    exp_notice: 'Listings and prices come from Porkbun and can be withdrawn at any moment. The final price and fees appear at checkout.',
+    exp_hint: 'Without a keyword we show browsable closeout listings only.',
+    tool_history_title: 'Domain history and archive',
+    tool_history_desc: 'When a domain was registered, its first and last archive snapshots, and its oldest TLS certificate — sourced.',
+    tool_pricing_title: 'TLD pricing and availability',
+    tool_pricing_desc: 'Porkbun register, renew and transfer prices, plus an availability check that separates evidence from estimates.',
+    tool_trademark_title: 'Trademarks',
+    tool_trademark_desc: 'Search USPTO before claiming a name, with a public search link and a clear legal notice.',
+    tool_expired_title: 'Expired and for sale',
+    tool_expired_desc: 'Porkbun closeout and aftermarket listings exactly as reported, with price, source and time.'
   }
 };
 
@@ -493,6 +716,11 @@ const state = {
   bulkFilterStatus: 'all',
   suggestions: [],
   demo: { result: false, bulk: false, gen: false },
+  history: null,
+  pricing: null,
+  availability: null,
+  trademarks: null,
+  expired: null,
   gaugeCircle: 2 * Math.PI * 82
 };
 
@@ -568,6 +796,11 @@ function applyLanguage(lang) {
   if (state.lastResult) renderResult(state.lastResult, true);
   if (state.bulkResults.length) renderBulkTable(state.bulkResults);
   if (state.suggestions.length) renderSuggestions(state.suggestions);
+  if (state.history) renderHistory(state.history, true);
+  if (state.pricing) renderPricing(state.pricing, true);
+  if (state.availability) renderAvailability(state.availability, true);
+  if (state.trademarks) renderTrademarks(state.trademarks, true);
+  if (state.expired) renderExpired(state.expired, true);
   ['result', 'bulk', 'gen'].forEach((kind) => { if (state.demo[kind]) setDemoNote(kind, true); });
   updateApiStatus();
 }
@@ -1190,6 +1423,351 @@ function initGenerator() {
   });
 }
 
+/* ==================================================================
+   Optional research tools
+   history / pricing / availability / trademark / expired
+   Every call is real: on failure we show the error or the "not
+   configured" notice. No sample data is ever fabricated here.
+   ================================================================== */
+function errText(error) {
+  const message = error && error.message;
+  if (typeof message === 'string' && message) return message;
+  if (error && error.status) return 'HTTP ' + error.status;
+  return String(message || '');
+}
+
+function fmtMoney(value) {
+  if (value === null || value === undefined || value === '') return '—';
+  const number = Number(value);
+  return isFinite(number) ? '$' + number.toFixed(2) : String(value);
+}
+
+function renderSources(id, sources) {
+  const el = $(id);
+  if (!el) return;
+  el.innerHTML = (sources || []).map((source) => {
+    const status = String(source.status || '').toLowerCase();
+    const title = source.detail ? ' title="' + esc(source.detail) + '"' : '';
+    const marker = status === 'error' ? ' ⚠' : status === 'skipped' ? ' –' : '';
+    return '<span class="source-pill is-' + esc(status || 'ok') + '"' + title + '>' + esc(source.name || '—') + marker + '</span>';
+  }).join(' ');
+}
+
+function setBadge(id, text, tone) {
+  const el = $(id);
+  if (!el) return;
+  el.textContent = text;
+  el.className = 'status-badge ' + (tone || '');
+}
+
+function localEvent(action) {
+  const key = String(action || '').toLowerCase().trim();
+  const map = { registration: 'event_registration', expiration: 'event_expiration', 'last changed': 'event_changed', transfer: 'event_transfer' };
+  return map[key] ? t(map[key]) : (action || t('event_other'));
+}
+
+/* ---------- Domain history ---------- */
+async function runHistory(rawDomain) {
+  const domain = normalizeDomain(rawDomain);
+  if (!domain) { toast(t('msg_enter_domain'), 'error'); return; }
+  if (!isValidDomain(domain)) { toast(t('msg_invalid_domain'), 'error'); return; }
+  if (has('historyInput')) $('historyInput').value = domain;
+  if (has('historyResult')) $('historyResult').hidden = true;
+  if (has('historyEmpty')) $('historyEmpty').hidden = true;
+  if (has('historyError')) { $('historyError').hidden = true; $('historyError').textContent = ''; }
+  if (has('historyNotConfigured')) $('historyNotConfigured').hidden = true;
+  if (has('historySkeleton')) $('historySkeleton').hidden = false;
+  try {
+    const data = await api('/history?domain=' + encodeURIComponent(domain), { timeout: 60000 });
+    state.history = data;
+    renderHistory(data);
+  } catch (e) {
+    if (e && e.status === 503) {
+      if (has('historyNotConfigured')) $('historyNotConfigured').hidden = false;
+    } else if (has('historyError')) {
+      $('historyError').textContent = t('msg_check_failed') + ' (' + errText(e) + ')';
+      $('historyError').hidden = false;
+    }
+  } finally {
+    if (has('historySkeleton')) $('historySkeleton').hidden = true;
+  }
+}
+
+function renderHistory(data, silent) {
+  if (!data || !has('historyResult')) return;
+  setText('historyDomain', data.domain);
+  setBadge('historyFound', data.found ? t('history_found') : t('history_not_found'), data.found ? 'developed' : 'expired');
+  setText('historyRegistrar', data.registrar);
+  setText('historyCreated', formatDate(data.created));
+  setText('historyExpires', formatDate(data.expires));
+  setText('historyUpdated', formatDate(data.updated));
+  setText('historyStatuses', Array.isArray(data.statuses) && data.statuses.length ? data.statuses.join(', ') : '—');
+  setText('historyFirstSnapshot', data.archive ? formatDate(data.archive.first_snapshot) : '—');
+  setText('historyLastSnapshot', data.archive ? formatDate(data.archive.last_snapshot) : '—');
+  setText('historyCertCount', data.certificates && data.certificates.count != null ? String(data.certificates.count) : '—');
+  setText('historyCertFirst', data.certificates ? formatDate(data.certificates.first_seen) : '—');
+  setText('historyCertLast', data.certificates ? formatDate(data.certificates.last_seen) : '—');
+  setText('historyCheckedAt', formatDateTime(data.checked_at));
+
+  const events = $('historyEvents');
+  if (events) {
+    const rows = Array.isArray(data.events) ? data.events : [];
+    events.innerHTML = rows.length
+      ? rows.map((event) => '<li><time datetime="' + esc(event.date) + '">' + esc(formatDate(event.date)) + '</time><span>' + esc(localEvent(event.action)) + '</span></li>').join('')
+      : '<li class="muted">' + esc(t('history_no_events')) + '</li>';
+  }
+  if (has('historyPartial')) {
+    $('historyPartial').hidden = !data.partial;
+    $('historyPartial').textContent = data.partial ? t('history_partial') : '';
+  }
+  renderSources('historySources', data.sources);
+  if (has('historyEmpty')) $('historyEmpty').hidden = Boolean(data.found);
+  $('historyResult').hidden = false;
+}
+
+/* ---------- TLD pricing ---------- */
+async function loadPricing(rawTlds) {
+  if (has('pricingSkeleton')) $('pricingSkeleton').hidden = false;
+  if (has('pricingError')) { $('pricingError').hidden = true; $('pricingError').textContent = ''; }
+  if (has('pricingNotConfigured')) $('pricingNotConfigured').hidden = true;
+  if (has('pricingEmpty')) $('pricingEmpty').hidden = true;
+  if (has('pricingTableWrap')) $('pricingTableWrap').hidden = true;
+  try {
+    const query = rawTlds ? '?tlds=' + encodeURIComponent(rawTlds) : '';
+    const data = await api('/pricing' + query, { timeout: 45000 });
+    state.pricing = data;
+    renderPricing(data);
+  } catch (e) {
+    if (e && e.status === 503) {
+      if (has('pricingNotConfigured')) $('pricingNotConfigured').hidden = false;
+    } else if (has('pricingError')) {
+      $('pricingError').textContent = t('msg_check_failed') + ' (' + errText(e) + ')';
+      $('pricingError').hidden = false;
+    }
+  } finally {
+    if (has('pricingSkeleton')) $('pricingSkeleton').hidden = true;
+  }
+}
+
+function renderPricing(data, silent) {
+  if (!data || !has('pricingBody')) return;
+  const rows = Array.isArray(data.tlds) ? data.tlds : [];
+  $('pricingBody').innerHTML = rows.map((row) => (
+    '<tr><td class="domain-cell">.' + esc(row.tld) + '</td>' +
+    '<td>' + esc(fmtMoney(row.registration)) + '</td>' +
+    '<td>' + esc(fmtMoney(row.renewal)) + '</td>' +
+    '<td>' + esc(fmtMoney(row.transfer)) + '</td></tr>'
+  )).join('');
+  if (has('pricingTableWrap')) $('pricingTableWrap').hidden = rows.length === 0;
+  if (has('pricingEmpty')) $('pricingEmpty').hidden = rows.length > 0;
+  if (has('pricingMeta')) {
+    $('pricingMeta').textContent = t('pricing_meta', {
+      count: String(data.count || rows.length),
+      source: data.source || '—',
+      time: formatDateTime(data.fetched_at),
+      cached: data.cached ? t('cached_suffix') : ''
+    });
+  }
+}
+
+/* ---------- Layer-by-layer availability ---------- */
+async function runAvailability(rawDomain) {
+  const domain = normalizeDomain(rawDomain);
+  if (!domain) { toast(t('msg_enter_domain'), 'error'); return; }
+  if (!isValidDomain(domain)) { toast(t('msg_invalid_domain'), 'error'); return; }
+  if (has('availInput')) $('availInput').value = domain;
+  if (has('availResult')) $('availResult').hidden = true;
+  if (has('availError')) { $('availError').hidden = true; $('availError').textContent = ''; }
+  if (has('pricingNotConfigured')) $('pricingNotConfigured').hidden = true;
+  if (has('availSkeleton')) $('availSkeleton').hidden = false;
+  try {
+    const data = await api('/availability?domain=' + encodeURIComponent(domain), { timeout: 45000 });
+    state.availability = data;
+    renderAvailability(data);
+  } catch (e) {
+    if (e && e.status === 503) {
+      if (has('pricingNotConfigured')) $('pricingNotConfigured').hidden = false;
+    } else if (has('availError')) {
+      $('availError').textContent = t('msg_check_failed') + ' (' + errText(e) + ')';
+      $('availError').hidden = false;
+    }
+  } finally {
+    if (has('availSkeleton')) $('availSkeleton').hidden = true;
+  }
+}
+
+function renderAvailability(data, silent) {
+  if (!data || !has('availResult')) return;
+  setText('availDomain', data.domain);
+  const verdict = String(data.verdict || 'unknown');
+  setBadge('availVerdict', t('verdict_' + (['registered', 'available_confirmed', 'likely_available'].includes(verdict) ? verdict : 'unknown')), verdict === 'available_confirmed' ? 'available' : verdict === 'registered' ? 'developed' : 'parked');
+  setText('availConfidence', localConfidence(data.confidence));
+  setText('availExplanation', t('verdict_' + (['registered', 'available_confirmed', 'likely_available'].includes(verdict) ? verdict : 'unknown') + '_desc'));
+  const rdap = data.rdap || {};
+  setText('availRdap', t('rdap_' + (['registered', 'not_found', 'error'].includes(rdap.status) ? rdap.status : 'error')));
+  const registrar = data.registrar || {};
+  setText('availRegistrar', !registrar.checked ? t('avail_not_checked') : registrar.available === true ? t('avail_yes') : registrar.available === false ? t('avail_no') : t('avail_unknown'));
+  setText('availPrice', registrar.price ? '$' + registrar.price : '—');
+  setText('availCheckedAt', formatDateTime(data.checked_at));
+  renderSources('availSources', data.sources);
+  $('availResult').hidden = false;
+}
+
+/* ---------- USPTO trademarks ---------- */
+function usptoLink(query) {
+  const base = 'https://tmsearch.uspto.gov/search/search-information';
+  return query ? base + '?q=' + encodeURIComponent(query) : base;
+}
+
+async function runTrademark(rawQuery) {
+  const query = String(rawQuery || '').trim();
+  if (query.length < 2) { toast(t('msg_enter_domain'), 'error'); return; }
+  if (has('tmSearchLink')) $('tmSearchLink').href = usptoLink(query);
+  if (has('tmResult')) $('tmResult').hidden = true;
+  if (has('tmError')) { $('tmError').hidden = true; $('tmError').textContent = ''; }
+  if (has('tmNotConfigured')) $('tmNotConfigured').hidden = true;
+  if (has('tmSkeleton')) $('tmSkeleton').hidden = false;
+  try {
+    const data = await api('/trademark?q=' + encodeURIComponent(query), { timeout: 45000 });
+    state.trademarks = data;
+    renderTrademarks(data);
+  } catch (e) {
+    if (e && e.status === 503) {
+      if (has('tmNotConfigured')) $('tmNotConfigured').hidden = false;
+    } else if (has('tmError')) {
+      $('tmError').textContent = t('msg_check_failed') + ' (' + errText(e) + ')';
+      $('tmError').hidden = false;
+    }
+  } finally {
+    if (has('tmSkeleton')) $('tmSkeleton').hidden = true;
+  }
+}
+
+function renderTrademarks(data, silent) {
+  if (!data || !has('tmBody')) return;
+  const hits = Array.isArray(data.hits) ? data.hits : [];
+  setText('tmQuery', data.query);
+  setText('tmCount', t('tm_count', { count: String(data.count || hits.length), total: String(data.total || hits.length) }));
+  $('tmBody').innerHTML = hits.map((hit) => (
+    '<tr><td class="domain-cell">' + esc(hit.wordmark || '—') + '</td>' +
+    '<td>' + esc(hit.serial_number || '—') + '</td>' +
+    '<td>' + esc(hit.registration_number || '—') + '</td>' +
+    '<td>' + esc(hit.status || '—') + '</td>' +
+    '<td>' + esc(hit.owner || '—') + '</td>' +
+    '<td>' + esc(hit.class_codes || '—') + '</td>' +
+    '<td>' + esc(hit.filing_date ? formatDate(hit.filing_date) : '—') + '</td></tr>'
+  )).join('');
+  if (has('tmTableWrap')) $('tmTableWrap').hidden = hits.length === 0;
+  if (has('tmEmpty')) $('tmEmpty').hidden = hits.length > 0;
+  if (has('tmSource')) $('tmSource').textContent = (data.source || 'USPTO') + ' · ' + formatDateTime(data.fetched_at);
+  setText('tmCheckedAt', formatDateTime(data.fetched_at));
+  if (has('tmResult')) $('tmResult').hidden = false;
+}
+
+/* ---------- Expired / aftermarket listings ---------- */
+async function runExpired() {
+  if (!has('expiredForm')) return;
+  const query = has('expiredInput') ? $('expiredInput').value.trim() : '';
+  const source = has('expiredSource') ? $('expiredSource').value : 'both';
+  if (has('expiredList')) $('expiredList').innerHTML = '';
+  if (has('expiredEmpty')) $('expiredEmpty').hidden = true;
+  if (has('expiredError')) { $('expiredError').hidden = true; $('expiredError').textContent = ''; }
+  if (has('expiredNotConfigured')) $('expiredNotConfigured').hidden = true;
+  if (has('expiredSkeleton')) $('expiredSkeleton').hidden = false;
+  try {
+    const params = '?q=' + encodeURIComponent(query) + '&source=' + encodeURIComponent(source) + '&limit=20';
+    const data = await api('/expired' + params, { timeout: 45000 });
+    state.expired = data;
+    renderExpired(data);
+  } catch (e) {
+    if (e && e.status === 503) {
+      if (has('expiredNotConfigured')) $('expiredNotConfigured').hidden = false;
+    } else if (has('expiredError')) {
+      $('expiredError').textContent = t('msg_check_failed') + ' (' + errText(e) + ')';
+      $('expiredError').hidden = false;
+    }
+  } finally {
+    if (has('expiredSkeleton')) $('expiredSkeleton').hidden = true;
+  }
+}
+
+function renderExpired(data, silent) {
+  if (!data || !has('expiredList')) return;
+  const items = Array.isArray(data.items) ? data.items : [];
+  $('expiredList').innerHTML = items.map((item) => {
+    const url = /^https?:\/\//i.test(item.url || '') ? item.url : '';
+    const meta = [];
+    if (item.kind) meta.push(esc(item.kind === 'aftermarket' ? t('exp_aftermarket') : t('exp_closeout')));
+    if (item.end_time) meta.push(esc(t('exp_ends')) + ': ' + esc(formatDate(item.end_time)));
+    if (item.sale_type) meta.push(esc(item.sale_type));
+    if (item.registration_date) meta.push(esc(formatDate(item.registration_date)));
+    return '<article class="listing-card">' +
+      '<div class="listing-head"><strong class="domain-cell">' + esc(item.domain) + '</strong>' +
+      '<span class="price-tag">' + esc(item.price || '—') + '</span></div>' +
+      '<div class="listing-meta">' + meta.join(' · ') + '</div>' +
+      '<div class="listing-meta"><span class="source-pill">' + esc(item.source || 'Porkbun') + '</span></div>' +
+      (url ? '<a class="mini-btn" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(t('exp_view')) + ' ↗</a>' : '') +
+      (item.price_note ? '<p class="caveat">' + esc(item.price_note) + '</p>' : '') +
+      '</article>';
+  }).join('');
+  if (has('expiredEmpty')) $('expiredEmpty').hidden = items.length > 0;
+  if (has('expiredMeta')) {
+    $('expiredMeta').textContent = t('exp_meta', {
+      count: String(data.count || items.length),
+      time: formatDateTime(data.fetched_at),
+      cached: data.cached ? t('cached_suffix') : ''
+    });
+  }
+  renderSources('expiredSources', data.sources);
+  setText('expiredCheckedAt', formatDateTime(data.fetched_at));
+}
+
+/* ---------- Page bootstrap ---------- */
+function initHistory() {
+  if (!has('historyForm')) return;
+  $('historyForm').addEventListener('submit', (event) => {
+    event.preventDefault();
+    runHistory($('historyInput').value);
+  });
+}
+
+function initPricing() {
+  if (has('pricingForm')) {
+    $('pricingForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      loadPricing($('pricingTlds').value.trim());
+    });
+    loadPricing('');
+  }
+  if (has('availForm')) {
+    $('availForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      runAvailability($('availInput').value);
+    });
+  }
+}
+
+function initTrademark() {
+  if (!has('tmForm')) return;
+  const sync = () => {
+    if (has('tmSearchLink')) $('tmSearchLink').href = usptoLink($('tmInput').value.trim());
+  };
+  $('tmInput').addEventListener('input', sync);
+  sync();
+  $('tmForm').addEventListener('submit', (event) => {
+    event.preventDefault();
+    runTrademark($('tmInput').value);
+  });
+}
+
+function initExpired() {
+  if (!has('expiredForm')) return;
+  $('expiredForm').addEventListener('submit', (event) => {
+    event.preventDefault();
+    runExpired();
+  });
+}
+
 /* ---------- Boot ---------- */
 document.addEventListener('DOMContentLoaded', () => {
   if (!core || typeof core.isValidDomain !== 'function') {
@@ -1205,6 +1783,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initChecker();
   initBulk();
   initGenerator();
+  initHistory();
+  initPricing();
+  initTrademark();
+  initExpired();
   if (has('year')) $('year').textContent = String(new Date().getFullYear());
   if (has('backToTop')) $('backToTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   if (has('bulkEmpty')) $('bulkEmpty').hidden = false;

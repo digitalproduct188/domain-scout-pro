@@ -1,4 +1,4 @@
-# DomainScout Pro v2.1.0 — أدوات بحث وتحليل النطاقات
+# DomainScout Pro v2.2.0 — أدوات بحث وتحليل النطاقات
 
 [![Deploy Website](https://github.com/digitalproduct188/domain-scout-pro/actions/workflows/deploy-website.yml/badge.svg)](https://github.com/digitalproduct188/domain-scout-pro/actions/workflows/deploy-website.yml)
 [![Backend smoke test](https://github.com/digitalproduct188/domain-scout-pro/actions/workflows/backend-check.yml/badge.svg)](https://github.com/digitalproduct188/domain-scout-pro/actions/workflows/backend-check.yml)
@@ -36,13 +36,17 @@
 | فحص نطاق | `check.html` | فحص فردي؛ تقبل `?domain=example.com` |
 | الماسح الجماعي | `bulk.html` | حتى 200 نطاق، تقرير مدخلات، بحث/تصفية/ترتيب، تصدير CSV |
 | مولّد الأسماء | `generator.html` | اقتراحات + نسخ + إرسال للفحص (الاقتراح ≠ توفر) |
+| سجل النطاق | `history.html` | RDAP + Wayback CDX + crt.sh مع مصدر كل تاريخ |
+| الأسعار والتوفر | `pricing.html` | أسعار Porkbun العامة + فحص توفر بطبقتين |
+| العلامات التجارية | `trademark.html` | بحث USPTO (طبقة اختيارية) + رابط بحث عام |
+| المنتهية والمعروضة | `expired.html` | closeout والسوق الثانوي عبر Porkbun (طبقة اختيارية) |
 | إضافة المتصفح | `extension.html` | تفاصيل الإضافة والتثبيت اليدوي |
 | الأسئلة الشائعة | `faq.html` | إجابات صريحة عن الحصص والبيانات والتوفر |
 | حول المنصة | `about.html` | المصادر والحدود وما لم يُنفَّذ |
 | الخصوصية / الشروط | `privacy.html` / `terms.html` | سياسات قانونية (عربي/إنجليزي للخصوصية) |
 | 404 | `404.html` | صفحة خطأ `noindex` بروابط عمل |
 
-- لا صفحة أسعار ولا دفع ولا تسجيل دخول، لأن هذه الميزات غير مهيّأة فعلياً.
+- لا اشتراكات ولا دفع ولا تسجيل دخول. صفحة «الأسعار» تعرض قائمة أسعار المسجّل فقط، وليست خطط اشتراك.
 - كل الأزرار والروابط تعمل؛ لا روابط `href="#"` شكلية.
 - واجهة عربية RTL كاملة مع تبديل إنجليزي، ومفاتيح i18n موحّدة في `website/js/app.js`.
 - النتائج تعرض المصادر (WHOIS/DNS/HTTP) ووقت الفحص، وتوسم الدرجة والقيمة بـ«تقديري».
@@ -57,6 +61,11 @@
 - **مولّد أسماء**: أربعة أنماط مع تحويل صوتي للكلمات العربية.
 - **رسالة بيع قابلة للنسخ** مبنية على بيانات النتيجة.
 - **قائمة مراقبة**: محلية في التطبيق/الإضافة، ومزامنة اختيارية بمفتاح API (معزولة لكل مفتاح).
+- **سجل النطاق**: أحداث RDAP + أول/آخر لقطة Wayback + شهادات crt.sh، لكل مصدر وقت جمعه وحالته.
+- **أسعار الامتدادات**: قائمة Porkbun العامة (بلا مفتاح، كاش 24 ساعة) مع تمييز أن السعر لحظي وقد يختلف عند الدفع.
+- **توفر بطبقتين**: RDAP أولاً، ثم تأكيد المسجّل عند وجود مفاتيح Porkbun. «غير مؤكد» لا يُعرض أبداً كـ«متاح».
+- **فحص USPTO للعلامات**: خلف `FEATURE_TRADEMARK_ENABLED` + مفتاح USPTO؛ الرابط العام يعمل بلا مفتاح.
+- **النطاقات المنتهية/المعروضة**: closeout والسوق الثانوي من Porkbun خلف `FEATURE_EXPIRED_ENABLED` + مفاتيح القراءة فقط.
 - **إضافة Manifest V3** خالصة JavaScript، بلا كود بعيد ولا متتبّعات.
 
 ## 🚧 غير منفَّذ أو غير مهيّأ (بصراحة)
@@ -64,6 +73,9 @@
 - **الحسابات وتسجيل الدخول**: غير منفَّذة.
 - **الدفع والخطط المدفوعة**: غير مهيّأة؛ `STRIPE_CHECKOUT_URL` فارغ، ولا صفحة أسعار.
 - **بيانات الكلمات المفتاحية/CPC/مبيعات النطاقات**: لا يوجد مزوّد، فلا تُعرض.
+- **قوائم «تنتهي خلال X يوماً» على ملايين النطاقات**: غير ممكنة مجاناً، ولا ندّعيها. المعروض هو closeout/aftermarket الفعلي من Porkbun فقط.
+- **بحث علامات USPTO الآلي وقوائم المنتهية**: الكود جاهز لكن الطبقتين معطّلتان حتى تُضاف `USPTO_API_KEY` ومفاتيح Porkbun. بدونهما يظهر «غير مهيأة» بلا أي نتيجة مُختلقة.
+- **ICANN CZDS**: لم يُطلب الحساب بعد؛ عند الموافقة يمكن إضافة ملفات النطاقات المسقطة/المسجّلة حديثاً (ليست بحثاً حياً عن ملايين النطاقات).
 - **الإعلانات**: كود AdMob موجود في التطبيق لكنه معطّل حتى تُضاف معرّفات حقيقية.
 - **مزامنة الحصص عالمياً**: العدادات في ذاكرة كل نسخة خادم؛ `REDIS_URL` محجوز وغير مستخدم.
 
@@ -142,7 +154,17 @@ python3 scripts/package_extension.py
 | `CACHE_TTL_SECONDS` | `900` | مدة التخزين المؤقت لنتائج الفحص |
 | `AFFILIATE_TAG` | فارغ | وسم الأفلييت في روابط المسجّلين |
 | `STRIPE_CHECKOUT_URL` | فارغ | فارغ = الدفع غير مهيّأ (وهو الوضع الحالي) |
-| `VERSION` | `2.1.0` | يظهر في `/health` |
+| `FEATURE_HISTORY_ENABLED` | `true` | سجل النطاق (RDAP/Wayback/crt.sh) — بلا مفتاح |
+| `FEATURE_PRICING_ENABLED` | `true` | أسعار TLD + فحص التوفر بطبقتين |
+| `FEATURE_TRADEMARK_ENABLED` | `false` | بحث USPTO — يحتاج `USPTO_API_KEY` |
+| `FEATURE_EXPIRED_ENABLED` | `false` | closeout/aftermarket — يحتاج مفاتيح Porkbun |
+| `PORKBUN_API_KEY` / `PORKBUN_SECRET_API_KEY` | فارغ | مفاتيح قراءة فقط؛ تُرسل من الخادم فقط ولا تصل للمتصفح |
+| `USPTO_API_KEY` | فارغ | مفتاح مجاني من `data.uspto.gov/apikey` |
+| `USPTO_API_URL` | `https://api.uspto.gov/api/v1/trademark/search` | مسار USPTO القابل للضبط |
+| `HISTORY_TIMEOUT_SECONDS` / `HISTORY_CACHE_SECONDS` | `12` / `21600` | مهلة كل مصدر وكاش السجل |
+| `PRICING_CACHE_SECONDS` | `86400` | كاش قائمة أسعار Porkbun |
+| `PORKBUN_TIMEOUT_SECONDS` / `USPTO_TIMEOUT_SECONDS` | `12` / `15` | مهل المصادر |
+| `VERSION` | `2.2.0` | يظهر في `/health` |
 
 ## 📚 الوثائق
 

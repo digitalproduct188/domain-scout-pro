@@ -14,7 +14,17 @@ from fastapi.responses import JSONResponse
 
 from . import __version__
 from .config import get_settings
-from .routers import analytics, domains, generator, system, watchlist
+from .routers import (
+    analytics,
+    domains,
+    expired,
+    generator,
+    history,
+    pricing,
+    system,
+    trademark,
+    watchlist,
+)
 
 settings = get_settings()
 
@@ -103,7 +113,17 @@ async def root_health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-for router_module in (domains, generator, analytics, watchlist, system):
+for router_module in (
+    domains,
+    generator,
+    analytics,
+    watchlist,
+    history,
+    pricing,
+    trademark,
+    expired,
+    system,
+):
     app.include_router(router_module.router)
 
 

@@ -226,9 +226,170 @@ class WatchlistAddResponse(APIModel):
     item: DomainResult = Field(default_factory=DomainResult)
 
 
+# --------------------------------------------------------------------------- #
+# Optional research layers (history / pricing / trademark / expired)
+# --------------------------------------------------------------------------- #
+class SourceStatus(APIModel):
+    """One upstream source with its own outcome and fetch time."""
+
+    name: str = ""
+    url: str = ""
+    status: str = ""
+    fetched_at: str = ""
+    detail: str = ""
+
+
+class HistoryEvent(APIModel):
+    date: str = ""
+    action: str = ""
+
+
+class ArchiveInfo(APIModel):
+    first_snapshot: str = ""
+    last_snapshot: str = ""
+    source: str = ""
+
+
+class CertificateInfo(APIModel):
+    count: int = 0
+    first_seen: str = ""
+    last_seen: str = ""
+    source: str = ""
+    scope: str = ""
+
+
+class HistoryResponse(APIModel):
+    domain: str = ""
+    found: bool = False
+    registrar: str = ""
+    created: str = ""
+    expires: str = ""
+    updated: str = ""
+    statuses: list[str] = Field(default_factory=list)
+    events: list[HistoryEvent] = Field(default_factory=list)
+    archive: ArchiveInfo = Field(default_factory=ArchiveInfo)
+    certificates: CertificateInfo = Field(default_factory=CertificateInfo)
+    sources: list[SourceStatus] = Field(default_factory=list)
+    partial: bool = False
+    errors: list[str] = Field(default_factory=list)
+    checked_at: str = ""
+    cached: bool = False
+    disclaimer: str = ""
+
+
+class TldPrice(APIModel):
+    tld: str = ""
+    registration: float | None = None
+    renewal: float | None = None
+    transfer: float | None = None
+    currency: str = "USD"
+
+
+class PricingResponse(APIModel):
+    tlds: list[TldPrice] = Field(default_factory=list)
+    count: int = 0
+    available_count: int = 0
+    missing: list[str] = Field(default_factory=list)
+    currency: str = "USD"
+    source: str = ""
+    source_url: str = ""
+    fetched_at: str = ""
+    cached: bool = False
+    disclaimer: str = ""
+
+
+class RdapEvidence(APIModel):
+    status: str = ""
+    detail: str = ""
+    source_url: str = ""
+
+
+class RegistrarEvidence(APIModel):
+    checked: bool = False
+    configured: bool = False
+    available: bool | None = None
+    status: str = ""
+    price: str = ""
+    regular_price: str = ""
+    premium: str = ""
+    first_year_promo: str = ""
+    type: str = ""
+    note: str = ""
+    message: str = ""
+
+
+class AvailabilityResponse(APIModel):
+    domain: str = ""
+    verdict: str = "unknown"
+    confidence: str = "low"
+    explanation: str = ""
+    rdap: RdapEvidence = Field(default_factory=RdapEvidence)
+    registrar: RegistrarEvidence = Field(default_factory=RegistrarEvidence)
+    checked_at: str = ""
+    cached: bool = False
+    sources: list[SourceStatus] = Field(default_factory=list)
+    disclaimer: str = ""
+
+
+class TrademarkHit(APIModel):
+    wordmark: str = ""
+    serial_number: str = ""
+    registration_number: str = ""
+    status: str = ""
+    owner: str = ""
+    class_codes: str = ""
+    filing_date: str = ""
+
+
+class TrademarkResponse(APIModel):
+    query: str = ""
+    hits: list[TrademarkHit] = Field(default_factory=list)
+    count: int = 0
+    total: int = 0
+    source: str = ""
+    source_url: str = ""
+    search_url: str = ""
+    fetched_at: str = ""
+    cached: bool = False
+    partial: bool = False
+    notice: str = ""
+
+
+class ExpiredItem(APIModel):
+    domain: str = ""
+    tld: str = ""
+    kind: str = ""
+    source: str = ""
+    price: str = ""
+    price_note: str = ""
+    registration_date: str = ""
+    end_time: str = ""
+    age: str = ""
+    name_length: str = ""
+    appraisal: str = ""
+    monthly_visitors: str = ""
+    inbound_links: str = ""
+    sale_type: str = ""
+    fast_transfer: str = ""
+    url: str = ""
+
+
+class ExpiredResponse(APIModel):
+    query: str = ""
+    items: list[ExpiredItem] = Field(default_factory=list)
+    count: int = 0
+    source_mode: str = "both"
+    sources: list[SourceStatus] = Field(default_factory=list)
+    partial: bool = False
+    errors: list[str] = Field(default_factory=list)
+    fetched_at: str = ""
+    cached: bool = False
+    notice: str = ""
+
+
 class HealthResponse(APIModel):
     status: str = "ok"
-    version: str = "2.1.0"
+    version: str = "2.2.0"
     timestamp: str = ""
 
 
